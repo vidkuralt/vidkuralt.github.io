@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "VK's homepage"
 title_separator          : "-"
 name                     : &name "Vid Kuralt"
-description              : &description "MPharm · Young researcher and PhD student at the Faculty of Pharmacy, University of Ljubljana"
+description              : &description "MPharm · Young researcher and PhD student at the Faculty of Pharmacy, University of Ljubljana, Slovenia"
 url                      : https://vidkuralt.github.io # the base hostname & protocol for your site
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "vidkuralt.github.io"
@@ -40,7 +40,7 @@ social:
 author:
   name             : "Vid Kuralt"
   avatar           : "vk_sq.jpg"
-  bio              : "MPharm · Young researcher and PhD student at the Faculty of Pharmacy, University of Ljubljana"
+  bio              : "MPharm · Young researcher and PhD student at the Faculty of Pharmacy, University of Ljubljana, Slovenia"
   location         : "Ljubljana, Slovenia"
   employer         : 
   pubmed           : "https://pubmed.ncbi.nlm.nih.gov/?term=%22Kuralt+V%22%5BAuthor%5D"

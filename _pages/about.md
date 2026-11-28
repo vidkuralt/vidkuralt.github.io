@@ -1,14 +1,14 @@
 ---
 permalink: /
 title: "About me"
-excerpt: "PhD student at the Faculty of Pharmacy, University of Ljubljana, working on antibacterial drug discovery with cheminformatics and machine learning."
+excerpt: "PhD student at the Faculty of Pharmacy, University of Ljubljana, Slovenia, working on antibacterial drug discovery with cheminformatics and machine learning."
 author_profile: true
 redirect_from: 
   - /about/
   - /about.html
 ---
 
-I am a pharmacist and PhD student at the Faculty of Pharmacy, University of Ljubljana, working on antibacterial drug discovery at the intersection of medicinal chemistry, cheminformatics and machine learning.
+I am a pharmacist and PhD student at the Faculty of Pharmacy, University of Ljubljana, Slovenia, working on antibacterial drug discovery at the intersection of medicinal chemistry, cheminformatics and machine learning.
 
 ## Research interests
 
@@ -27,9 +27,9 @@ Full list: [COBISS](https://bib.cobiss.net/biblioweb/direct/si/eng/conor/4376273
 
 ## Bio
 
-**Short.** Vid Kuralt is a PhD student and young researcher at the Faculty of Pharmacy, University of Ljubljana, where he uses cheminformatics and machine learning to discover new antibacterial agents.
+**Short.** Vid Kuralt is a PhD student and young researcher at the Faculty of Pharmacy, University of Ljubljana, Slovenia, where he uses cheminformatics and machine learning to discover new antibacterial agents.
 
-**Long.** Vid Kuralt is a PhD student and young researcher at the Faculty of Pharmacy, University of Ljubljana. His research focuses on the design and discovery of new antibacterial drug candidates, combining medicinal chemistry, molecular modelling and machine learning. His work spans both sides of early drug discovery: in silico methods such as chemical-space analysis, molecular docking, pharmacophore modelling and predictive models of drug–target interactions, and the chemical synthesis and experimental testing of the resulting compounds. He is particularly interested in closing the gap between computational predictions and experimental validation, so that virtual screening leads to compounds that actually work.
+**Long.** Vid Kuralt is a PhD student and young researcher at the Faculty of Pharmacy, University of Ljubljana, Slovenia. His research focuses on the design and discovery of new antibacterial drug candidates, combining medicinal chemistry, molecular modelling and machine learning. His work spans both sides of early drug discovery: in silico methods such as chemical-space analysis, molecular docking, pharmacophore modelling and predictive models of drug–target interactions, and the chemical synthesis and experimental testing of the resulting compounds. He is particularly interested in closing the gap between computational predictions and experimental validation, so that virtual screening leads to compounds that actually work.
 
 [Headshot](/images/vk.jpg) · [Full CV (Europass)](https://europa.eu/europass/eportfolio/api/eprofile/shared-profile/vid-kuralt/2ba29a13-a8d3-410d-8dc9-682fd35dda20?view=html)
 

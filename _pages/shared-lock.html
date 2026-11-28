@@ -1,0 +1,106 @@
+---
+title: "Shared Folder: lock links"
+permalink: /shared/lock/
+author_profile: false
+sitemap: false
+excerpt: "Encrypt the Shared Folder links."
+---
+
+{% comment %}
+  Owner tool: encrypts the link list into the block for _data/vault.yml.
+  Runs fully in the browser; the password and links never leave this page.
+{% endcomment %}
+
+<style>
+  .vl { max-width: 760px; }
+  .vl label { display: block; margin: 1.2em 0 .3em; font-weight: bold; font-size: .9em; }
+  .vl textarea, .vl input { width: 100%; box-sizing: border-box; padding: .6em .8em; font-size: .85em;
+    border: 1px solid #cfd3d6; border-radius: 8px; font-family: Menlo, Consolas, monospace; }
+  .vl textarea { min-height: 16em; }
+  .vl .row { display: flex; gap: .8em; flex-wrap: wrap; margin-top: 1em; }
+  .vl button { padding: .6em 1.1em; border: 0; border-radius: 8px; background: #52adc8; color: #fff;
+    font-weight: bold; cursor: pointer; }
+  .vl button.secondary { background: #fff; color: #494e52; border: 1px solid #cfd3d6; }
+  .vl button[disabled] { opacity: .6; cursor: wait; }
+  .vl .msg { margin-top: .8em; font-size: .85em; min-height: 1.3em; }
+  .vl .ok { color: #2e7d32; } .vl .err { color: #c0392b; }
+  .vl ol { font-size: .9em; }
+</style>
+
+<div class="vl">
+  <ol>
+    <li>Use a long passphrase you do not use anywhere else (for example 4–5 random words). Anyone can download the encrypted block and try passwords offline, so length is what protects you.</li>
+    <li>To change existing links, enter the current password and press <b>Load current</b>.</li>
+    <li>Edit the list, press <b>Encrypt</b>, copy the result into <code>_data/vault.yml</code> and push.</li>
+  </ol>
+
+  <label for="pw1">Password</label>
+  <input id="pw1" type="password" autocomplete="new-password">
+  <label for="pw2">Repeat password</label>
+  <input id="pw2" type="password" autocomplete="new-password">
+
+  <label for="links">Links (JSON)</label>
+  <textarea id="links" spellcheck="false"></textarea>
+
+  <div class="row">
+    <button type="button" class="secondary" id="load">Load current</button>
+    <button type="button" id="encrypt">Encrypt</button>
+  </div>
+  <div class="msg" id="msg"></div>
+
+  <label for="out">Paste this into <code>_data/vault.yml</code> (replace everything)</label>
+  <textarea id="out" readonly spellcheck="false"></textarea>
+  <div class="row"><button type="button" class="secondary" id="copy">Copy</button></div>
+</div>
+
+{% include vault-crypto.html %}
+<script>
+(function () {
+  var CURRENT = {{ site.data.vault | jsonify }};
+  var ITER = 600000;
+  var TEMPLATE = {"groups": [{"title": "Open", "items": [{"name": "Google Drive", "icon": "fab fa-google-drive", "url": "https://..."}, {"name": "OneDrive", "icon": "fab fa-microsoft", "url": "https://..."}, {"name": "Dropbox", "icon": "fab fa-dropbox", "url": "https://..."}]}, {"title": "Upload", "items": [{"name": "Upload to Dropbox", "icon": "fas fa-cloud-upload-alt", "note": "File request, up to 2 GB per file", "url": "https://..."}]}]};
+  var $ = function (id) { return document.getElementById(id); };
+  document.getElementById('links').value = JSON.stringify(TEMPLATE, null, 2);
+  function say(text, ok) { $('msg').textContent = text; $('msg').className = 'msg ' + (ok ? 'ok' : 'err'); }
+
+  $('load').addEventListener('click', function () {
+    if (!CURRENT || !CURRENT.data) return say('No encrypted links yet; start from the template.');
+    if (!$('pw1').value) return say('Enter the current password first.');
+    VaultCrypto.decrypt($('pw1').value, CURRENT).then(function (txt) {
+      $('links').value = JSON.stringify(JSON.parse(txt), null, 2);
+      say('Current links loaded.', true);
+    }).catch(function () { say('Wrong password for the current links.'); });
+  });
+
+  $('encrypt').addEventListener('click', function () {
+    var pw = $('pw1').value, obj;
+    if (pw.length < 12) return say('Use at least 12 characters (a passphrase of several words is best).');
+    if (pw !== $('pw2').value) return say('The passwords do not match.');
+    try { obj = JSON.parse($('links').value); } catch (e) { return say('The links are not valid JSON: ' + e.message); }
+    var bad = [];
+    (obj.groups || []).forEach(function (g) { (g.items || []).forEach(function (it) {
+      if (!/^https:\/\//i.test(it.url || '') || /\.\.\.$/.test(it.url)) bad.push(it.name || '(no name)');
+    }); });
+    if (bad.length) return say('These entries need a full https:// link: ' + bad.join(', '));
+    var plain = JSON.stringify(obj);
+    $('encrypt').disabled = true; say('Encrypting…', true);
+    VaultCrypto.encrypt(pw, plain, ITER).then(function (v) {
+      /* Self-test: decrypt before handing the block out. */
+      return VaultCrypto.decrypt(pw, v).then(function (back) {
+        if (back !== plain) throw new Error('self-test failed');
+        $('out').value = '# Encrypted links for the Shared Folder page (/shared/).\n' +
+          '# Generated with /shared/lock/ on ' + new Date().toISOString().slice(0, 10) + '. Safe to commit.\n' +
+          'v: 1\niter: ' + v.iter + '\nsalt: "' + v.salt + '"\niv: "' + v.iv + '"\ndata: "' + v.data + '"\n';
+        say('Done. Copy the block below into _data/vault.yml.', true);
+      });
+    }).catch(function (e) { say('Encryption failed: ' + e.message); })
+      .then(function () { $('encrypt').disabled = false; });
+  });
+
+  $('copy').addEventListener('click', function () {
+    $('out').select();
+    (navigator.clipboard ? navigator.clipboard.writeText($('out').value) : Promise.reject())
+      .then(function () { say('Copied.', true); }, function () { document.execCommand('copy'); say('Copied.', true); });
+  });
+})();
+</script>

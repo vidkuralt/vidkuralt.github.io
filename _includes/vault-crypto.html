@@ -1,0 +1,26 @@
+<script>
+  /* Shared crypto helpers for the Shared Folder vault (WebCrypto only, no libraries). */
+  var VaultCrypto = (function () {
+    var enc = new TextEncoder(), dec = new TextDecoder();
+    function b64(buf) { var s = '', b = new Uint8Array(buf); for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+    function unb64(str) { var s = atob(str), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+    function deriveKey(password, salt, iter) {
+      return crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      });
+    }
+    function encrypt(password, plaintext, iter) {
+      var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+      return deriveKey(password, salt, iter).then(function (key) {
+        return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, enc.encode(plaintext));
+      }).then(function (ct) { return { v: 1, iter: iter, salt: b64(salt), iv: b64(iv), data: b64(ct) }; });
+    }
+    function decrypt(password, vault) {
+      return deriveKey(password, unb64(vault.salt), vault.iter).then(function (key) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(vault.iv) }, key, unb64(vault.data));
+      }).then(function (pt) { return dec.decode(pt); });
+    }
+    return { encrypt: encrypt, decrypt: decrypt };
+  })();
+</script>

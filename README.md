@@ -1,6 +1,6 @@
 # vidkuralt.github.io
 
-Personal website of Vid Kuralt, PhD student at the Faculty of Pharmacy, University of Ljubljana: <https://vidkuralt.github.io>
+Personal website of Vid Kuralt, PhD student at the Faculty of Pharmacy, University of Ljubljana, Slovenia: <https://vidkuralt.github.io>
 
 Built with Jekyll on GitHub Pages, based on the [AcademicPages](https://github.com/academicpages/academicpages.github.io) template (MIT licence, see `LICENSE`).
 
@@ -14,6 +14,7 @@ Built with Jekyll on GitHub Pages, based on the [AcademicPages](https://github.c
 | Other Projects page | `other-projects/other-projects.md` |
 | Gallery (Instagram widget) | `_pages/instagram.html` |
 | Social page links | `_data/socials.yml` |
+| Shared Folder (encrypted links, edit via `/shared/lock/`) | `_data/vault.yml` |
 | Thoughts (posts, RSS at `/feed.xml`) | `_posts/` (template in `_drafts/example-thought.md`) |
 | Terms & privacy | `_pages/terms.md` |
 | PDFs linked from the site | `files/` |
