@@ -5,18 +5,17 @@ title: "Other Projects"
 
 {% include base_path %}
 
-
-
+Things I make outside the lab: books, music, games, language notes and small tools for learning.
 
 ## Books
 
 | Title            | Year   | Language | Description                                                 |
 | --------         | ------ | ---------|------------------------------------------------------------ |
-| [Poproszę dwa](https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoiTVlXZU43c2c1VG1hVGNiYmRXbmp5UHNIVjlycUVZVkpsOE5TeVdVNk9BTVpzY1lhdllnMGNlRDFpNnpYSUE9PSIsImgiOiJPTkEiLCJzIjoiWk1jU1JleEswMnpDOU1GVHlPczRIQT09IiwiaSI6ImhXc3RFQlFzVFErVDhnT0wifQ==)    | 2026   | ENG | SEP Chronicles Trilogy, Vol. 3, Romance
-| [Ślimak](https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoiVVY3RHBhVUFZUW5IckJyK1QzNmUrTEdPWFFmRTUwUmFqaFdTVXV1VEtNenVnekJkL2tQU05mWk1pekU9IiwiaCI6Ik9OQSIsInMiOiJERk01U1NEQUsralBLL0VCeDRZK2FRPT0iLCJpIjoib053aUNzYzJwV3JvbUNzMiJ9)    | 2026   | ENG | SEP Chronicles Trilogy, Vol. 2, Romance
+| [Poproszę dwa](https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoiTVlXZU43c2c1VG1hVGNiYmRXbmp5UHNIVjlycUVZVkpsOE5TeVdVNk9BTVpzY1lhdllnMGNlRDFpNnpYSUE9PSIsImgiOiJPTkEiLCJzIjoiWk1jU1JleEswMnpDOU1GVHlPczRIQT09IiwiaSI6ImhXc3RFQlFzVFErVDhnT0wifQ==)    | 2026   | ENG | SEP Chronicles Trilogy, Vol. 3, Romance |
+| [Ślimak](https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoiVVY3RHBhVUFZUW5IckJyK1QzNmUrTEdPWFFmRTUwUmFqaFdTVXV1VEtNenVnekJkL2tQU05mWk1pekU9IiwiaCI6Ik9OQSIsInMiOiJERk01U1NEQUsralBLL0VCeDRZK2FRPT0iLCJpIjoib053aUNzYzJwV3JvbUNzMiJ9)    | 2026   | ENG | SEP Chronicles Trilogy, Vol. 2, Romance |
 | [Čekanka obecná](https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoiWnZnOGg2RjhId1h5NzBMaDNWbjl1SWtxT0ZkN3ZCN2NXUkRSYUsxVjVCYmhoREhETHZLRkg2c3pSSUJXamU4PSIsImgiOiJPTkEiLCJzIjoicGhpbmdlcnVUa1lLTE01cjNlYzloUT09IiwiaSI6ImxkSzdUck1sNWdMM0s1MUwifQ==)    | 2025   | ENG | SEP Chronicles Trilogy, Vol. 1, Romance        |
-| [Temačne misli](/files/)    | NaN | SLO | Zbirka krajših kriminalk.  |
-| [Čarovniki na Škotskem](/files/)     | NaN   | SLO| Fantastično zgodovinski roman o čarovnikih v Združenem Kraljestvu v času širjenja rimskega imperija.  |
+| Temačne misli *(not published)*    | – | SLO | Zbirka krajših kriminalk.  |
+| Čarovniki na Škotskem *(not published)*     | –   | SLO | Fantastično zgodovinski roman o čarovnikih v Združenem Kraljestvu v času širjenja rimskega imperija.  |
 
 
 ## Music
@@ -24,26 +23,26 @@ title: "Other Projects"
 
 | Entry            | Year   | Language |   Description                                                          |
 | --------         | ------ | ---------| --------------------------------------------------- |
-| [Dan ljubezni](https://youtu.be/tFIPH5T2028)   | 2025   | SLO | Priredba pesmi Dan ljubezni zasedbe Pepel in kri  |
-| [Nothing else metters](https://on.soundcloud.com/gvC9XUIicVoLJOiVVW)    | 2020   | / | Instrumental cover of Metallica's Nothing else matters.     |
-| [Yesterday](https://on.soundcloud.com/1Mb6PjJTdW1eUZ1cXa)    | 2019   | / |Instrumental cover of Beatles Yesterday.    |
-| [Born free](https://on.soundcloud.com/fUEsrMGIr2FgHw3QF8)     | 2017   | / |Instrumental cover of Kid Rock's Born Free.  |
+| [Dan ljubezni](https://youtu.be/tFIPH5T2028)   | 2025   | SLO | Priredba pesmi Dan ljubezni zasedbe Pepel in kri.  |
+| [Nothing Else Matters](https://on.soundcloud.com/gvC9XUIicVoLJOiVVW)    | 2020   | / | Instrumental cover of Metallica's Nothing Else Matters.     |
+| [Yesterday](https://on.soundcloud.com/1Mb6PjJTdW1eUZ1cXa)    | 2019   | / |Instrumental cover of The Beatles' Yesterday.    |
+| [Born Free](https://on.soundcloud.com/fUEsrMGIr2FgHw3QF8)     | 2017   | / |Instrumental cover of Kid Rock's Born Free.  |
 
 
 ## Games
 
 | Entry            | Year   | Language |  Description                                                           |
 | --------         | ------ | --------- | --------------------------------------------------- |
-| [The Game](https://vidkuralt.github.io/old-website/Posts/The_Game.html)    | 2019   | ENG |You are playing in 1st person and your goal is to shoot all the targets.                            |
-| [Hillfire's advanture](https://vidkuralt.github.io/old-website/Posts/Hellfires_Adventure.html)    | 2017   | ENG |You play as a frog. Your goal is to eat all flies to progress to the next level. But watch out for your natural enemies - storks                          |
-| [The Combination: a card game](/files/combinations-v-1-1.pdf)     | 2016   | ENG |It is a two-player card game where players use standard playing cards to summon attackers, armaments, and spells by combining specific card requirements, then battle each other's creatures and try to reduce their opponent's life points from 200 to 0.                          |
-| [Ribe: a board game](/files/RIBE-V1.5.pdf)|2016| SLO |Igra za dva ali več igralcev! Vaš soigralec sestavi kombinacijo zlobnih rib, vi pa poizkušate nabrati čim več točk.    |                     
+| [The Game](https://vidkuralt.github.io/old-website/Posts/The_Game.html)    | 2019   | ENG | A first-person shooter: hit all the targets.                            |
+| [The Hellfire's Adventure](https://vidkuralt.github.io/old-website/Posts/Hellfires_Adventure.html)    | 2017   | ENG | You play as a frog: eat all the flies to reach the next level, but watch out for your natural enemies, the storks.                          |
+| [The Combination: a card game](/files/combinations-v-1-1.pdf)     | 2016   | ENG | A two-player game for a standard deck: combine cards to summon attackers, armaments and spells, then battle to bring your opponent's life points from 200 to 0.                          |
+| [Ribe: a board game](/files/RIBE-V1.5.pdf)|2016| SLO | Igra za dva ali več igralcev! Vaš soigralec sestavi kombinacijo zlobnih rib, vi pa poizkušate nabrati čim več točk.    |                     
 
 ## Languages
 
 | Entry   | Year   | Language |     Description                                     |
 | --------| ------ | ---------| --------------------------------------------------- |
-| [Artikel Trainer](https://vidkuralt.github.io/school/Artikel_Trainer.html)  | 2026      | DEU       |     Übung.         |
+| [Artikel Trainer](https://vidkuralt.github.io/school/Artikel_Trainer.html)  | 2026      | DEU       |     Übung: der, die oder das?         |
 | [Verben mit Präpositionen](https://vidkuralt.github.io/school/Verben_Dat_Akk.html)  | 2025      | DEU       |     Übung für Niveau B1.1.         |
 | [Unregelmäßige Verben](https://vidkuralt.github.io/school/unregelmassige_verben.html)  | 2025     | DEU          |     Übung für Niveau B1.1.         |
 | [Irregular Verbs](https://vidkuralt.github.io/school/irregular-verbs-trainer.html)  | 2025      | ENG        |      B2 Exercise.         |
@@ -56,16 +55,14 @@ title: "Other Projects"
 
 | Entry   | Year   | Language |     Description                                     |
 | --------| ------ | ---------| --------------------------------------------------- |
-| [Medication](https://vidkuralt.github.io/medication/medication.html)  | 2023      | ENG, SLO |   /  |
-| [Pharmacognosy](https://vidkuralt.github.io/pharmacognosy/pharmacognosy.html)  | 2022     | ENG, SLO          |   /     |
-| [Microbes](https://vidkuralt.github.io/microbes/microbes.html)  | 2021     | ENG, SLO      |    /      |
-| [History practicer](https://vidkuralt.github.io/history_practicer/history_practicer.html)  | 2020     | ENG, SLO      |      /     |
+| [Medication](https://vidkuralt.github.io/medication/medication.html)  | 2023      | ENG, SLO |   Drug trainer: INN, ATC class, mechanism, pharmacokinetics, indications, side effects and contraindications.  |
+| [Pharmacognosy](https://vidkuralt.github.io/pharmacognosy/pharmacognosy.html)  | 2022     | ENG, SLO          |   Crude-drug trainer: botanical source, constituents, marker compounds, identification and uses.     |
+| [History practicer](https://vidkuralt.github.io/history_practicer/history_practicer.html)  | 2020     | ENG, SLO      |      Practise historical dates and events.     |
 
 ## Other Tools
 
 | Entry   | Year   | Language |     Description                                     |
 | --------| ------ | ---------| --------------------------------------------------- |
-| [CSV reader 2.0](https://vidkuralt.github.io/CSV_reader/csv-viewer.html)  | 2026      | JavaScript, CSS, HTML  |    A progressive web app to read CSV files. |
-| [Samsung Health to Garmin TCX](https://github.com/vidkuralt/Samsung-Health-to-Garmin-conversion/tree/main)  | 2026     | Python          |     Here is a Python script to convert your running exercises recorded on a Samsung device into Garmin TCX format.         |
-| [CSV-reader](https://github.com/vidkuralt/Side_projects/blob/main/show_csv.py)  | 2025     | Python      |     A simpe Python script to read CSV files.       |
-
+| [CSV reader 2.0](https://vidkuralt.github.io/CSV_reader/csv-viewer.html)  | 2026      | JavaScript, CSS, HTML  |    A progressive web app for viewing CSV files, with a sticky header and frozen first column. |
+| [Samsung Health to Garmin TCX](https://github.com/vidkuralt/Samsung-Health-to-Garmin-conversion/tree/main)  | 2026     | Python          |     Converts runs recorded with Samsung Health into Garmin TCX format.         |
+| [CSV-reader](https://github.com/vidkuralt/Side_projects/blob/main/show_csv.py)  | 2025     | Python      |     A simple Python script for viewing CSV files.       |

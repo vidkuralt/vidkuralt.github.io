@@ -1,41 +1,36 @@
 ---
 permalink: /terms/
-title: "Terms and Privacy Policy"
-modified: 2025-09-17
+title: "Terms and Privacy"
+modified: 2026-11-28
 toc: true
 ---
 
 {% include base_path %}
 
+## In short
 
+This is a personal website. It has no user accounts, no comments, no advertising and no analytics. I do not collect your personal data.
 
-## Privacy Policy
+## Hosting
 
-The privacy of my visitors is extremely important. This Privacy Policy outlines the types of personal information that is received and collected and how it is used.
+The site is hosted on [GitHub Pages](https://pages.github.com/). Like most web hosts, GitHub may log technical data such as your IP address when you visit. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) for details.
 
-First and foremost, I will never share your email address or any other personal information to anyone without your direct consent.
+## Gallery
 
-## Log Files
+The [Gallery](/instagram.html) page shows my Instagram posts through a widget from [EmbedSocial](https://embedsocial.com/). When you open that page, content is loaded from EmbedSocial and Instagram, which may set their own cookies under their own privacy policies. The other pages do not load this widget.
 
-Like many other websites, this site uses log files to help learn about when, from where, and how often traffic flows to this site. The information in these log files include:
+## Learning tools
 
-* Internet Protocol addresses (IP)
-* Types of browser
-* Internet Service Provider (ISP)
-* Date and time stamp
-* Referring and exit pages
-* Number of clicks
+The trainers and the CSV viewer run entirely in your browser. Files you open or upload in them stay on your device; some tools save them in your browser's local storage so they are still there next time. You can clear this at any time through your browser settings.
 
-All of this information is not linked to anything that is personally identifiable.
+## External links
 
-## Cookies and Web Beacons
+Many links lead to other sites (publishers, SoundCloud, YouTube, GitHub and others). I am not responsible for their content or their privacy practices.
 
-When you visit this site "convenience" cookies are stored on your computer when you submit a comment to help you log in faster to [Disqus](http://disqus.com) the next time you leave a comment.
+## Template
 
-Third-party advertisers may also place and read cookies on your browser and/or use web beacons to collect information. This site has no access or control over these cookies. You should review the respective privacy policies on any and all third-party ad servers for more information regarding their practices and how to opt-out.
+The site's layout is based on the open-source [AcademicPages](https://github.com/academicpages/academicpages.github.io) template (MIT licence).
 
-If you wish to disable cookies, you may do so through your web browser options. Instructions for doing so can be found on the specific web browsers' websites.
+## Contact
 
-## Google Analytics
-
-Google Analytics is a web analytics tool I use to help understand how visitors engage with this website. It reports website trends using cookies and web beacons without identifying individual visitors. You can read [Google Analytics Privacy Policy](http://www.google.com/analytics/learn/privacy.html).
+[vid.kuralt@ffa.uni-lj.si](mailto:vid.kuralt@ffa.uni-lj.si)

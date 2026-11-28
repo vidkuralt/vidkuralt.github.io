@@ -1,33 +1,41 @@
 ---
 permalink: /
 title: "About me"
-excerpt: "About me"
+excerpt: "PhD student at the Faculty of Pharmacy, University of Ljubljana, working on antibacterial drug discovery with cheminformatics and machine learning."
 author_profile: true
 redirect_from: 
   - /about/
   - /about.html
 ---
 
-I am a pharmacy researcher and PhD student, exploring drug discovery through medicinal chemistry, computational modeling and machine learning.
+I am a pharmacist and PhD student at the Faculty of Pharmacy, University of Ljubljana, working on antibacterial drug discovery at the intersection of medicinal chemistry, cheminformatics and machine learning.
 
-**Short Bio**
+## Research interests
 
-Vid Kuralt is a PhD student at the Faculty of Pharmacy, University of Ljubljana, researching drug discovery at the intersection of medicinal chemistry, computational modeling, and machine learning.
+- **Antibacterial drug discovery**: inhibitors of bacterial enoyl-ACP reductases (InhA, FabI, FabK, FabV) as targets for tuberculosis and other resistant infections
+- **Cheminformatics**: chemical-space analysis, activity cliffs, structure–activity relationships
+- **Virtual screening**: molecular docking, pharmacophore modelling and machine-learning models for hit identification
+- **From prediction to the bench**: synthesis and experimental validation of computationally selected compounds
 
-**Long Bio**
+## Selected publication
 
-Vid Kuralt is a PhD student at the Faculty of Pharmacy, University of Ljubljana, where his research focuses on the design and discovery of novel drug candidates using an integrated approach that combines medicinal chemistry, molecular modeling, and artificial intelligence. His academic background bridges experimental and computational sciences, with experience in chemical synthesis, molecular docking, pharmacophore modeling, and data-driven approaches to predict drug-target interactions.
+**Kuralt V**, Frlan R. [Navigating the Chemical Space of ENR Inhibitors: A Comprehensive Analysis](https://doi.org/10.3390/antibiotics13030252). *Antibiotics* **2024**, 13(3), 252.
 
-Passionate about advancing the role of AI in pharmaceutical research, Vid’s work explores how computational methods can accelerate early-stage drug discovery and improve our understanding of molecular mechanisms in biology. He has contributed to projects involving both in silico drug screening and wet-lab validation, reflecting his interest in translational applications of bioinformatics and machine learning to medicinal chemistry.
+A cheminformatic analysis of 1,412 known inhibitors of the four bacterial enoyl-ACP reductases, covering their physicochemical properties, drug-likeness, structural diversity, activity cliffs and the functional groups associated with activity.
 
-Looking ahead, Vid is dedicated to bridging the gap between computational predictions and experimental validation, with the goal of developing more effective and efficient strategies for discovering therapies.
+Full list: [COBISS](https://bib.cobiss.net/biblioweb/direct/si/eng/conor/437627395) · [Google Scholar](https://scholar.google.com/citations?user=CNwDqv8AAAAJ) · [ORCID](https://orcid.org/0009-0002-9394-6358)
 
-**[Headshot](images/vk.jpg), [Full resume](https://europa.eu/europass/eportfolio/api/eprofile/shared-profile/vid-kuralt/2ba29a13-a8d3-410d-8dc9-682fd35dda20?view=html)**
+## Bio
 
-**Acknowledgements**
+**Short.** Vid Kuralt is a PhD student and young researcher at the Faculty of Pharmacy, University of Ljubljana, where he uses cheminformatics and machine learning to discover new antibacterial agents.
 
-Science is a collective human endeavor, and I am grateful to be part of a vivid and open scientific community. Thank you in particular to my [collaborators](coauthors.html).
+**Long.** Vid Kuralt is a PhD student and young researcher at the Faculty of Pharmacy, University of Ljubljana. His research focuses on the design and discovery of new antibacterial drug candidates, combining medicinal chemistry, molecular modelling and machine learning. His work spans both sides of early drug discovery: in silico methods such as chemical-space analysis, molecular docking, pharmacophore modelling and predictive models of drug–target interactions, and the chemical synthesis and experimental testing of the resulting compounds. He is particularly interested in closing the gap between computational predictions and experimental validation, so that virtual screening leads to compounds that actually work.
 
-**See you**
+[Headshot](/images/vk.jpg) · [Full CV (Europass)](https://europa.eu/europass/eportfolio/api/eprofile/shared-profile/vid-kuralt/2ba29a13-a8d3-410d-8dc9-682fd35dda20?view=html)
 
-[University of Ljubljana, Faculty of Pharmacy, Aškerčeva cesta 7, 1000 Ljubljana](https://maps.app.goo.gl/tSCSwJ3KyXvRrXB19)
+## Contact
+
+[vid.kuralt@ffa.uni-lj.si](mailto:vid.kuralt@ffa.uni-lj.si)  
+[Faculty of Pharmacy, University of Ljubljana, Aškerčeva cesta 7, 1000 Ljubljana, Slovenia](https://maps.app.goo.gl/tSCSwJ3KyXvRrXB19)
+
+Science is a collective endeavour, and I am grateful to my mentor, colleagues and collaborators for being part of it.
