@@ -111,7 +111,7 @@ markdown_ext: "markdown,mkdown,mkdn,mkd,md"
 markdown: kramdown
 highlighter: rouge
 lsi: false
-excerpt_separator: "\n\n"
+excerpt_separator: "<!--more-->"
 incremental: false
 
 # Markdown Processing
@@ -127,6 +127,14 @@ kramdown:
 
 # Defaults
 defaults:
+  # _posts (Thoughts)
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: thought
+      author_profile: true
+      permalink: /thoughts/:year/:month/:day/:title/
   # _pages
   - scope:
       path: ""
@@ -148,6 +156,11 @@ timezone: Europe/Ljubljana # http://en.wikipedia.org/wiki/List_of_tz_database_ti
 plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
+  - jekyll-feed
+
+# RSS for Thoughts (/feed.xml)
+feed:
+  posts_limit: 20
 
 # HTML Compression
 # - http://jch.penibelst.de/

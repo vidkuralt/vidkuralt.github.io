@@ -1,0 +1,69 @@
+# Links shown on the Social page (/social/).
+# Edit, reorder or add entries here. Each group becomes a section.
+#   name: label shown on the card
+#   url:  full link
+#   icon: Font Awesome class ("fab fa-..." for brands, "fas fa-..." for generic)
+#         or Academicons class ("ai ai-...")
+#   note: optional short line under the name
+#   hidden: true  -> keep the entry but do not show it
+
+- group: "Research"
+  links:
+    - name: "Google Scholar"
+      url: "https://scholar.google.com/citations?user=CNwDqv8AAAAJ"
+      icon: "ai ai-google-scholar"
+    - name: "ORCID"
+      url: "https://orcid.org/0009-0002-9394-6358"
+      icon: "ai ai-orcid"
+    - name: "ResearchGate"
+      url: "https://www.researchgate.net/profile/Vid-Kuralt"
+      icon: "fab fa-researchgate"
+    - name: "SciProfiles"
+      url: "https://sciprofiles.com/profile/vid-kuralt"
+      icon: "fas fa-flask"
+    - name: "LinkedIn"
+      url: "https://www.linkedin.com/in/vid-kuralt"
+      icon: "fab fa-linkedin"
+    - name: "GitHub"
+      url: "https://github.com/vidkuralt"
+      icon: "fab fa-github"
+
+- group: "Music"
+  links:
+    - name: "SoundCloud"
+      url: "https://soundcloud.com/vid_k"
+      icon: "fab fa-soundcloud"
+    - name: "YouTube"
+      url: "https://youtube.com/@vidk_"
+      icon: "fab fa-youtube"
+    - name: "Spotify"
+      url: "https://open.spotify.com/user/e5tutj75vlwhxcsi9pf4h0uvw"
+      icon: "fab fa-spotify"
+
+- group: "Sport"
+  links:
+    - name: "Strava"
+      url: "https://www.strava.com/athletes/38550996"
+      icon: "fab fa-strava"
+    - name: "ITRA"
+      url: "https://itra.run/RunnerSpace/kuralt.vid.5968699"
+      icon: "fas fa-running"
+      note: "Trail running results"
+
+- group: "Social"
+  links:
+    - name: "Instagram"
+      url: "https://www.instagram.com/vid.kuralt"
+      icon: "fab fa-instagram"
+    - name: "Facebook"
+      url: "https://www.facebook.com/vid.kuralt"
+      icon: "fab fa-facebook"
+    - name: "Reddit"
+      url: "https://www.reddit.com/user/vidK_/"
+      icon: "fab fa-reddit"
+    - name: "Discord"
+      url: "https://discordapp.com/users/461972082180489227"
+      icon: "fab fa-discord"
+    - name: "Gravatar"
+      url: "https://gravatar.com/vidkuralt"
+      icon: "fas fa-user-circle"

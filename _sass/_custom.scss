@@ -75,3 +75,110 @@
 .toc-container a:hover {
     text-decoration: underline;
 }
+
+/* ==========================================================================
+   SOCIAL PAGE
+   ========================================================================== */
+
+.social-group {
+  margin-top: 1.5em;
+  font-size: $type-size-4;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75em;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.75em 1em;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  color: $text-color;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+
+  &:hover,
+  &:focus {
+    border-color: $link-color;
+    background-color: $code-background-color;
+    color: $text-color;
+  }
+
+  &:visited { color: $text-color; }
+}
+
+.social-card__icon {
+  font-size: 1.5em;
+  width: 1.2em;
+  text-align: center;
+  color: $link-color;
+}
+
+.social-card__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.social-card__name { font-weight: bold; }
+
+.social-card__note {
+  font-size: $type-size-6;
+  color: $gray;
+}
+
+.social-contact { margin-top: 2em; }
+
+/* ==========================================================================
+   THOUGHTS
+   ========================================================================== */
+
+.thoughts__intro,
+.thoughts__empty { color: $gray; }
+
+.thought-item {
+  padding: 1em 0;
+  border-bottom: 1px solid $border-color;
+
+  &:last-of-type { border-bottom: 0; }
+}
+
+.thought-item__title {
+  margin: 0.2em 0 0.4em;
+  font-size: $type-size-4;
+
+  a { text-decoration: none; }
+}
+
+.thought-item__body p:last-child { margin-bottom: 0.5em; }
+
+.thought__meta {
+  margin: 0;
+  font-size: $type-size-6;
+  color: $gray;
+
+  a { color: $gray; text-decoration: none; }
+}
+
+.thought__badge {
+  display: inline-block;
+  margin-left: 0.6em;
+  padding: 0.1em 0.5em;
+  border-radius: $border-radius;
+  background-color: $lighter-gray;
+  color: $text-color;
+}
+
+.thought__footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2em;
+  padding-top: 1em;
+  border-top: 1px solid $border-color;
+  font-size: $type-size-6;
+}

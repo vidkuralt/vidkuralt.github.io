@@ -6,11 +6,14 @@ main:
   - title: "Other Projects"
     url: /other-projects/
   
+  - title: "Thoughts"
+    url: /thoughts/
+
   - title: "Gallery"
     url: /instagram.html  
 
   - title: "Social"
-    url: "https://linktr.ee/vidk_" 
+    url: /social/
     
   - title: "Shared Folder"
     url: "https://bit.ly/SHARED_FOLDER"

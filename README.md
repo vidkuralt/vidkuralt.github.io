@@ -13,10 +13,18 @@ Built with Jekyll on GitHub Pages, based on the [AcademicPages](https://github.c
 | Home page (About me) | `_pages/about.md` |
 | Other Projects page | `other-projects/other-projects.md` |
 | Gallery (Instagram widget) | `_pages/instagram.html` |
+| Social page links | `_data/socials.yml` |
+| Thoughts (posts, RSS at `/feed.xml`) | `_posts/` (template in `_drafts/example-thought.md`) |
 | Terms & privacy | `_pages/terms.md` |
 | PDFs linked from the site | `files/` |
 | Standalone tools and trainers | `CSV_reader/`, `school/`, `medication/`, `pharmacognosy/`, `history_practicer/` |
-| Archive of the previous website (hosts the old games) | `old-website/` |
+| Archive of the previous website (hosts the old games) | `archive/` |
+
+## Posting a thought
+
+1. Copy `_drafts/example-thought.md` to `_posts/YYYY-MM-DD-short-slug.md`.
+2. Set `title` (or `title: ""` for a short note), optionally `type: achievement`.
+3. Write the text in Markdown and push. It appears on `/thoughts/` and in the RSS feed.
 
 ## Run locally
 
