@@ -66,3 +66,7 @@ Things I make outside the lab: books, music, games, language notes and small too
 | [CSV reader 2.0](https://vidkuralt.github.io/CSV_reader/csv-viewer.html)  | 2026      | JavaScript, CSS, HTML  |    A progressive web app for viewing CSV files, with a sticky header and frozen first column. |
 | [Samsung Health to Garmin TCX](https://github.com/vidkuralt/Samsung-Health-to-Garmin-conversion/tree/main)  | 2026     | Python          |     Converts runs recorded with Samsung Health into Garmin TCX format.         |
 | [CSV-reader](https://github.com/vidkuralt/Side_projects/blob/main/show_csv.py)  | 2025     | Python      |     A simple Python script for viewing CSV files.       |
+
+---
+
+Older things, including the original versions of the games above, are in the [archive of my previous website](/old-website/).
