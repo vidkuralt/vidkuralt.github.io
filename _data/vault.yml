@@ -1,9 +1,7 @@
 # Encrypted links for the Shared Folder page (/shared/).
-# Generate this block with the tool at /shared/lock/ and paste it here.
-# Safe to commit: without the password the data is unreadable
-# (PBKDF2-SHA256 key derivation + AES-256-GCM, done in the browser).
+# Generated with /shared/lock/ on 2026-11-28. Safe to commit.
 v: 1
 iter: 600000
-salt: ""
-iv: ""
-data: ""
+salt: "XPVa2sHLXKJuSMQ0VbpDJg=="
+iv: "LiqxUGha+edtW+0/"
+data: "7PDh7l6UXWCWLsSmXDqsuEYyh2yk1ef/wj7ITD5uzS8udJlRmkZWE1d4NFCcy6IVjfjIT4LYLnclwcBGB3ewQBTzpFYdfkKp6Fxn+ILH3mmQgnVtEf9or4NnPidrSCS/ZaZRMAFN+Hq8q/v6y/KD2gJvYgM4seIPLQ2v1dbGfIC/x/z4SFmHyICCX4RjKfXBx9T9ctAfnWEvULIQU9XbyA9tVE2CaMcIaCUQwFHY9XXkBzQBP/FjBBwvUoRgEXxNUhPi33kuTaRlZFX8GkODyyI1Yk3yX+H9UwC/qFpPj6DKMCOjqYIjcbRicBy/lTqwmaA/+u59wEfQkhknZteAvTE/ffwwknwOC/9T8d6egWaSPh/R3HSWXw3t7Cr0tpcKseAoW2O/QDRTDkBP4u36dQqFVCroo3AYs7hJkOtwf8Zc4xRIo5ZR3wy+Noox7u1E02vm/OTc9CeWHNiCAdhETmdqNc0hpU+idVNgPw5I+eU6TTNSawV/NKLgfl2GVe4P1kk013H93/sgQJmLHfaNUigWiMsm92uNTB0n0AdxT35XsVh/OS+fR9qi2ytx1YuNXVyBRqDZmPPCjj3cdDrBngJXxIdj+EFG1evViUj2yVXmvjdPksdbkhsy3BxH7P/5fToDV2+iDtCRNMJaM1x7liXRT+EKrfL6FjBaKDOpY6RRql+vZpYP1Q/go/lWwUhUcco812+O/Nt+8F9tmF08hMsjZPiwt2R/UfddMMFlXxdEqDUYSkqJhiEkvo/8Psk3e0oEgFgjaLd/Ung9UKf7eCVXulED3csj4nK/AsYPb16q1zslLYWc0x0aV+G03iOuaaI6RYE05smrQc7Anl/I8ummd1RGJuJR/mQPiYyhk4CS33pScbGiVyhDTMi0NhLDWzxzWzQ/bTDJvjXlauSxpnFe2YCG5rpPukK8IgQg3rHPlrU9wIZY2lwyx+rec/pg8Q=="
