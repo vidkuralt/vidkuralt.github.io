@@ -10,16 +10,16 @@ locale                   : "en-US"
 title                    : "VK's homepage"
 title_separator          : "-"
 name                     : &name "Vid Kuralt"
-description              : &description "MPharm and Young Researcher and PhD Student at University of Ljubljana, Faculty of Pharmacy"
+description              : &description "MPharm · Young researcher and PhD student at the Faculty of Pharmacy, University of Ljubljana"
 url                      : https://vidkuralt.github.io # the base hostname & protocol for your site
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "vidkuralt.github.io"
 teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
 breadcrumbs              : false # true, false (default)
 words_per_minute         :  # number
-future                   : true
+future                   : false
 read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
-talkmap_link             : true #change to true to add link to talkmap on talks page
+talkmap_link             : false
 comments:
   provider               : # false (default), "disqus", "discourse", "facebook", "google-plus", "staticman", "custom"
   disqus:
@@ -73,7 +73,7 @@ social:
 
 # Analytics
 analytics:
-  provider               :  "google-universal" # false (default), "google", "google-universal", "custom"
+  provider               : false # Universal Analytics was shut down in 2023; set "google" + tracking_id (G-...) to re-enable
   google:
     tracking_id          :
 
@@ -82,10 +82,10 @@ analytics:
 author:
   name             : "Vid Kuralt"
   avatar           : "vk_sq.jpg"
-  bio              : "MPharm and Young Researcher and PhD Student at University of Ljubljana, Faculty of Pharmacy"
+  bio              : "MPharm · Young researcher and PhD student at the Faculty of Pharmacy, University of Ljubljana"
   location         : "Ljubljana, Slovenia"
   employer         : 
-  pubmed           : "https://pubmed.ncbi.nlm.nih.gov/?term=Kuralt+V"
+  pubmed           : "https://pubmed.ncbi.nlm.nih.gov/?term=%22Kuralt+V%22%5BAuthor%5D"
   googlescholar    : "https://scholar.google.com/citations?user=CNwDqv8AAAAJ"
   email            : "vid.kuralt@ffa.uni-lj.si"
   researchgate     : "https://www.researchgate.net/profile/Vid-Kuralt?ev=hdr_xprf"
@@ -128,7 +128,6 @@ exclude:
   - .bundle
   - .jekyll-assets-cache
   - .sass-cache
-  - CHANGELOG
   - Capfile
   - Gemfile
   - Gruntfile.js
@@ -172,25 +171,6 @@ kramdown:
   enable_coderay: false
 
 
-# Collections
-collections:
-  teaching:
-    output: true
-    permalink: /:collection/:path/
-  publications:
-    output: true
-    permalink: /:collection/:path/
-  portfolio:
-    output: true
-    permalink: /:collection/:path/
-  talks:
-    output: true
-    permalink: /:collection/:path/
-  students:
-    output: true
-    permalink: /:collection/:path/
-
-
 # Defaults
 defaults:
   # _posts
@@ -211,49 +191,6 @@ defaults:
     values:
       layout: single
       author_profile: true
-  # _teaching
-  - scope:
-      path: ""
-      type: teaching
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
-  # _publications
-  - scope:
-      path: ""
-      type: publications
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
-  # _portfolio
-  - scope:
-      path: ""
-      type: portfolio
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comment: true
-  # _talks
-  - scope:
-      path: ""
-      type: talks
-    values:
-      layout: talk
-      author_profile: true
-      share: true
-  # _students
-  - scope:
-      path: ""
-      type: students
-    values:
-      layout: single
-      author_profile: true
-      share: true
 
 # Sass/SCSS
 sass:
@@ -265,7 +202,7 @@ sass:
 permalink: /:categories/:title/
 # paginate: 5 # amount of posts to show
 # paginate_path: /page:num/
-timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: Europe/Ljubljana # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
 # Plugins
