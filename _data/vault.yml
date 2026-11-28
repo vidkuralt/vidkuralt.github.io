@@ -1,0 +1,9 @@
+# Encrypted links for the Shared Folder page (/shared/).
+# Generate this block with the tool at /shared/lock/ and paste it here.
+# Safe to commit: without the password the data is unreadable
+# (PBKDF2-SHA256 key derivation + AES-256-GCM, done in the browser).
+v: 1
+iter: 600000
+salt: ""
+iv: ""
+data: ""

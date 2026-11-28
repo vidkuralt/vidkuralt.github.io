@@ -1,3 +1,8 @@
 User-agent: Googlebot-Image
 Disallow: /images/vk.jpg
 Disallow: /images/vk_sq.jpg
+
+User-agent: *
+Disallow: /shared/
+Disallow: /archive/shared_folder.html
+Disallow: /archive/d35a29051467803a85b2316e8cf1a733fa082683/

@@ -22,6 +22,10 @@ The [Gallery](/instagram.html) page shows my Instagram posts through a widget fr
 
 The [Thoughts](/thoughts/) page has an [RSS feed](/feed.xml). Subscribing through a feed reader does not tell me who you are.
 
+## Shared Folder
+
+The [Shared Folder](/shared/) page is for my own use. Its links are stored encrypted and are only decrypted in the browser after entering the password.
+
 ## Learning tools
 
 The trainers and the CSV viewer run entirely in your browser. Files you open or upload in them stay on your device; some tools save them in your browser's local storage so they are still there next time. You can clear this at any time through your browser settings.

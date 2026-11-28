@@ -1,0 +1,141 @@
+---
+title: "Shared Folder"
+permalink: /shared/
+author_profile: false
+sitemap: false
+excerpt: "Private file access."
+---
+
+{% comment %}
+  The links live encrypted in _data/vault.yml and are decrypted in the browser.
+  Nothing on this page or in the repository reveals them without the password.
+{% endcomment %}
+
+<style>
+  .vault { max-width: 760px; margin: 0 auto; }
+  .vault__lock { max-width: 380px; margin: 2em auto; padding: 2em; text-align: center;
+    border: 1px solid #e5e7e9; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.06); }
+  .vault__lock-icon { font-size: 2.4em; color: #52adc8; margin-bottom: .3em; }
+  .vault__lock h2 { margin: .2em 0 1em; font-size: 1.25em; }
+  .vault__field { position: relative; }
+  .vault__field input { width: 100%; padding: .7em 2.6em .7em .9em; font-size: 1em;
+    border: 1px solid #cfd3d6; border-radius: 8px; box-sizing: border-box; }
+  .vault__field input:focus { outline: none; border-color: #52adc8; box-shadow: 0 0 0 3px rgba(82,173,200,.2); }
+  .vault__eye { position: absolute; right: .5em; top: 50%; transform: translateY(-50%);
+    background: none; border: 0; color: #7a8288; cursor: pointer; padding: .3em; }
+  .vault__btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; width: 100%;
+    margin-top: .9em; padding: .7em 1em; font-size: 1em; font-weight: bold; color: #fff;
+    background: #52adc8; border: 0; border-radius: 8px; cursor: pointer; }
+  .vault__btn:hover { background: #3d93ac; }
+  .vault__btn[disabled] { opacity: .6; cursor: wait; }
+  .vault__msg { min-height: 1.4em; margin-top: .8em; font-size: .85em; color: #c0392b; }
+  .vault__hint { margin-top: 1.2em; font-size: .75em; color: #7a8288; }
+  .vault__bar { display: flex; justify-content: space-between; align-items: center; margin: 1em 0 .5em; }
+  .vault__bar span { font-size: .8em; color: #7a8288; }
+  .vault__lockbtn { background: none; border: 1px solid #cfd3d6; border-radius: 8px; padding: .4em .9em;
+    cursor: pointer; font-size: .85em; color: #494e52; }
+  .vault__lockbtn:hover { border-color: #52adc8; color: #52adc8; }
+  .vault__group { margin: 1.4em 0 .6em; font-size: 1em; text-transform: uppercase; letter-spacing: .06em; color: #7a8288; }
+  .vault__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .8em; }
+  .vault__card { display: flex; align-items: center; gap: .9em; padding: 1em 1.1em; text-decoration: none !important;
+    color: #494e52 !important; border: 1px solid #e5e7e9; border-radius: 10px; transition: all .15s; }
+  .vault__card:hover { border-color: #52adc8; box-shadow: 0 4px 14px rgba(0,0,0,.07); transform: translateY(-1px); }
+  .vault__card i { font-size: 1.7em; width: 1.3em; text-align: center; color: #52adc8; }
+  .vault__card b { display: block; }
+  .vault__card small { display: block; color: #7a8288; font-size: .75em; line-height: 1.3; }
+  [hidden] { display: none !important; }
+</style>
+
+<div class="vault">
+  <form class="vault__lock" id="lockScreen" autocomplete="off">
+    <div class="vault__lock-icon"><i class="fas fa-lock" aria-hidden="true"></i></div>
+    <h2>Private folder</h2>
+    <div class="vault__field">
+      <input id="pw" type="password" placeholder="Password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Password">
+      <button type="button" class="vault__eye" id="eye" aria-label="Show password"><i class="fas fa-eye"></i></button>
+    </div>
+    <button type="submit" class="vault__btn" id="unlock"><i class="fas fa-unlock-alt"></i> Unlock</button>
+    <div class="vault__msg" id="msg" role="alert"></div>
+    <p class="vault__hint">Decrypted in your browser. Nothing is saved on this device; the page locks itself after 10 minutes.</p>
+  </form>
+
+  <div id="content" hidden>
+    <div class="vault__bar">
+      <span><i class="fas fa-shield-alt"></i> Unlocked on this page only</span>
+      <button class="vault__lockbtn" id="relock"><i class="fas fa-lock"></i> Lock</button>
+    </div>
+    <div id="groups"></div>
+  </div>
+</div>
+
+{% include vault-crypto.html %}
+<script>
+(function () {
+  var VAULT = {{ site.data.vault | jsonify }};
+  var $ = function (id) { return document.getElementById(id); };
+  var timer, IDLE_MS = 10 * 60 * 1000;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safeUrl(u) { return /^https:\/\//i.test(u) ? u : '#'; }
+
+  function render(obj) {
+    var html = '';
+    (obj.groups || []).forEach(function (g) {
+      html += '<h3 class="vault__group">' + esc(g.title) + '</h3><div class="vault__grid">';
+      (g.items || []).forEach(function (it) {
+        html += '<a class="vault__card" href="' + esc(safeUrl(it.url)) + '" target="_blank" rel="noopener noreferrer">' +
+          '<i class="' + esc(it.icon || 'fas fa-folder-open') + '" aria-hidden="true"></i>' +
+          '<span><b>' + esc(it.name) + '</b>' + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</span></a>';
+      });
+      html += '</div>';
+    });
+    $('groups').innerHTML = html;
+  }
+
+  function lock() {
+    clearTimeout(timer);
+    $('groups').innerHTML = '';
+    $('content').hidden = true;
+    $('lockScreen').hidden = false;
+    $('pw').value = '';
+    $('pw').focus();
+  }
+  function bump() { clearTimeout(timer); timer = setTimeout(lock, IDLE_MS); }
+
+  if (!VAULT || !VAULT.data) {
+    $('pw').disabled = true; $('unlock').disabled = true;
+    $('msg').textContent = 'Not set up yet: create the encrypted links at /shared/lock/.';
+    return;
+  }
+
+  $('eye').addEventListener('click', function () {
+    var p = $('pw'); p.type = p.type === 'password' ? 'text' : 'password';
+  });
+
+  $('lockScreen').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pw = $('pw').value;
+    if (!pw) return;
+    $('unlock').disabled = true; $('msg').textContent = '';
+    VaultCrypto.decrypt(pw, VAULT).then(function (txt) {
+      render(JSON.parse(txt));
+      $('pw').value = '';
+      $('lockScreen').hidden = true;
+      $('content').hidden = false;
+      bump();
+    }).catch(function () {
+      $('msg').textContent = 'Wrong password.';
+      $('pw').select();
+    }).then(function () { $('unlock').disabled = false; });
+  });
+
+  $('relock').addEventListener('click', lock);
+  ['click', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (!$('content').hidden) bump(); }, { passive: true });
+  });
+  /* Lock when the page is hidden for a while or restored from the back/forward cache. */
+  window.addEventListener('pageshow', function (e) { if (e.persisted) lock(); });
+  $('pw').focus();
+})();
+</script>
