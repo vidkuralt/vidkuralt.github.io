@@ -1,3 +1,4 @@
 _site/
-markdown_generator/jp.bib.bak
-markdown_generator/jp.bib.sav
+.jekyll-cache/
+.sass-cache/
+Claude outputs/

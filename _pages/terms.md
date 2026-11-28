@@ -2,14 +2,13 @@
 permalink: /terms/
 title: "Terms and Privacy"
 modified: 2026-11-28
-toc: true
 ---
 
 {% include base_path %}
 
 ## In short
 
-This is a personal website. It has no user accounts, no comments, no advertising and no analytics. I do not collect your personal data.
+This is a personal website. It has no user accounts, no blog or comments, no advertising and no analytics. I do not collect your personal data.
 
 ## Hosting
 
