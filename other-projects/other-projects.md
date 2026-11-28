@@ -33,8 +33,8 @@ Things I make outside the lab: books, music, games, language notes and small too
 
 | Entry            | Year   | Language |  Description                                                           |
 | --------         | ------ | --------- | --------------------------------------------------- |
-| [The Game](https://vidkuralt.github.io/old-website/Posts/The_Game.html)    | 2019   | ENG | A first-person shooter: hit all the targets.                            |
-| [The Hellfire's Adventure](https://vidkuralt.github.io/old-website/Posts/Hellfires_Adventure.html)    | 2017   | ENG | You play as a frog: eat all the flies to reach the next level, but watch out for your natural enemies, the storks.                          |
+| [The Game](/archive/Posts/The_Game.html)    | 2019   | ENG | A first-person shooter: hit all the targets.                            |
+| [The Hellfire's Adventure](/archive/Posts/Hellfires_Adventure.html)    | 2017   | ENG | You play as a frog: eat all the flies to reach the next level, but watch out for your natural enemies, the storks.                          |
 | [The Combination: a card game](/files/combinations-v-1-1.pdf)     | 2016   | ENG | A two-player game for a standard deck: combine cards to summon attackers, armaments and spells, then battle to bring your opponent's life points from 200 to 0.                          |
 | [Ribe: a board game](/files/RIBE-V1.5.pdf)|2016| SLO | Igra za dva ali več igralcev! Vaš soigralec sestavi kombinacijo zlobnih rib, vi pa poizkušate nabrati čim več točk.    |                     
 
@@ -69,4 +69,4 @@ Things I make outside the lab: books, music, games, language notes and small too
 
 ---
 
-Older things, including the original versions of the games above, are in the [archive of my previous website](/old-website/).
+Older things, including the original versions of the games above, are in the [Archive](/archive/) of my previous website.

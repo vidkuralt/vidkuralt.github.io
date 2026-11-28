@@ -1,0 +1,25 @@
+---
+title: "Thoughts"
+permalink: /thoughts/
+excerpt: "Opinions, notes and milestones by Vid Kuralt."
+---
+
+{% include base_path %}
+
+<p class="thoughts__intro">Opinions, notes and milestones. Follow via <a href="{{ base_path }}/feed.xml"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a>.</p>
+
+{% if site.posts.size == 0 %}
+<p class="thoughts__empty">Nothing here yet.</p>
+{% endif %}
+
+{% for post in site.posts %}
+<article class="thought-item">
+  <p class="thought__meta">
+    <a href="{{ base_path }}{{ post.url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time></a>
+    {% if post.type == "achievement" %}<span class="thought__badge"><i class="fas fa-trophy" aria-hidden="true"></i> Achievement</span>{% endif %}
+  </p>
+  {% if post.title != "" %}<h2 class="thought-item__title"><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></h2>{% endif %}
+  <div class="thought-item__body">{{ post.excerpt }}</div>
+  {% if post.content contains site.excerpt_separator %}<p><a href="{{ base_path }}{{ post.url }}">Read more &rarr;</a></p>{% endif %}
+</article>
+{% endfor %}

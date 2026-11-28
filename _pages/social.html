@@ -1,0 +1,23 @@
+---
+title: "Social"
+permalink: /social/
+excerpt: "Where to find Vid Kuralt online."
+---
+
+{% comment %} Links are managed in _data/socials.yml {% endcomment %}
+{% for g in site.data.socials %}
+<h2 class="social-group">{{ g.group }}</h2>
+<div class="social-grid">
+  {% for l in g.links %}{% unless l.hidden %}
+  <a class="social-card" href="{{ l.url }}" target="_blank" rel="noopener me">
+    <i class="{{ l.icon }} social-card__icon" aria-hidden="true"></i>
+    <span class="social-card__text">
+      <span class="social-card__name">{{ l.name }}</span>
+      {% if l.note %}<span class="social-card__note">{{ l.note }}</span>{% endif %}
+    </span>
+  </a>
+  {% endunless %}{% endfor %}
+</div>
+{% endfor %}
+
+<p class="social-contact"><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>

@@ -8,7 +8,7 @@ modified: 2026-11-28
 
 ## In short
 
-This is a personal website. It has no user accounts, no blog or comments, no advertising and no analytics. I do not collect your personal data.
+This is a personal website. It has no user accounts, no comments, no advertising and no analytics. I do not collect your personal data.
 
 ## Hosting
 
@@ -17,6 +17,10 @@ The site is hosted on [GitHub Pages](https://pages.github.com/). Like most web h
 ## Gallery
 
 The [Gallery](/instagram.html) page shows my Instagram posts through a widget from [EmbedSocial](https://embedsocial.com/). When you open that page, content is loaded from EmbedSocial and Instagram, which may set their own cookies under their own privacy policies. The other pages do not load this widget.
+
+## Thoughts and RSS
+
+The [Thoughts](/thoughts/) page has an [RSS feed](/feed.xml). Subscribing through a feed reader does not tell me who you are.
 
 ## Learning tools
 
