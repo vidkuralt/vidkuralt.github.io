@@ -18,9 +18,9 @@ The site is hosted on [GitHub Pages](https://pages.github.com/). Like most web h
 
 The [Gallery](/instagram.html) page shows my Instagram posts through a widget from [EmbedSocial](https://embedsocial.com/). When you open that page, content is loaded from EmbedSocial and Instagram, which may set their own cookies under their own privacy policies. The other pages do not load this widget.
 
-## Thoughts and RSS
+## The VK front page and RSS
 
-The [Thoughts](/thoughts/) page has an [RSS feed](/feed.xml). Subscribing through a feed reader does not tell me who you are.
+The [VK front page](/front-page/) has an [RSS feed](/feed.xml). Subscribing through a feed reader does not tell me who you are.
 
 ## Shared Folder
 
