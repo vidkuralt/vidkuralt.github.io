@@ -135,8 +135,34 @@
 .social-contact { margin-top: 2em; }
 
 /* ==========================================================================
-   THOUGHTS
+   THE VK FRONT PAGE
    ========================================================================== */
+
+.frontpage__brand {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: 1em;
+
+  .thoughts__intro { margin: 0; }
+}
+
+.frontpage__logo {
+  flex: 0 0 auto;
+  width: 72px;
+  height: auto;
+}
+
+.thought__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.thought__back-logo {
+  width: 22px;
+  height: auto;
+}
 
 .thoughts__intro,
 .thoughts__empty { color: $gray; }

@@ -127,14 +127,14 @@ kramdown:
 
 # Defaults
 defaults:
-  # _posts (Thoughts)
+  # _posts (The VK front page)
   - scope:
       path: ""
       type: posts
     values:
-      layout: thought
+      layout: the-front-page
       author_profile: true
-      permalink: /thoughts/:year/:month/:day/:title/
+      permalink: /front-page/:year/:month/:day/:title/
   # _pages
   - scope:
       path: ""
@@ -158,7 +158,7 @@ plugins:
   - jekyll-redirect-from
   - jekyll-feed
 
-# RSS for Thoughts (/feed.xml)
+# RSS for The VK front page (/feed.xml)
 feed:
   posts_limit: 20
 

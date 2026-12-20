@@ -1,12 +1,17 @@
 ---
-title: "Thoughts"
-permalink: /thoughts/
+title: "The VK front page"
+permalink: /front-page/
+redirect_from:
+  - /thoughts/
 excerpt: "Opinions, notes and milestones by Vid Kuralt."
 ---
 
 {% include base_path %}
 
-<p class="thoughts__intro">Opinions, notes and milestones. Follow via <a href="{{ base_path }}/feed.xml"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a>.</p>
+<div class="frontpage__brand">
+  <img src="{{ base_path }}/images/vk-logo.png" alt="VK logo" class="frontpage__logo">
+  <p class="thoughts__intro">Opinions, notes and milestones. Follow via <a href="{{ base_path }}/feed.xml"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a>.</p>
+</div>
 
 {% if site.posts.size == 0 %}
 <p class="thoughts__empty">Nothing here yet.</p>
