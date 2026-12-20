@@ -180,6 +180,14 @@
   height: auto;
 }
 
+/* Keep portrait photos in posts from taking up the whole screen */
+.post-image--portrait {
+  display: block;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+}
+
 .thoughts__intro,
 .thoughts__empty { color: $gray; }
 
