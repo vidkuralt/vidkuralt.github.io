@@ -138,29 +138,45 @@
    THE VK FRONT PAGE
    ========================================================================== */
 
-.frontpage__brand {
+/* Front page header with the VK logo as a faded background watermark */
+.frontpage__hero {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 1em;
+  min-height: 140px;
   margin-bottom: 1em;
+  overflow: hidden;
 
-  .thoughts__intro { margin: 0; }
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: var(--vk-logo) no-repeat center / contain;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .thoughts__intro {
+    position: relative;
+    margin: 0;
+  }
 }
 
-.frontpage__logo {
-  flex: 0 0 auto;
-  width: 72px;
-  height: auto;
-}
-
+/* Logo-only link back to the front page, shown under each post */
 .thought__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
+  display: inline-block;
+  line-height: 0;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+
+  &:hover { opacity: 1; }
 }
 
 .thought__back-logo {
-  width: 22px;
+  width: 40px;
   height: auto;
 }
 
@@ -202,7 +218,9 @@
 
 .thought__footer {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1em;
   margin-top: 2em;
   padding-top: 1em;
   border-top: 1px solid $border-color;
