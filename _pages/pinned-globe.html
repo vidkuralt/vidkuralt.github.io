@@ -1,0 +1,31 @@
+---
+layout: default
+title: "The Pinned Globe"
+permalink: /pinned-globe/
+excerpt: "Every place Vid Kuralt has been to, on a globe."
+---
+
+{% include base_path %}
+
+<link rel="stylesheet" href="{{ base_path }}/assets/pinned-globe/pinned-globe.css">
+
+<div id="pinned-globe" class="pg"
+     data-assets="{{ base_path }}/assets/pinned-globe/"
+     data-live="https://raw.githubusercontent.com/{{ site.author.github }}/{{ site.repository }}/master/assets/pinned-globe/places.json">
+  <header class="pg__head">
+    <h1 class="pg__title">The Pinned Globe</h1>
+    <p class="pg__sum" id="pg-sum" aria-live="polite">Loading places</p>
+  </header>
+  <div class="pg__stage">
+    <canvas id="pg-canvas" tabindex="0" role="img" aria-label="Globe with a pin on every place I have been to. The same places are in the list."></canvas>
+    <div class="pg__tools">
+      <button type="button" id="pg-in" aria-label="Zoom in">+</button>
+      <button type="button" id="pg-out" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="pg-reset" class="pg__reset">Whole globe</button>
+    </div>
+  </div>
+  <div class="pg__list" id="pg-list"></div>
+</div>
+
+<script src="{{ base_path }}/assets/pinned-globe/globe-lib.min.js"></script>
+<script src="{{ base_path }}/assets/pinned-globe/pinned-globe.js"></script>

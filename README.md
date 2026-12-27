@@ -16,6 +16,7 @@ Built with Jekyll on GitHub Pages, based on the [AcademicPages](https://github.c
 | Social page links | `_data/socials.yml` |
 | Shared Folder (encrypted links, edit via `/shared/lock/`) | `_data/vault.yml` |
 | The VK front page (posts, RSS at `/feed.xml`) | `_posts/` (template in `_drafts/example-thought.md`) |
+| The Pinned Globe (updated nightly from the Google Maps list, settings at the top of `scripts/update_pinned_globe.py`) | `_pages/pinned-globe.html`, `assets/pinned-globe/` |
 | Terms & privacy | `_pages/terms.md` |
 | PDFs linked from the site | `files/` |
 | Standalone tools and trainers | `CSV_reader/`, `school/`, `medication/`, `pharmacognosy/`, `history_practicer/` |

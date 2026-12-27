@@ -1,0 +1,101 @@
+/* The Pinned Globe. The map colours are at the top of pinned-globe.js */
+.pg {
+  display: grid;
+  grid-template: "head list" auto "stage list" 1fr / minmax(0, 1fr) 270px;
+  column-gap: 2em;
+  box-sizing: border-box;
+  height: calc(100vh - 110px);
+  min-height: 540px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1em 1.5em 1.5em;
+  color: #494e52;
+}
+
+.pg *, .pg *::before { box-sizing: border-box; }
+
+.pg__head { grid-area: head; }
+.pg__title { margin: 0; font-size: 1.953em; line-height: 1.2; color: #31316b; }
+.pg__sum { margin: 0.25em 0 0; font-size: 1em; }
+
+.pg__stage { grid-area: stage; position: relative; min-height: 0; margin-top: 0.75em; }
+
+.pg canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.pg canvas.is-dragging { cursor: grabbing; }
+.pg canvas.is-over { cursor: pointer; }
+
+.pg__tools { position: absolute; left: 0; bottom: 0; display: flex; gap: 6px; }
+.pg__tools button {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #c9cbdd;
+  border-radius: 4px;
+  background: #fff;
+  color: #31316b;
+  font: inherit;
+  font-size: 0.9em;
+  line-height: 1;
+  cursor: pointer;
+}
+.pg__tools button:hover { border-color: #31316b; }
+
+.pg__list { grid-area: list; overflow-y: auto; overscroll-behavior: contain; }
+.pg__list details { margin: 0; border-bottom: 1px solid #e4e6e7; }
+.pg__list summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5em 0.6em;
+  list-style: none;
+  cursor: pointer;
+}
+.pg__list summary::-webkit-details-marker { display: none; }
+.pg__list summary:hover, .pg__list details[open] summary { color: #31316b; }
+.pg__list details[open] summary { font-weight: bold; }
+.pg__count { font-variant-numeric: tabular-nums; }
+
+.pg__list ul { margin: 0 0 0.6em; padding: 0; list-style: none; }
+.pg__list li { margin: 0; padding: 0; }
+.pg__list li button {
+  display: block;
+  width: 100%;
+  padding: 0.35em 0.6em;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9em;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.pg__list li button:hover { background: #eeeff6; }
+.pg__list li button[aria-current="true"] { background: #31316b; color: #fff; }
+
+.pg button:focus-visible, .pg summary:focus-visible, .pg canvas:focus-visible {
+  outline: 2px solid #31316b;
+  outline-offset: -2px;
+}
+
+@media (max-width: 767px) {
+  .pg {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 1em;
+  }
+  /* The globe stays in view while the list scrolls under it */
+  .pg__stage { position: sticky; top: 0; z-index: 1; height: 52vh; max-height: 110vw; background: #fff; }
+  .pg__tools { bottom: 8px; left: 8px; }
+  .pg__list { padding-top: 0.5em; overflow: visible; }
+  .pg__list li button { padding: 0.6em; }
+}

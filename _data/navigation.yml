@@ -19,5 +19,5 @@ main:
     url: /shared/
 
   - title: "The Pinned Globe"
-    url: "https://maps.app.goo.gl/m64BKJjeudrzkfdn7"
+    url: /pinned-globe/
 
