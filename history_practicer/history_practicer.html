@@ -78,7 +78,7 @@ label{display:block;font-family:var(--font-mono);font-size:12.5px;font-weight:60
 .upload{display:block;border:1.5px dashed var(--line-strong);background:var(--card-line);padding:18px;border-radius:var(--radius-sm);text-align:center;cursor:pointer;font-family:var(--font-serif);color:var(--ink-soft);transition:background .15s ease,border-color .15s ease}
 .upload:hover{background:#EAE4D2;border-color:var(--navy)}
 .upload small{font-family:var(--font-mono);font-size:11px}
-#csvFile{display:none}
+.hint.exact-date{font-weight:700}
 .status{text-align:center;color:var(--ink-soft);font-family:var(--font-mono);font-size:12px;margin-top:10px}
 .hint{font-family:var(--font-serif);font-style:italic;font-size:13.5px;color:var(--ink-faint);margin-top:8px}
 
@@ -139,107 +139,173 @@ label{display:block;font-family:var(--font-mono);font-size:12.5px;font-weight:60
   .btn{width:100%}
   .actions{flex-direction:column}
 }
+
+/* ---------- Language switch ---------- */
+.masthead{position:relative}
+.lang{position:absolute;top:-8px;right:0;display:flex;border:1px solid var(--line-strong);border-radius:var(--radius-sm);overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ink-soft);font-family:var(--font-mono);font-size:12px;font-weight:600;min-width:42px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}
+.lang button:focus-visible{outline-offset:-3px;outline-color:currentColor}
+
+/* ---------- Setup card ---------- */
+.setup{padding-bottom:0;overflow:hidden}
+.setup-row{display:grid;grid-template-columns:1fr 180px;gap:16px}
+.setup-row>*{min-width:0}
+.setup-foot{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:12px 0 18px}
+.setup .status{margin:0}
+.setup .upload{display:inline;margin:0;padding:4px 0;border:0;background:none;font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.setup .upload:hover{color:var(--navy-soft);background:none}
+#csvFile{display:block;position:absolute;width:1px;height:1px;padding:0;opacity:0;pointer-events:none}
+#csvFile:focus-visible+.upload{outline:2px solid var(--navy);outline-offset:3px}
+.setup .modes{margin:0 -26px;border-top:1px solid var(--line);border-bottom:0}
+.setup .mode{padding:15px 18px 13px}
+
+/* ---------- Round progress ---------- */
+.round-head{display:flex;align-items:center;gap:14px;margin-bottom:26px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.track{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--stamp);transition:width .25s ease}
+.practice-card{min-height:330px}
+.practice-card .hint{text-align:center;color:var(--ink-soft)}
+.practice-card .hint.exact-date{color:var(--caution)}
+.answer{margin-top:22px}
+.year{line-height:1.2;text-wrap:balance}
+.description{text-wrap:balance}
+
+/* ---------- End of round ---------- */
+.finish{text-align:center;padding:22px 0 10px}
+.finish-stamp{display:inline-block;max-width:100%;padding:14px 30px 16px;border:3px double var(--stamp);border-radius:6px;color:var(--stamp);font-style:italic;font-weight:700;font-size:clamp(28px,7vw,46px);line-height:1.2;transform:rotate(-3deg);animation:stamp .28s ease-out}
+.finish-stamp:focus{outline:none}
+.finish-summary{margin:28px 0 0;font-family:var(--font-mono);font-size:13.5px;color:var(--ink-soft)}
+@keyframes stamp{from{transform:rotate(-3deg) scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.finish-stamp{animation:none}}
+
+.stats i{font-style:normal}
+.quiet-actions{display:flex;justify-content:center;gap:8px 28px;flex-wrap:wrap;margin-top:20px}
+.link{border:0;background:none;padding:8px 0;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link:hover{color:var(--ink)}
+.link.danger{color:var(--danger)}
+
+@media (max-width:760px){
+  .setup{padding-bottom:0}
+  .setup .modes{margin:0 -18px}
+}
+@media (max-width:520px){
+  .masthead{padding-top:36px}
+  .setup-row{grid-template-columns:1fr 112px;gap:12px}
+  .setup .modes{flex-direction:row;gap:0}
+  .setup .mode{padding:13px 8px;text-align:center;border-left:0;border-bottom:3px solid transparent}
+  .setup .mode.active{border-bottom:3px solid var(--navy)}
+  .setup .mode small{display:none}
+}
 </style>
 </head>
 <body>
 <div class="container">
 
 <header class="masthead">
-<h1>History Trainer</h1>
-<p class="subtitle">Study your own historical timeline — from easy review to hard recall.</p>
+<div class="lang" role="group" aria-label="Language / Jezik">
+<button type="button" data-lang="sl" lang="sl" title="Slovenščina">SL</button>
+<button type="button" data-lang="en" lang="en" title="English">EN</button>
+</div>
+<h1 data-i18n="title"></h1>
+<p class="subtitle" data-i18n="subtitle"></p>
 </header>
 
-<div class="card">
-<h2><span class="step">1</span>Database</h2>
-<div class="grid">
+<div class="card setup">
+<div class="setup-row">
 <div>
-<label for="databaseSelect">Choose database</label>
+<label for="databaseSelect" data-i18n="chooseDb"></label>
 <select id="databaseSelect"></select>
-<div class="hint">Built-in CSV files live next to index.html in your GitHub repository. Uploaded CSVs are saved in this browser.</div>
 </div>
 <div>
-<label for="csvFile">Upload your own CSV</label>
-<label class="upload" for="csvFile">Click to upload CSV<br><small>Columns: YEARS, DESCRIPTION</small></label>
+<label for="roundSelect" data-i18n="roundLength"></label>
+<select id="roundSelect">
+<option value="10">10</option>
+<option value="25">25</option>
+<option value="50">50</option>
+<option value="0" data-i18n="allEvents"></option>
+</select>
+</div>
+</div>
+<div class="setup-foot">
+<span class="status" id="status" role="status"></span>
 <input id="csvFile" type="file" accept=".csv">
-<div class="status" id="status">No database loaded.</div>
+<label class="upload" for="csvFile" data-i18n="upload"></label>
 </div>
-</div>
-</div>
-
-<div class="card">
-<h2><span class="step">2</span>Practice mode</h2>
 <div class="modes">
-<button class="mode active" data-mode="study"><b>Study</b><small>See year + event.</small></button>
-<button class="mode" data-mode="year"><b>Guess the year</b><small>See event, recall the date.</small></button>
-<button class="mode" data-mode="event"><b>Hard mode</b><small>See date, reconstruct the event.</small></button>
+<button class="mode active" data-mode="study" aria-pressed="true"><b data-i18n="study"></b><small data-i18n="studySub"></small></button>
+<button class="mode" data-mode="year" aria-pressed="false"><b data-i18n="year"></b><small data-i18n="yearSub"></small></button>
+<button class="mode" data-mode="event" aria-pressed="false"><b data-i18n="event"></b><small data-i18n="eventSub"></small></button>
 </div>
 </div>
 
-<div class="card practice-card" id="studyMode">
-<h2><span class="step">3</span><span class="mode-title">Study</span></h2>
+<div class="card practice-card">
+<div class="round-head" id="roundHead">
+<div class="track"><div class="fill" id="progressFill"></div></div>
+<span id="progressText"></span>
+</div>
+
+<div id="studyMode">
 <div class="question">
 <div class="year" id="studyYear">—</div>
-<div class="description" id="studyDescription">Load a database to begin.</div>
+<div class="description" id="studyDescription"></div>
 </div>
-<div class="actions"><button class="btn primary" id="studyNext">Next question →</button></div>
-<div class="progress" id="studyProgress"></div>
+<div class="actions"><button class="btn primary" id="studyNext" data-i18n="next"></button></div>
 </div>
 
-<div class="card practice-card hidden" id="yearMode">
-<h2><span class="step">3</span><span class="mode-title">Guess the year</span></h2>
+<div class="hidden" id="yearMode">
 <div class="question"><div class="description" id="yearQuestion">—</div></div>
-<div class="answer"><input id="yearAnswer" placeholder="e.g. 1789, 1914–1918, September 1939"></div>
-<div class="hint" style="text-align:center">Dates can be exact years, ranges, approximate dates, or month + year.</div>
-
+<div class="answer"><input id="yearAnswer" autocomplete="off" data-i18n-placeholder="yearPlaceholder" data-i18n-label="year"></div>
+<div class="hint" id="yearHint"></div>
 <div class="actions" id="yearAnswerActions">
-<button class="btn" id="checkYear">Check answer</button>
-<button class="btn ghost" id="yearSkip">Skip</button>
+<button class="btn" id="checkYear" data-i18n="check"></button>
+<button class="btn ghost" id="yearSkip" data-i18n="skip"></button>
 </div>
-
-<div id="yearResult"></div>
-
+<div id="yearResult" aria-live="polite"></div>
 <div class="actions hidden" id="yearNextActions">
-<button class="btn primary" id="yearNext">Next question →</button>
+<button class="btn primary" id="yearNext" data-i18n="next"></button>
 </div>
-<div class="continue-hint hidden" id="yearContinueHint">Press Enter to continue</div>
-
-<div class="progress" id="yearProgress"></div>
+<div class="continue-hint hidden" id="yearContinueHint" data-i18n="pressEnter"></div>
 </div>
 
-<div class="card practice-card hidden" id="eventMode">
-<h2><span class="step">3</span><span class="mode-title">Hard mode</span></h2>
+<div class="hidden" id="eventMode">
 <div class="question">
-<div class="prompt-label">What happened in:</div>
+<div class="prompt-label" data-i18n="whatHappened"></div>
 <div class="year" id="eventYear">—</div>
 </div>
-<div class="answer"><textarea id="eventAnswer" placeholder="Describe what happened in your own words..."></textarea></div>
-<div class="hint" style="text-align:center">Don't try to reproduce the database sentence. State the essential facts. (Ctrl+Enter to check)</div>
-
+<div class="answer"><textarea id="eventAnswer" data-i18n-placeholder="eventPlaceholder" data-i18n-label="event"></textarea></div>
+<div class="hint" data-i18n="eventHint"></div>
 <div class="actions" id="eventAnswerActions">
-<button class="btn" id="checkEvent">Check answer</button>
-<button class="btn ghost" id="eventSkip">Skip</button>
+<button class="btn" id="checkEvent" data-i18n="check"></button>
+<button class="btn ghost" id="eventSkip" data-i18n="skip"></button>
 </div>
-
-<div id="eventResult"></div>
-
+<div id="eventResult" aria-live="polite"></div>
 <div class="actions hidden" id="eventNextActions">
-<button class="btn primary" id="eventNext">Next question →</button>
+<button class="btn primary" id="eventNext" data-i18n="next"></button>
 </div>
-<div class="continue-hint hidden" id="eventContinueHint">Press Enter to continue</div>
+<div class="continue-hint hidden" id="eventContinueHint" data-i18n="pressEnter"></div>
+</div>
 
-<div class="progress" id="eventProgress"></div>
+<div class="finish hidden" id="finish">
+<div class="finish-stamp" id="finishTitle" tabindex="-1"></div>
+<p class="finish-summary" id="finishSummary"></p>
+<div class="actions">
+<button class="btn primary" id="newRound" data-i18n="newRound"></button>
+<button class="btn ghost" id="repeatMissed"></button>
+</div>
+</div>
 </div>
 
 <div class="card">
-<h2><span class="step">4</span>Statistics</h2>
+<h2 data-i18n="statistics"></h2>
 <div class="stats">
-<span>Correct<b id="correctCount">0</b></span>
-<span>Wrong<b id="wrongCount">0</b></span>
-<span>Score<b id="scorePercent">0%</b></span>
+<span><i data-i18n="correct"></i><b id="correctCount">0</b></span>
+<span><i data-i18n="wrong"></i><b id="wrongCount">0</b></span>
+<span><i data-i18n="score"></i><b id="scorePercent">0%</b></span>
 </div>
-<div class="actions">
-<button class="btn ghost" id="resetStats">Reset statistics</button>
-<button class="btn danger" id="deleteUploads">Delete saved uploaded databases</button>
+<div class="quiet-actions">
+<button class="link" id="resetStats" data-i18n="resetStats"></button>
+<button class="link danger" id="deleteUploads" data-i18n="deleteUploads"></button>
 </div>
 </div>
 
@@ -249,9 +315,10 @@ label{display:block;font-family:var(--font-mono);font-size:12.5px;font-weight:60
 /* ==========================================================
    CONFIGURATION
    Add/remove built-in CSV files here. They must be beside
-   index.html in your GitHub repository.
+   this HTML file. Files that do not exist are left out of the menu.
 ========================================================== */
 const BUILTIN_CSVS = [
+  {name:"Zgodovina na Maturi", file:"Zgodovina na Maturi.csv"},
   {name:"Sample History", file:"sample.csv"},
   {name:"History", file:"history.csv"},
   {name:"Ancient History", file:"ancient_history.csv"},
@@ -260,12 +327,106 @@ const BUILTIN_CSVS = [
 
 const STORAGE_KEY="historyTrainerUploadedDatabases_v2";
 const STATS_KEY="historyTrainerStats_v2";
+const LANG_KEY="historyTrainerLang";
+const ROUND_KEY="historyTrainerRound";
 
-let databases={};
+/* ---------------- Interface texts ---------------- */
+const TEXT={
+ en:{
+  title:"History Trainer",
+  subtitle:"Study your own historical timeline, from easy review to hard recall.",
+  chooseDb:"Database",roundLength:"Round length",allEvents:"All events",
+  upload:"Upload your own CSV (YEARS, DESCRIPTION)",
+  myUpload:"My upload",
+  loaded:n=>`Events: ${n}`,loading:"Loading…",
+  study:"Study",studySub:"See year + event.",
+  year:"Guess the year",yearSub:"See event, recall the date.",
+  event:"Hard mode",eventSub:"See date, reconstruct the event.",
+  next:"Next →",check:"Check answer",skip:"Skip",pressEnter:"Press Enter to continue",
+  whatHappened:"What happened in:",
+  yearPlaceholder:"e.g. 1789, 1914–1918, September 1939",
+  eventPlaceholder:"Describe what happened in your own words...",
+  eventHint:"State the essential facts; you don't need the exact sentence. (Ctrl+Enter to check)",
+  hintAny:"Dates can be exact years, ranges, approximate dates, or month + year.",
+  hintDay:"⚠ Exact date required: day and month (e.g. 1. 5.).",
+  hintRange:"⚠ Exact dates required: start and end, with day, month and year. The year alone counts as Close.",
+  hintFull:"⚠ Exact date required: day, month and year (e.g. 1. 5. 2004). The year alone counts as Close.",
+  vCorrect:"Correct",vPartial:"Close",vIncorrect:"Incorrect",
+  yCorrect:"You got the exact date.",
+  yPartial:"You got the main year right, but the date format or details differ.",
+  yPartialExact:"You got the year right, but the exact date was required.",
+  yIncorrect:"That's not the date on record.",
+  correctDate:"Correct date:",
+  eCorrect:"You captured the essential information.",
+  ePartial:"You remembered some important information, but you're missing key details.",
+  eIncorrect:"Not enough of the key information was included.",
+  similarity:"Similarity score:",missed:"Some concepts you may have missed:",reference:"Reference:",
+  roundDone:"Round complete!",
+  studyDone:n=>`Events reviewed: ${n}`,
+  quizDone:r=>`Correct: ${r.correct} · Close: ${r.partial} · Incorrect: ${r.incorrect} · Skipped: ${r.skipped}`,
+  newRound:"New round →",repeatMissed:n=>`Repeat missed (${n})`,
+  statistics:"Statistics",correct:"Correct",wrong:"Wrong",score:"Score",
+  resetStats:"Reset statistics",deleteUploads:"Delete uploaded databases",
+  confirmDelete:"Delete all uploaded databases saved in this browser?",
+  loadFailed:"Could not load the selected database.",
+  errEmpty:"CSV is empty.",errColumns:"CSV must contain YEARS and DESCRIPTION columns.",errRows:"No valid rows found."
+ },
+ sl:{
+  title:"Vadnica zgodovine",
+  subtitle:"Vadi letnice in dogodke, od lahke ponovitve do težjega priklica.",
+  chooseDb:"Zbirka",roundLength:"Dolžina kroga",allEvents:"Vsi dogodki",
+  upload:"Naloži svoj CSV (YEARS, DESCRIPTION)",
+  myUpload:"Moja",
+  loaded:n=>`Dogodkov: ${n}`,loading:"Nalagam …",
+  study:"Učenje",studySub:"Vidiš letnico in dogodek.",
+  year:"Ugani letnico",yearSub:"Vidiš dogodek, vpišeš datum.",
+  event:"Težji način",eventSub:"Vidiš datum, opišeš dogodek.",
+  next:"Naprej →",check:"Preveri odgovor",skip:"Preskoči",pressEnter:"Za nadaljevanje pritisni Enter",
+  whatHappened:"Kaj se je zgodilo:",
+  yearPlaceholder:"npr. 1789, 1914–1918, september 1939",
+  eventPlaceholder:"S svojimi besedami opiši, kaj se je zgodilo ...",
+  eventHint:"Navedi bistvena dejstva, ni treba dobesedno. (Ctrl+Enter za preverjanje)",
+  hintAny:"Vpišeš lahko letnico, obdobje, približen datum ali mesec in leto.",
+  hintDay:"⚠ Potreben je točen datum: dan in mesec (npr. 1. 5.).",
+  hintRange:"⚠ Potrebna sta točna datuma: začetek in konec, z dnevom, mesecem in letom. Samo letnica šteje kot »Skoraj«.",
+  hintFull:"⚠ Potreben je točen datum: dan, mesec in leto (npr. 1. 5. 2004). Samo letnica šteje kot »Skoraj«.",
+  vCorrect:"Pravilno",vPartial:"Skoraj",vIncorrect:"Napačno",
+  yCorrect:"Datum je pravilen.",
+  yPartial:"Glavna letnica je prava, zapis ali podrobnosti pa se razlikujejo.",
+  yPartialExact:"Letnica je prava, potreben pa je bil točen datum.",
+  yIncorrect:"To ni pravi datum.",
+  correctDate:"Pravilen datum:",
+  eCorrect:"Bistvo je zajeto.",
+  ePartial:"Nekaj pomembnega je navedeno, manjkajo pa ključne podrobnosti.",
+  eIncorrect:"V odgovoru je premalo ključnih podatkov.",
+  similarity:"Ujemanje:",missed:"Morda manjka:",reference:"Zapis v zbirki:",
+  roundDone:"Srečno na maturi!",
+  studyDone:n=>`Pregledanih dogodkov: ${n}`,
+  quizDone:r=>`Pravilno: ${r.correct} · Skoraj: ${r.partial} · Napačno: ${r.incorrect} · Preskočeno: ${r.skipped}`,
+  newRound:"Nov krog →",repeatMissed:n=>`Ponovi zgrešene (${n})`,
+  statistics:"Statistika",correct:"Pravilno",wrong:"Napačno",score:"Uspešnost",
+  resetStats:"Ponastavi statistiko",deleteUploads:"Izbriši naložene zbirke",
+  confirmDelete:"Izbrišem vse naložene zbirke, shranjene v tem brskalniku?",
+  loadFailed:"Izbrane zbirke ni bilo mogoče naložiti.",
+  errEmpty:"CSV je prazen.",errColumns:"CSV mora imeti stolpca YEARS in DESCRIPTION.",errRows:"Ni veljavnih vrstic."
+ }
+};
+let lang=localStorage.getItem(LANG_KEY);
+if(!TEXT[lang])lang=(navigator.language||"").toLowerCase().startsWith("sl")?"sl":"en";
+const t=(key,arg)=>{const v=TEXT[lang][key];return typeof v==="function"?v(arg):v};
+
+let builtins=[];        // built-in files that really exist
 let database=[];
+let dbName="";
+let deck=[];            // shuffled events not asked yet
+let round=[];           // events in the current round
+let position=0;
+let missed=[];
+let tally={};
 let current=null;
+let result=null;        // last checked answer, kept so it can be re-rendered in the other language
 let mode="study";
-let questionNo=0;
+let statusKey="loading";
 
 let stats=JSON.parse(localStorage.getItem(STATS_KEY)||'{"correct":0,"wrong":0}');
 
@@ -273,6 +434,29 @@ const $=id=>document.getElementById(id);
 
 function escapeHTML(s){
  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+}
+
+/* ---------------- Language ---------------- */
+function applyLanguage(){
+ document.documentElement.lang=lang;
+ document.title=t("title");
+ document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
+ document.querySelectorAll("[data-i18n-label]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.i18nLabel)));
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ const selected=$("databaseSelect").value;
+ loadDatabaseOptions();
+ if(selected)$("databaseSelect").value=selected;
+ showStatus();
+ if(current)showYearHint();
+ showResult();
+ showFinish();
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
+ lang=b.dataset.lang;localStorage.setItem(LANG_KEY,lang);applyLanguage();
+});
+function showStatus(){
+ $("status").textContent=statusKey==="loaded"?t("loaded",database.length):t(statusKey);
 }
 
 /* ---------------- CSV parser ---------------- */
@@ -296,53 +480,48 @@ function parseCSV(text){
 
 function rowsToDatabase(text){
  const rows=parseCSV(text);
- if(rows.length<2) throw new Error("CSV is empty.");
+ if(rows.length<2) throw new Error(t("errEmpty"));
  const headers=rows[0].map(x=>x.trim().toUpperCase());
  const yi=headers.indexOf("YEARS"), di=headers.indexOf("DESCRIPTION");
- if(yi<0||di<0) throw new Error("CSV must contain YEARS and DESCRIPTION columns.");
+ if(yi<0||di<0) throw new Error(t("errColumns"));
  const out=[];
  for(let i=1;i<rows.length;i++){
   if(rows[i][yi]?.trim() && rows[i][di]?.trim())
    out.push({year:rows[i][yi].trim(),description:rows[i][di].trim()});
  }
- if(!out.length) throw new Error("No valid rows found.");
+ if(!out.length) throw new Error(t("errRows"));
  return out;
 }
 
 /* ---------------- Database handling ---------------- */
+function savedUploads(){return JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}
+
 function loadDatabaseOptions(){
  const select=$("databaseSelect"); select.innerHTML="";
- BUILTIN_CSVS.forEach((d,i)=>{
-  const o=document.createElement("option");
-  o.value="builtin:"+i;o.textContent="Built-in: "+d.name;
-  select.appendChild(o);
- });
- const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
- Object.keys(saved).forEach(name=>{
-  const o=document.createElement("option");
-  o.value="upload:"+name;o.textContent="My upload: "+name;
-  select.appendChild(o);
- });
+ const add=(value,text)=>{const o=document.createElement("option");o.value=value;o.textContent=text;select.appendChild(o)};
+ builtins.forEach(d=>add("builtin:"+d.file,d.name));
+ Object.keys(savedUploads()).forEach(name=>add("upload:"+name,t("myUpload")+": "+name));
+}
+
+function useDatabase(rows,name){
+ database=rows;dbName=name;deck=[];statusKey="loaded";showStatus();startRound();
 }
 
 async function loadSelectedDatabase(){
  const value=$("databaseSelect").value;
  try{
   if(value.startsWith("builtin:")){
-   const d=BUILTIN_CSVS[Number(value.split(":")[1])];
-   const response=await fetch(d.file+"?v="+Date.now());
-   if(!response.ok) throw new Error("File not found: "+d.file);
-   database=rowsToDatabase(await response.text());
-   $("status").textContent=`${database.length} events loaded from ${d.file}`;
+   const file=value.slice(8);
+   const response=await fetch(encodeURIComponent(file)+"?v="+Date.now());
+   if(!response.ok) throw new Error(file+" ("+response.status+")");
+   useDatabase(rowsToDatabase(await response.text()),file);
   } else {
-   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
-   database=saved[value.slice(7)]||[];
-   $("status").textContent=`${database.length} events loaded from saved upload`;
+   const name=value.slice(7);
+   useDatabase(savedUploads()[name]||[],name);
   }
-  questionNo=0; nextQuestion();
  }catch(e){
-  database=[];$("status").textContent="Could not load database: "+e.message;
-  alert("Could not load the selected database.\n\n"+e.message);
+  database=[];statusKey="loadFailed";showStatus();
+  alert(t("loadFailed")+"\n\n"+e.message);
  }
 }
 
@@ -352,23 +531,22 @@ $("csvFile").addEventListener("change",e=>{
  reader.onload=()=>{
   try{
    const parsed=rowsToDatabase(reader.result);
-   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+   const saved=savedUploads();
    saved[file.name]=parsed;
    localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
    loadDatabaseOptions();
    $("databaseSelect").value="upload:"+file.name;
-   database=parsed;
-   $("status").textContent=`${parsed.length} events loaded and saved in this browser`;
-   questionNo=0;nextQuestion();
+   useDatabase(parsed,file.name);
   }catch(err){alert(err.message)}
  };
  reader.readAsText(file);
+ e.target.value="";
 });
 
 $("databaseSelect").addEventListener("change",loadSelectedDatabase);
 
 $("deleteUploads").onclick=()=>{
- if(confirm("Delete all uploaded databases saved in this browser?")){
+ if(confirm(t("confirmDelete"))){
   localStorage.removeItem(STORAGE_KEY);loadDatabaseOptions();
   loadSelectedDatabase();
  }
@@ -377,60 +555,122 @@ $("deleteUploads").onclick=()=>{
 /* ---------------- Modes ---------------- */
 document.querySelectorAll(".mode").forEach(btn=>{
  btn.onclick=()=>{
-  document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));
-  btn.classList.add("active"); mode=btn.dataset.mode;
-  ["studyMode","yearMode","eventMode"].forEach(x=>$(x).classList.add("hidden"));
-  $(mode+"Mode").classList.remove("hidden");
-  nextQuestion();
+  document.querySelectorAll(".mode").forEach(x=>{x.classList.toggle("active",x===btn);x.setAttribute("aria-pressed",x===btn)});
+  mode=btn.dataset.mode;
+  startRound();
  };
 });
 
-/* ---------------- Answer/next-question state ----------------
-   Each of the "year" and "event" modes has two button groups:
-   - "<prefix>AnswerActions": Check answer + Skip (shown while unanswered)
-   - "<prefix>NextActions":   Next question (shown once answered)
-   This keeps a next-question control always reachable, and stops
-   the Check button from being clicked twice for the same question.
-------------------------------------------------------------- */
+/* ---------------- Rounds ----------------
+   Events are drawn from a shuffled deck, so nothing repeats
+   until every event in the database has been asked once.
+------------------------------------------- */
+function shuffle(a){
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+$("roundSelect").value=localStorage.getItem(ROUND_KEY)||"25";
+if(!$("roundSelect").value)$("roundSelect").value="25";
+$("roundSelect").onchange=()=>{localStorage.setItem(ROUND_KEY,$("roundSelect").value);startRound()};
+
+function startRound(events){
+ if(!database.length)return;
+ if(events)round=shuffle([...events]);
+ else{
+  const size=Math.min(Number($("roundSelect").value)||database.length,database.length);
+  // Unseen questions of an abandoned round go back into the deck
+  if(!round.repeat)deck.push(...round.slice(position).filter(x=>database.includes(x)&&!deck.includes(x)));
+  shuffle(deck);
+  round=deck.splice(0,size);
+  if(round.length<size){
+   deck=shuffle(database.filter(x=>!round.includes(x)));
+   round.push(...deck.splice(0,size-round.length));
+  }
+ }
+ round.repeat=!!events;
+ position=0;missed=[];tally={correct:0,partial:0,incorrect:0,skipped:0};
+ showQuestion();
+}
+
 function setAnsweringState(prefix,isAnswering){
  $(prefix+"AnswerActions").classList.toggle("hidden",!isAnswering);
  $(prefix+"NextActions").classList.toggle("hidden",isAnswering);
  $(prefix+"ContinueHint").classList.toggle("hidden",isAnswering);
 }
 
-function nextQuestion(){
- if(!database.length){return}
- current=database[Math.floor(Math.random()*database.length)];
- questionNo++;
- $("yearResult").innerHTML="";$("eventResult").innerHTML="";
+function showQuestion(){
+ const done=position>=round.length;
+ ["study","year","event"].forEach(m=>$(m+"Mode").classList.toggle("hidden",done||m!==mode));
+ $("finish").classList.toggle("hidden",!done);
+ $("progressFill").style.width=(position/round.length*100)+"%";
+ $("progressText").textContent=Math.min(position+1,round.length)+" / "+round.length;
+ result=null;showResult();
+ if(done){current=null;showFinish();setTimeout(()=>$("finishTitle").focus({preventScroll:true}),50);return}
+ current=round[position];
  if(mode==="study"){
   $("studyYear").textContent=current.year;
   $("studyDescription").textContent=current.description;
-  $("studyProgress").textContent=`Question ${questionNo} · ${database.length} events in this database`;
  }
  if(mode==="year"){
   $("yearQuestion").textContent=current.description;
   $("yearAnswer").value="";
   $("yearAnswer").readOnly=false;
+  showYearHint();
   setAnsweringState("year",true);
-  $("yearProgress").textContent=`Question ${questionNo}`;
-  setTimeout(()=>$("yearAnswer").focus(),50);
+  setTimeout(()=>$("yearAnswer").focus({preventScroll:true}),50);
  }
  if(mode==="event"){
   $("eventYear").textContent=current.year;
   $("eventAnswer").value="";
   $("eventAnswer").readOnly=false;
   setAnsweringState("event",true);
-  $("eventProgress").textContent=`Question ${questionNo}`;
-  setTimeout(()=>$("eventAnswer").focus(),50);
+  setTimeout(()=>$("eventAnswer").focus({preventScroll:true}),50);
  }
 }
+function nextQuestion(){if(!current)return;position++;showQuestion()}
+function skipQuestion(){if(!current)return;tally.skipped++;missed.push(current);nextQuestion()}
+
+function showFinish(){
+ if($("finish").classList.contains("hidden"))return;
+ $("finishTitle").textContent=/matur/i.test(dbName)?TEXT.sl.roundDone:t("roundDone");
+ $("finishSummary").textContent=mode==="study"?t("studyDone",round.length):t("quizDone",tally);
+ $("repeatMissed").textContent=t("repeatMissed",missed.length);
+ $("repeatMissed").classList.toggle("hidden",!missed.length);
+}
+$("newRound").onclick=()=>startRound();
+$("repeatMissed").onclick=()=>startRound(missed);
 
 $("studyNext").onclick=nextQuestion;
-$("yearSkip").onclick=nextQuestion;
+$("yearSkip").onclick=skipQuestion;
 $("yearNext").onclick=nextQuestion;
-$("eventSkip").onclick=nextQuestion;
+$("eventSkip").onclick=skipQuestion;
 $("eventNext").onclick=nextQuestion;
+
+/* ---------------- Results ---------------- */
+function recordResult(r){
+ result=r;tally[r.cls]++;
+ if(r.cls!=="correct")missed.push(current);
+ stats[r.cls==="correct"?"correct":"wrong"]++;saveStats();
+ showResult();
+ const p=r.prefix;
+ $(p+"Answer").readOnly=true;
+ setAnsweringState(p,false);
+ setTimeout(()=>$(p+"Next").focus(),50);
+}
+function showResult(){
+ $("yearResult").innerHTML="";$("eventResult").innerHTML="";
+ if(!result)return;
+ const r=result,cap=r.cls[0].toUpperCase()+r.cls.slice(1);
+ let details;
+ if(r.prefix==="year")details=`<div class="details">${t("correctDate")} <b>${escapeHTML(current.year)}</b></div>`;
+ else{
+  const chips=r.missing.map(x=>`<span class="chip">${escapeHTML(x)}</span>`).join("");
+  details=`<div class="details"><b>${t("similarity")}</b> ${Math.round(r.score*100)}%</div>`
+   +(chips?`<div class="details"><b>${t("missed")}</b><div class="chips">${chips}</div></div>`:"")
+   +`<div class="details"><b>${t("reference")}</b> ${escapeHTML(current.description)}</div>`;
+ }
+ $(r.prefix+"Result").innerHTML=`<div class="result ${r.cls}"><span class="verdict verdict-${r.cls}">${t("v"+cap)}</span>${t(r.msg)}${details}</div>`;
+}
 
 /* ---------------- Flexible date evaluation ---------------- */
 function normalizeDate(s){
@@ -439,7 +679,45 @@ function normalizeDate(s){
 function extractYears(s){
  return [...String(s).matchAll(/(?:c\.\s*)?(\d{1,4})(?:\s*(?:bc|bce|ad|ce))?/gi)].map(m=>m[1]);
 }
+/* Full dates (day + month, usually with a year).
+   parseFullDate("28. 7. 1914") -> {days:["28.7"], years:[1914]}
+   Also reads month names (Slovenian/English), 28/7/1914 and 1914-07-28. */
+const MONTHS=["jan","feb","mar","apr","ma[jy]","jun","jul","a[vu]g","sep","o[kc]t","nov","de[cz]"];
+function parseFullDate(s){
+ let t=normalizeDate(s).replace(/\bob \d{1,2}\. uri/g,"")
+  .replace(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g,"$3. $2. $1");
+ const months=f=>MONTHS.forEach((m,i)=>{t=f(t,"\\b"+m+"[a-z]*\\.?",i+1)});
+ // "28. julij" -> "28. 7."
+ months((x,m,n)=>x.replace(new RegExp("\\b(\\d{1,2})\\.? ?"+m,"g"),"$1. "+n+". "));
+ // "July 28" -> "28. 7."
+ months((x,m,n)=>x.replace(new RegExp(m+" (\\d{1,2})\\b","g"),"$1. "+n+". "));
+ // A month without a day is not a full date
+ months((x,m)=>x.replace(new RegExp(m,"g")," "));
+ // "1.-15. 5." -> "1. 5.-15. 5."
+ t=t.replace(/(\b\d{1,2}[.\/ ]+)?\b(\d{1,2})\.? ?- ?(\d{1,2})[.\/ ]+(\d{1,2})\b/g,
+  (all,pre,d1,d2,m)=>pre?all:`${d1}. ${m}.-${d2}. ${m}.`);
+ const days=[];
+ t=t.replace(/\b(\d{1,2})[.\/ ]+(\d{1,2})\b/g,(all,d,m)=>{
+  if(+d<1||+d>31||+m<1||+m>12)return all;
+  days.push(+d+"."+ +m);return " ";
+ });
+ const years=[...new Set((t.match(/\d+/g)||[]).map(Number))];
+ return {days,years};
+}
+function showYearHint(){
+ const x=parseFullDate(current.year), el=$("yearHint");
+ const exact=x.days.length>0;
+ el.classList.toggle("exact-date",exact);
+ el.textContent=t(!exact?"hintAny":!x.years.length?"hintDay":x.days.length>1?"hintRange":"hintFull");
+}
 function dateEquivalent(expected,user){
+ const ef=parseFullDate(expected);
+ if(ef.days.length){
+  const uf=parseFullDate(user);
+  const sameYears=ef.years.join()===uf.years.join();
+  if(sameYears&&ef.days.join()===uf.days.join())return 1;
+  return ef.years.length&&ef.years[0]===uf.years[0]?.75:0;
+ }
  const e=normalizeDate(expected),u=normalizeDate(user);
  if(e===u)return 1;
  const ey=extractYears(e),uy=extractYears(u);
@@ -454,20 +732,16 @@ function dateEquivalent(expected,user){
 }
 
 $("checkYear").onclick=()=>{
- if(!current)return;
+ if(!current||result)return;
  const answer=$("yearAnswer").value.trim();if(!answer)return;
  const score=dateEquivalent(current.year,answer);
- stats[score>=.9?"correct":"wrong"]++;saveStats();
  const cls=score>=.9?"correct":score>=.7?"partial":"incorrect";
- const verdict=score>=.9?"Correct":score>=.7?"Close":"Incorrect";
- const msg=score>=.9?"You got the exact date.":score>=.7?"You got the main year right, but the date format or details differ.":"That's not the date on record.";
- $("yearResult").innerHTML=`<div class="result ${cls}"><span class="verdict verdict-${cls}">${verdict}</span>${msg}<div class="details">Correct date: <b>${escapeHTML(current.year)}</b></div></div>`;
- $("yearAnswer").readOnly=true;
- setAnsweringState("year",false);
- setTimeout(()=>$("yearNext").focus(),50);
+ const msg=cls==="correct"?"yCorrect":cls==="incorrect"?"yIncorrect":parseFullDate(current.year).days.length?"yPartialExact":"yPartial";
+ recordResult({prefix:"year",cls,msg});
 };
 $("yearAnswer").addEventListener("keydown",e=>{
  if(e.key!=="Enter")return;
+ e.preventDefault();
  if($("yearAnswer").readOnly){$("yearNext").click()} else {$("checkYear").click()}
 });
 
@@ -480,7 +754,7 @@ $("yearAnswer").addEventListener("keydown",e=>{
    - simple synonym groups
    This is deliberately forgiving about wording.
 ------------------------------------------------------------- */
-const STOP=new Set(("the a an and or of to in on at by for from with into during after before was were is are be been being has have had this that these those their his her its they them he she it as than then which who what when where how not also very one two three four five six seven eight nine ten event year began ended made became called known first second third officially later against between over under during").split(" "));
+const STOP=new Set(("the a an and or of to in on at by for from with into during after before was were is are be been being has have had this that these those their his her its they them he she it as than then which who what when where how not also very one two three four five six seven eight nine ten event year began ended made became called known first second third officially later against between over under during med pri proti pred ter kot ali iz ob nad pod smo ima bil bila bilo prvi prva prvo").split(" "));
 
 const SYNONYMS=[
  ["signed","concluded","agreed","adopted"],
@@ -522,17 +796,22 @@ function synonymMatch(a,b){
  for(const group of SYNONYMS){
   if(group.includes(a)&&group.includes(b))return .88;
  }
+ // Inflected forms share a long beginning: "francoska" / "francoske"
+ let p=0;while(p<a.length&&a[p]===b[p])p++;
+ if(p>=4&&p/Math.max(a.length,b.length)>=.65)return .9;
  if(a.length>=6&&b.length>=6&&(a.includes(b)||b.includes(a)))return .78;
  return 0;
 }
 function importantConcepts(text){
  const words=tokenize(text);
  const freq={};words.forEach(w=>freq[w]=(freq[w]||0)+1);
- return [...new Set(words)].filter(w=>w.length>=4).sort((a,b)=>(b.length+freq[b])-(a.length+freq[a]));
+ const unique=[...new Set(words)], long=unique.filter(w=>w.length>=4);
+ // Short entries such as "KID" or "NEP" have no longer words
+ return (long.length?long:unique).sort((a,b)=>(b.length+freq[b])-(a.length+freq[a]));
 }
 function hardScore(reference,answer){
- const r=importantConcepts(reference), a=importantConcepts(answer);
- if(!r.length)return 0;
+ const r=importantConcepts(reference), a=[...new Set(tokenize(answer))];
+ if(!r.length)return {score:reference.trim().toLowerCase()===answer.trim().toLowerCase()?1:0,matched:[],missing:[]};
  let matched=0;const matchedWords=[],missing=[];
  for(const rw of r){
   let best=0,bestWord="";
@@ -551,22 +830,15 @@ function hardScore(reference,answer){
 }
 
 $("checkEvent").onclick=()=>{
- if(!current)return;
+ if(!current||result)return;
  const answer=$("eventAnswer").value.trim();if(!answer)return;
  const r=hardScore(current.description,answer);
- let cls,verdict,msg;
- if(r.score>=.72){cls="correct";verdict="Correct";msg="You captured the essential information."}
- else if(r.score>=.48){cls="partial";verdict="Close";msg="You remembered some important information, but you're missing key details."}
- else {cls="incorrect";verdict="Incorrect";msg="Not enough of the key information was included."}
- stats[r.score>=.72?"correct":"wrong"]++;saveStats();
- const missing=r.missing.length?`<div class="chips">${r.missing.map(x=>`<span class="chip">${escapeHTML(x)}</span>`).join("")}</div>`:"";
- $("eventResult").innerHTML=`<div class="result ${cls}"><span class="verdict verdict-${cls}">${verdict}</span>${msg}<div class="details"><b>Similarity score:</b> ${Math.round(r.score*100)}%</div>${r.missing.length?`<div class="details"><b>Some concepts you may have missed:</b>${missing}</div>`:""}<div class="details"><b>Reference:</b> ${escapeHTML(current.description)}</div></div>`;
- $("eventAnswer").readOnly=true;
- setAnsweringState("event",false);
- setTimeout(()=>$("eventNext").focus(),50);
+ const cls=r.score>=.72?"correct":r.score>=.48?"partial":"incorrect";
+ recordResult({prefix:"event",cls,msg:cls==="correct"?"eCorrect":cls==="partial"?"ePartial":"eIncorrect",score:r.score,missing:r.missing});
 };
 $("eventAnswer").addEventListener("keydown",e=>{
- if(!(e.ctrlKey&&e.key==="Enter"))return;
+ if(!((e.ctrlKey||e.metaKey)&&e.key==="Enter"))return;
+ e.preventDefault();
  if($("eventAnswer").readOnly){$("eventNext").click()} else {$("checkEvent").click()}
 });
 
@@ -580,10 +852,15 @@ function updateStats(){
 $("resetStats").onclick=()=>{stats={correct:0,wrong:0};saveStats()};
 
 /* ---------------- Startup ---------------- */
-loadDatabaseOptions();
-updateStats();
-$("databaseSelect").value="builtin:0";
-loadSelectedDatabase();
+(async()=>{
+ applyLanguage();updateStats();
+ const found=await Promise.all(BUILTIN_CSVS.map(d=>
+  fetch(encodeURIComponent(d.file),{method:"HEAD"}).then(r=>r.ok,()=>false)));
+ builtins=BUILTIN_CSVS.filter((d,i)=>found[i]);
+ loadDatabaseOptions();
+ if($("databaseSelect").options.length)loadSelectedDatabase();
+ else{statusKey="loadFailed";showStatus()}
+})();
 </script>
 </body>
 </html>

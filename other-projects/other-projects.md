@@ -5,17 +5,18 @@ title: "Other Projects"
 
 {% include base_path %}
 
-Things I make outside the lab: books, music, games, language notes and small tools for learning.
+Things I make outside the lab: books, music, games, language notes and small tools for learning and other stuff.
 
 ## Books
 
 | Title            | Year   | Language | Description                                                 |
 | --------         | ------ | ---------|------------------------------------------------------------ |
+| Temačne misli *(not published)*    | – | SLO | Zbirka krajših kriminalk.  |
+| Čarovniki na Škotskem *(not published)*     | –   | SLO | Fantastično zgodovinski roman o čarovnikih v Združenem Kraljestvu v času širjenja rimskega imperija.  |
+| [Zagrebški poljub](https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoicGhVUGpodm4vellHOURManZueFdGNjVvSXFPeTIxS0lGc3FjejR5bS8vV0RKV2ZwZ01wSVV0eVZ1aWFEZSs2ViIsImgiOiJPTkEiLCJzIjoieXRwdStSZnZvM2xYWDlGYUMxTXB3QT09IiwiaSI6IlhvekNmbXpyTkljK2RWSU0ifQ==)    | 2026   | SLO | Romance Short Story |
 | [Poproszę dwa](https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoiTVlXZU43c2c1VG1hVGNiYmRXbmp5UHNIVjlycUVZVkpsOE5TeVdVNk9BTVpzY1lhdllnMGNlRDFpNnpYSUE9PSIsImgiOiJPTkEiLCJzIjoiWk1jU1JleEswMnpDOU1GVHlPczRIQT09IiwiaSI6ImhXc3RFQlFzVFErVDhnT0wifQ==)    | 2026   | ENG | SEP Chronicles Trilogy, Vol. 3, Romance |
 | [Ślimak](https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoiVVY3RHBhVUFZUW5IckJyK1QzNmUrTEdPWFFmRTUwUmFqaFdTVXV1VEtNenVnekJkL2tQU05mWk1pekU9IiwiaCI6Ik9OQSIsInMiOiJERk01U1NEQUsralBLL0VCeDRZK2FRPT0iLCJpIjoib053aUNzYzJwV3JvbUNzMiJ9)    | 2026   | ENG | SEP Chronicles Trilogy, Vol. 2, Romance |
 | [Čekanka obecná](https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoiWnZnOGg2RjhId1h5NzBMaDNWbjl1SWtxT0ZkN3ZCN2NXUkRSYUsxVjVCYmhoREhETHZLRkg2c3pSSUJXamU4PSIsImgiOiJPTkEiLCJzIjoicGhpbmdlcnVUa1lLTE01cjNlYzloUT09IiwiaSI6ImxkSzdUck1sNWdMM0s1MUwifQ==)    | 2025   | ENG | SEP Chronicles Trilogy, Vol. 1, Romance        |
-| Temačne misli *(not published)*    | – | SLO | Zbirka krajših kriminalk.  |
-| Čarovniki na Škotskem *(not published)*     | –   | SLO | Fantastično zgodovinski roman o čarovnikih v Združenem Kraljestvu v času širjenja rimskega imperija.  |
 
 
 ## Music
@@ -23,6 +24,7 @@ Things I make outside the lab: books, music, games, language notes and small too
 
 | Entry            | Year   | Language |   Description                                                          |
 | --------         | ------ | ---------| --------------------------------------------------- |
+| [Tenkrát](https://on.soundcloud.com/3vXibz2SV9qqKKKHW5)    | 2026   | / | Cover of Mirai's Tenkrát.     |
 | [Dan ljubezni](https://youtu.be/tFIPH5T2028)   | 2025   | SLO | Priredba pesmi Dan ljubezni zasedbe Pepel in kri.  |
 | [Nothing Else Matters](https://on.soundcloud.com/gvC9XUIicVoLJOiVVW)    | 2020   | / | Instrumental cover of Metallica's Nothing Else Matters.     |
 | [Yesterday](https://on.soundcloud.com/1Mb6PjJTdW1eUZ1cXa)    | 2019   | / |Instrumental cover of The Beatles' Yesterday.    |
@@ -57,6 +59,7 @@ Things I make outside the lab: books, music, games, language notes and small too
 | --------| ------ | ---------| --------------------------------------------------- |
 | [Medication](https://vidkuralt.github.io/medication/medication.html)  | 2023      | ENG, SLO |   Drug trainer: INN, ATC class, mechanism, pharmacokinetics, indications, side effects and contraindications.  |
 | [Pharmacognosy](https://vidkuralt.github.io/pharmacognosy/pharmacognosy.html)  | 2022     | ENG, SLO          |   Crude-drug trainer: botanical source, constituents, marker compounds, identification and uses.     |
+| [Microbiology](https://vidkuralt.github.io/microbes/microbes.html)  | 2021     | ENG, SLO          |   Slide trainer for the practical exam: bacteria, fungi and parasites, staining, shape, specimens and diseases. 
 | [History practicer](https://vidkuralt.github.io/history_practicer/history_practicer.html)  | 2020     | ENG, SLO      |      Practise historical dates and events.     |
 
 ## Other Tools

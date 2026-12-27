@@ -1,1 +1,798 @@
-<h1>Hello World</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microbiology Trainer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
+
+:root{
+  --paper:#EAE6DA;
+  --card:#FBF9F3;
+  --card-line:#F1EDDF;
+  --ink:#211E19;
+  --ink-soft:#5C5646;
+  --ink-faint:#9C9481;
+  --line:#D8D2BF;
+  --line-strong:#B7AE94;
+  --navy:#2C3B52;
+  --navy-soft:#44577A;
+  --on-navy:#F3F1E7;
+  --stamp:#3B5A45;
+  --stampbg:#E3EBDF;
+  --caution:#8B6420;
+  --cautionbg:#F1E5C6;
+  --danger:#8B2E2E;
+  --dangerbg:#F4E1DD;
+  --radius-sm:4px;
+  --radius-md:7px;
+  --font-serif:'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+  --font-mono:'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-serif);font-size:17px;line-height:1.55}
+
+.container{max-width:900px;margin:44px auto;padding:20px}
+
+/* ---------- Masthead ---------- */
+.masthead{text-align:center;padding-bottom:24px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 8px;font-family:var(--font-serif);font-style:italic;font-weight:700;font-size:clamp(30px,6vw,42px);letter-spacing:.2px;color:var(--ink)}
+.subtitle{margin:0;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.03em;color:var(--ink-soft)}
+
+/* ---------- Cards & section headers ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:26px 26px 24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(33,30,25,.05)}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ink-soft)}
+h2 .step{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:0 0 auto;border:1px solid var(--line-strong);border-radius:3px;font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);background:var(--card-line)}
+h2 .mode-title{color:var(--ink);font-family:var(--font-serif);font-style:italic;font-size:17px;font-weight:700;letter-spacing:0}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* ---------- Practice mode tabs ---------- */
+.modes{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:-2px -2px 0}
+.mode{flex:1;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:13px 12px 11px;cursor:pointer;text-align:left;transition:background .15s ease,border-color .15s ease}
+.mode:hover{background:var(--card-line)}
+.mode b{display:block;font-family:var(--font-serif);font-style:italic;font-weight:700;font-size:15px;color:var(--ink);margin-bottom:3px}
+.mode small{display:block;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-soft);letter-spacing:.01em}
+.mode.active{background:var(--card-line);border-bottom-color:var(--navy)}
+.mode.active b{color:var(--navy)}
+
+/* ---------- Buttons ---------- */
+.btn{font-family:var(--font-mono);font-size:13.5px;font-weight:600;letter-spacing:.02em;border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);border-radius:var(--radius-sm);padding:13px 22px;min-height:46px;cursor:pointer;transition:background .15s ease,transform .08s ease}
+.btn:hover{background:var(--navy-soft)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.secondary,.btn.ghost{background:transparent;color:var(--ink-soft);border-color:var(--line-strong);font-weight:500}
+.btn.secondary:hover,.btn.ghost:hover{background:var(--card-line);color:var(--ink)}
+.btn.primary{background:var(--stamp);border-color:var(--stamp)}
+.btn.primary:hover{background:#2E4636}
+.btn.danger{background:var(--danger);border-color:var(--danger)}
+.btn.danger:hover{background:#732424}
+
+/* ---------- Form controls ---------- */
+select,input,textarea{width:100%;padding:12px 13px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(44,59,82,.12)}
+label{display:block;font-family:var(--font-mono);font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-soft);margin-bottom:8px}
+.upload{display:block;border:1.5px dashed var(--line-strong);background:var(--card-line);padding:18px;border-radius:var(--radius-sm);text-align:center;cursor:pointer;font-family:var(--font-serif);color:var(--ink-soft);transition:background .15s ease,border-color .15s ease}
+.upload:hover{background:#EAE4D2;border-color:var(--navy)}
+.upload small{font-family:var(--font-mono);font-size:11px}
+.hint.exact-date{font-weight:700}
+.status{text-align:center;color:var(--ink-soft);font-family:var(--font-mono);font-size:12px;margin-top:10px}
+.hint{font-family:var(--font-serif);font-style:italic;font-size:13.5px;color:var(--ink-faint);margin-top:8px}
+
+/* ---------- Practice cards ---------- */
+.practice-card{border-top:3px solid var(--navy)}
+.question{text-align:center}
+.prompt-label{font-family:var(--font-serif);font-style:italic;color:var(--ink-soft);font-size:15px;margin-bottom:2px}
+.year{font-family:var(--font-mono);font-weight:700;font-size:clamp(34px,8vw,54px);letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--navy);margin:6px 0 18px}
+.description{font-size:19px;line-height:1.65;max-width:56ch;margin:0 auto}
+
+.answer{max-width:640px;margin:0 auto}
+.answer textarea{text-align:left;min-height:150px;resize:vertical}
+.answer input{text-align:center;font-size:19px}
+.answer textarea[readonly],.answer input[readonly]{background:var(--card-line);color:var(--ink-soft)}
+
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.continue-hint{text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);margin-top:8px}
+
+/* ---------- Results ---------- */
+.result{margin:20px auto 0;padding:16px 18px;border-radius:var(--radius-sm);max-width:640px;line-height:1.6;border-left:3px solid transparent;font-family:var(--font-serif);font-size:16px}
+.result.correct{background:var(--stampbg);color:var(--stamp);border-left-color:var(--stamp)}
+.result.partial{background:var(--cautionbg);color:var(--caution);border-left-color:var(--caution)}
+.result.incorrect{background:var(--dangerbg);color:var(--danger);border-left-color:var(--danger)}
+.verdict{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border:1.5px solid currentColor;border-radius:3px;margin-right:10px;transform:rotate(-2deg)}
+.verdict-correct{color:var(--stamp)}
+.verdict-partial{color:var(--caution)}
+.verdict-incorrect{color:var(--danger)}
+.details{margin-top:9px;color:var(--ink);font-size:15px}
+.details b{color:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{background:var(--card-line);border:1px solid var(--line-strong);color:var(--ink-soft);padding:3px 9px;border-radius:3px;font-family:var(--font-mono);font-size:11px}
+
+.progress{text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);margin-top:16px}
+
+/* ---------- Statistics ---------- */
+.stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;font-family:var(--font-mono);font-size:13px;color:var(--ink-soft)}
+.stats b{display:block;font-size:22px;color:var(--ink);margin-top:4px;font-weight:600}
+.card .actions{margin-top:22px}
+
+.hidden{display:none!important}
+
+/* ---------- Accessibility ---------- */
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:760px){
+  .container{margin:16px auto;padding:14px}
+  .card{padding:20px 18px}
+  .grid{grid-template-columns:1fr}
+  .description{font-size:18px}
+}
+@media (max-width:520px){
+  .modes{flex-direction:column;border-bottom:none;gap:6px}
+  .mode{border-bottom:1px solid var(--line);border-left:3px solid transparent;padding:12px}
+  .mode.active{border-bottom:1px solid var(--line);border-left-color:var(--navy)}
+  .stats{gap:20px 26px}
+  .btn{width:100%}
+  .actions{flex-direction:column}
+}
+
+/* ---------- Language switch ---------- */
+.masthead{position:relative}
+.lang{position:absolute;top:-8px;right:0;display:flex;border:1px solid var(--line-strong);border-radius:var(--radius-sm);overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ink-soft);font-family:var(--font-mono);font-size:12px;font-weight:600;min-width:42px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}
+.lang button:focus-visible{outline-offset:-3px;outline-color:currentColor}
+
+/* ---------- Setup card ---------- */
+.setup{padding-bottom:0;overflow:hidden}
+.setup-row{display:grid;grid-template-columns:1fr 180px;gap:16px}
+.setup-row>*{min-width:0}
+.setup-foot{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:12px 0 18px}
+.setup .status{margin:0}
+.setup .upload{display:inline;margin:0;padding:4px 0;border:0;background:none;font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.setup .upload:hover{color:var(--navy-soft);background:none}
+#csvFile{display:block;position:absolute;width:1px;height:1px;padding:0;opacity:0;pointer-events:none}
+#csvFile:focus-visible+.upload{outline:2px solid var(--navy);outline-offset:3px}
+.setup .modes{margin:0 -26px;border-top:1px solid var(--line);border-bottom:0}
+.setup .mode{padding:15px 18px 13px}
+
+/* ---------- Round progress ---------- */
+.round-head{display:flex;align-items:center;gap:14px;margin-bottom:26px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.track{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--stamp);transition:width .25s ease}
+.practice-card{min-height:330px}
+.practice-card .hint{text-align:center;color:var(--ink-soft)}
+.practice-card .hint.exact-date{color:var(--caution)}
+.answer{margin-top:22px}
+.year{line-height:1.2;text-wrap:balance}
+.description{text-wrap:balance}
+
+/* ---------- End of round ---------- */
+.finish{text-align:center;padding:22px 0 10px}
+.finish-stamp{display:inline-block;max-width:100%;padding:14px 30px 16px;border:3px double var(--stamp);border-radius:6px;color:var(--stamp);font-style:italic;font-weight:700;font-size:clamp(28px,7vw,46px);line-height:1.2;transform:rotate(-3deg);animation:stamp .28s ease-out}
+.finish-stamp:focus{outline:none}
+.finish-summary{margin:28px 0 0;font-family:var(--font-mono);font-size:13.5px;color:var(--ink-soft)}
+@keyframes stamp{from{transform:rotate(-3deg) scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.finish-stamp{animation:none}}
+
+.stats i{font-style:normal}
+.quiet-actions{display:flex;justify-content:center;gap:8px 28px;flex-wrap:wrap;margin-top:20px}
+.link{border:0;background:none;padding:8px 0;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link:hover{color:var(--ink)}
+.link.danger{color:var(--danger)}
+
+@media (max-width:760px){
+  .setup{padding-bottom:0}
+  .setup .modes{margin:0 -18px}
+}
+@media (max-width:520px){
+  .masthead{padding-top:36px}
+  .setup-row{grid-template-columns:1fr 112px;gap:12px}
+  .setup .modes{flex-direction:row;gap:0}
+  .setup .mode{padding:13px 8px;text-align:center;border-left:0;border-bottom:3px solid transparent}
+  .setup .mode.active{border-bottom:3px solid var(--navy)}
+  .setup .mode small{display:none}
+}
+
+/* ---------- Microbiology ---------- */
+.container{max-width:940px}
+.setup .modes{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.setup .mode{background:var(--card);padding:12px 16px 10px;min-width:0}
+.setup .mode:hover,.setup .mode.active{background:var(--card-line)}
+.filters{margin:0 0 18px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.filters summary{cursor:pointer;padding:4px 0;width:max-content}
+.filter-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:10px}
+.filter-grid>*{min-width:0}
+.prompt-label{text-align:center}
+.plant{text-align:center;font-weight:700;font-size:clamp(25px,5vw,38px);line-height:1.25;color:var(--navy);margin:6px 0 4px;text-wrap:balance}
+.plant-sub{text-align:center;font-style:italic;color:var(--ink-soft)}
+.photo{display:block;max-width:100%;max-height:min(60vh,540px);margin:12px auto 0;border-radius:var(--radius-sm);border:1px solid var(--line)}
+.photos{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.photos img{height:210px;max-width:100%;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--line)}
+.choose{margin-top:18px}
+.group.on{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.form{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:10px 16px;align-items:center;max-width:680px;margin:22px auto 0}
+.form label{margin:0}
+.marks{width:100%;margin-top:14px;border-collapse:collapse;color:var(--ink);font-size:15px}
+.marks th,.marks td{padding:8px 10px 8px 0;border-top:1px solid var(--line-strong);text-align:left;vertical-align:top;font-weight:400}
+.marks th{width:34%;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--ink-soft)}
+.marks .mark{width:26px;font-weight:700}
+.marks .correct .mark{color:var(--stamp)}.marks .partial .mark{color:var(--caution)}.marks .incorrect .mark{color:var(--danger)}
+.marks small{display:block;color:var(--ink-soft)}
+.profile .wide{grid-column:1/-1}
+.disclaimer{margin:16px 0 0;text-align:center;font-size:13.5px;font-style:italic;color:var(--ink-soft)}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:22px 0 0}
+.profile>div{padding:10px 0;border-top:1px solid var(--line)}
+.profile dt{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft)}
+.profile dd{margin:2px 0 0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.profile.clues{grid-template-columns:1fr;max-width:640px;margin:16px auto 0}
+.options{display:grid;gap:8px;max-width:640px;margin:22px auto 0}
+.option{padding:12px 15px;min-height:46px;background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius-sm);text-align:left;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+.option:hover:not(:disabled){background:var(--card-line)}
+.option:disabled{cursor:default;color:var(--ink-soft)}
+.option.right{background:var(--stampbg);border-color:var(--stamp);color:var(--stamp)}
+.option.bad{background:var(--dangerbg);border-color:var(--danger);color:var(--danger)}
+.details.small{font-size:13.5px;color:var(--ink-soft)}
+.empty{text-align:center;padding:60px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px 18px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.statgrid span,.statgrid b,.statgrid small{display:block}
+.statgrid b{font-size:20px;color:var(--ink);font-weight:600;line-height:1.4}
+@media (max-width:760px){
+  .setup .modes{grid-template-columns:repeat(3,1fr)}
+  .filter-grid,.profile{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .setup .mode{padding:12px 6px;display:flex;align-items:center;justify-content:center}
+  .setup .mode b{font-size:13.5px;margin:0;line-height:1.25;hyphens:auto}
+  .statgrid{grid-template-columns:1fr 1fr}
+  .form{grid-template-columns:1fr;gap:4px}
+  .form select,.form input{margin-bottom:10px}
+  .photos img{height:auto;max-height:260px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="masthead">
+<div class="lang" role="group" aria-label="Language / Jezik">
+<button type="button" data-lang="sl" lang="sl" title="Slovenščina">SL</button>
+<button type="button" data-lang="en" lang="en" title="English">EN</button>
+</div>
+<h1 data-i18n="title"></h1>
+<p class="subtitle" data-i18n="subtitle"></p>
+</header>
+
+<div class="card setup">
+<div class="setup-row">
+<div><label for="db" data-i18n="chooseDb"></label><select id="db"></select></div>
+<div><label for="roundSelect" data-i18n="roundLength"></label>
+<select id="roundSelect"><option>3</option><option>10</option><option>25</option><option>50</option><option value="0" data-i18n="all"></option></select></div>
+</div>
+<div class="setup-foot">
+<span class="status" id="status" role="status"></span>
+<span><input id="csvFile" type="file" accept=".csv"><label class="upload" for="csvFile" data-i18n="upload"></label></span>
+</div>
+<details class="filters" open>
+<summary data-i18n="filters"></summary>
+<div class="filter-grid">
+<div><label for="group" data-i18n="group"></label><select id="group"></select></div>
+<div><label for="family" data-i18n="family"></label><select id="family"></select></div>
+<div><label for="search" data-i18n="search"></label><input id="search" type="search" autocomplete="off" data-i18n-placeholder="searchPh"></div>
+</div>
+<button class="link" id="clear" data-i18n="clear"></button>
+</details>
+<div class="modes" id="modes"></div>
+</div>
+
+<div class="card practice-card">
+<div class="round-head" id="roundHead"><div class="track"><div class="fill" id="progressFill"></div></div><span id="progressText"></span></div>
+<div id="stage"></div>
+<div class="finish hidden" id="finish">
+<div class="finish-stamp" id="finishTitle" tabindex="-1" data-i18n="roundDone"></div>
+<p class="finish-summary" id="finishSummary"></p>
+<div class="actions">
+<button class="btn primary" id="newRound" data-i18n="newRound"></button>
+<button class="btn ghost" id="repeatMissed"></button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2 data-i18n="statistics"></h2>
+<div class="statgrid" id="statgrid"></div>
+<div class="quiet-actions">
+<button class="link" id="resetStats" data-i18n="resetStats"></button>
+<button class="link danger" id="deleteUploads" data-i18n="deleteUploads"></button>
+</div>
+<p class="disclaimer" data-i18n="disclaimer"></p>
+</div>
+
+</div>
+
+<script>
+/* ==========================================================
+   CONFIGURATION
+   Built-in databases are CSV files beside this page.
+   Files that are missing or have no rows are left out of the menu.
+   Required column: ime. "skupina" is Bakterija, Gliva or Parazit.
+   "slike" holds slide photos separated by ";".
+========================================================== */
+const BUILTIN=[
+ {name:"Mikrobiologija – praktični kolokvij",file:"mikrobiologija.csv"}
+];
+const GLOSSARY_FILE="slovarcek.csv";
+const REQUIRED=["ime"];
+const UPLOADS_KEY="microbesUploaded",STATS_KEY="microbesStats",LANG_KEY="microbesLang",ROUND_KEY="microbesRound";
+
+/* ---------------- Interface texts ---------------- */
+const TEXT={
+en:{
+ title:"Microbiology Trainer",subtitle:"Bacteria, fungi and parasites under the microscope.",
+ chooseDb:"Database",roundLength:"Round length",all:"All",upload:"Upload your own CSV",myUpload:"My upload",
+ filters:"Filters",family:"Subgroup",group:"Group",search:"Search",searchPh:"Organism, disease, medium...",clear:"Clear filters",
+ allFamilies:"All subgroups",allGroups:"All groups",loading:"Loading…",
+ count:n=>`Slides and organisms: ${n}`,countTerms:n=>`Terms: ${n}`,noMatch:"No organisms match the filters.",
+ m_study:["Study","Photo and profile"],m_exam:["Practical exam","Photo → whole form"],m_photo:["Slide","Photo → name"],m_photomc:["Slide, 1 of 4","Photo → choose"],
+ m_stain:["Staining","Organism → stain"],m_shape:["Shape","Shape and arrangement"],m_specimen:["Specimen","Parasite → specimen"],m_disease:["Disease","Disease → organism"],
+ m_identify:["Identify","Description → name"],m_cases:["Multiple choice","Description → 1 of 4"],m_flash:["Flashcards","Recall and flip"],m_glossary:["Glossary","Definition → term"],
+ q_exam:"Describe what you see in the slide:",q_photo:"Which organism is on the slide?",q_photomc:"Which organism is on the slide?",q_stain:"How does it stain:",q_shape:"Shape and arrangement of cells:",
+ q_specimen:"In which specimen do we look for:",q_disease:"Which organism causes or transmits this?",q_identify:"Which organism is described?",q_cases:"Which organism is described?",q_flash:"What do you know about:",q_glossary:"Which term matches the definition?",
+ ph_name:"Latin name, e.g. Escherichia coli",ph_list:"List the key terms...",areaHint:"Key terms are enough. (Ctrl+Enter to check)",
+ chooseGroup:"First decide what it is:",g_Bakterija:"Bacterium",g_Gliva:"Fungus",g_Parazit:"Parasite",pick:"Choose…",
+ e_ime:"Possible genus/species",e_barvanje:"Gram reaction / other stain",e_oblika:"Cell shape",e_razporeditev:"Arrangement",e_posebnosti:"Special features (culture/specimen, spores, capsule...)",
+ e_rod:"Possible genus",e_tip:"Yeast / filamentous fungus",e_parazit:"Name of the parasite",e_razvojna_oblika:"Developmental stage",e_deblo:"Protozoan / helminth / arthropod",e_kuznina:"Type of specimen",
+ wrongGroup:"Wrong group.",points:p=>`Points: ${p}`,noAnswer:"no answer",
+ disclaimer:"For studying only.",
+ next:"Next →",check:"Check answer",skip:"Skip",pressEnter:"Press Enter to continue",reveal:"Show profile",knew:"I knew it",didnt:"I didn't",
+ vCorrect:"Correct",vPartial:"Close",vIncorrect:"Incorrect",
+ genusOnly:"The genus is right, check the species.",genusOk:"The genus is enough; the full name is below.",commonName:"Right organism, but the Latin name is required.",spelling:"Watch the spelling.",
+ yourAnswer:"Your answer:",expected:"Correct answer:",missed:"Not mentioned:",override:"Count as correct",
+ roundDone:"Good luck on the exam!",studyDone:n=>`Reviewed: ${n}`,
+ quizDone:r=>`Correct: ${r.correct} · Close: ${r.partial} · Incorrect: ${r.incorrect} · Skipped: ${r.skipped}`,
+ newRound:"New round →",repeatMissed:n=>`Repeat missed (${n})`,
+ statistics:"Statistics",resetStats:"Reset statistics",deleteUploads:"Delete uploaded databases",
+ confirmReset:"Reset all statistics?",confirmDelete:"Delete all uploaded databases saved in this browser?",
+ loadFailed:"The database could not be loaded.",missingColumns:"Missing columns: ",
+ f:{slovensko_ime:"Slovenian name",sinonimi:"Also",podskupina:"Subgroup",vzorec:"Sample",barvanje:"Staining",oblika:"Shape",razporeditev:"Arrangement",razvojna_oblika:"Developmental stage",kuznina:"Specimen",posebnosti:"Special features",bolezen:"Disease",gojisce:"Growth medium"}
+},
+sl:{
+ title:"Vadnica mikrobiologije",subtitle:"Bakterije, glive in paraziti pod mikroskopom.",
+ chooseDb:"Zbirka",roundLength:"Dolžina kroga",all:"Vse",upload:"Naloži svoj CSV",myUpload:"Moja",
+ filters:"Filtri",family:"Podskupina",group:"Skupina",search:"Iskanje",searchPh:"Organizem, bolezen, gojišče ...",clear:"Počisti filtre",
+ allFamilies:"Vse podskupine",allGroups:"Vse skupine",loading:"Nalagam …",
+ count:n=>`Preparatov in organizmov: ${n}`,countTerms:n=>`Izrazov: ${n}`,noMatch:"Filtrom ne ustreza noben organizem.",
+ m_study:["Učenje","Slika in profil"],m_exam:["Kolokvij","Slika → cel obrazec"],m_photo:["Preparat","Slika → ime"],m_photomc:["Preparat, 1 od 4","Slika → izberi"],
+ m_stain:["Barvanje","Organizem → barvanje"],m_shape:["Oblika","Oblika in razporeditev"],m_specimen:["Kužnina","Parazit → kužnina"],m_disease:["Bolezen","Bolezen → organizem"],
+ m_identify:["Prepoznaj","Opis → ime"],m_cases:["Izbirna vprašanja","Opis → 1 od 4"],m_flash:["Kartice","Prikliči in obrni"],m_glossary:["Slovarček","Razlaga → izraz"],
+ q_exam:"Opredeli, kaj vidiš v mikroskopskem preparatu:",q_photo:"Kateri organizem je na preparatu?",q_photomc:"Kateri organizem je na preparatu?",q_stain:"Kako se barva:",q_shape:"Oblika celice in razporeditev:",
+ q_specimen:"V kateri kužnini iščemo:",q_disease:"Kateri organizem povzroča ali prenaša:",q_identify:"Kateri organizem je opisan?",q_cases:"Kateri organizem je opisan?",q_flash:"Kaj veš o organizmu:",q_glossary:"Kateri izraz ustreza razlagi?",
+ ph_name:"Latinsko ime, npr. Escherichia coli",ph_list:"Naštej ključne pojme ...",areaHint:"Dovolj so ključni pojmi. (Ctrl+Enter za preverjanje)",
+ chooseGroup:"Najprej določi, kaj je:",g_Bakterija:"Bakterija",g_Gliva:"Gliva",g_Parazit:"Parazit",pick:"Izberi …",
+ e_ime:"Možen rod/vrsta",e_barvanje:"Reakcija po Gramu/drugo barvanje",e_oblika:"Oblika celice",e_razporeditev:"Razporeditev",e_posebnosti:"Posebnosti (kultura/kužnina, spore, kapsula ...)",
+ e_rod:"Možen rod",e_tip:"Kvasovke/vlaknate glive",e_parazit:"Ime parazita",e_razvojna_oblika:"Razvojna oblika",e_deblo:"Pražival/helmint/členonožec",e_kuznina:"Vrsta kužnine",
+ wrongGroup:"Napačna skupina.",points:p=>`Točke: ${p}`,noAnswer:"brez odgovora",
+ disclaimer:"Samo za učenje.",
+ next:"Naprej →",check:"Preveri odgovor",skip:"Preskoči",pressEnter:"Za nadaljevanje pritisni Enter",reveal:"Pokaži profil",knew:"Znam",didnt:"Ne znam",
+ vCorrect:"Pravilno",vPartial:"Skoraj",vIncorrect:"Napačno",
+ genusOnly:"Rod je pravi, preveri še vrsto.",genusOk:"Rod zadošča, celotno ime je spodaj.",commonName:"Organizem je pravi, potrebno pa je latinsko ime.",spelling:"Pazi na zapis.",
+ yourAnswer:"Tvoj odgovor:",expected:"Pravilen odgovor:",missed:"Ni omenjeno:",override:"Štej kot pravilno",
+ roundDone:"Srečno na kolokviju!",studyDone:n=>`Pregledano: ${n}`,
+ quizDone:r=>`Pravilno: ${r.correct} · Skoraj: ${r.partial} · Napačno: ${r.incorrect} · Preskočeno: ${r.skipped}`,
+ newRound:"Nov krog →",repeatMissed:n=>`Ponovi zgrešene (${n})`,
+ statistics:"Statistika",resetStats:"Ponastavi statistiko",deleteUploads:"Izbriši naložene zbirke",
+ confirmReset:"Ponastavim vso statistiko?",confirmDelete:"Izbrišem vse naložene zbirke, shranjene v tem brskalniku?",
+ loadFailed:"Zbirke ni bilo mogoče naložiti.",missingColumns:"Manjkajo stolpci: ",
+ f:{slovensko_ime:"Slovensko ime",sinonimi:"Tudi",podskupina:"Podskupina",vzorec:"Vzorec",barvanje:"Barvanje",oblika:"Oblika",razporeditev:"Razporeditev",razvojna_oblika:"Razvojna oblika",kuznina:"Kužnina",posebnosti:"Posebnosti",bolezen:"Bolezen",gojisce:"Gojišče"}
+}};
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+let lang=store.get(LANG_KEY,"");
+if(!TEXT[lang])lang=(navigator.language||"").toLowerCase().startsWith("sl")?"sl":"en";
+const t=(k,a)=>{const v=TEXT[lang][k];return typeof v==="function"?v(a):v};
+
+/* ---------------- CSV ---------------- */
+function parseCSV(text){
+ const lines=[];let row=[],cell="",q=false;text=text.replace(/^\uFEFF/,"");
+ for(let i=0;i<text.length;i++){
+  const c=text[i],n=text[i+1];
+  if(c==='"'&&q&&n==='"'){cell+='"';i++}
+  else if(c==='"')q=!q;
+  else if(c===","&&!q){row.push(cell);cell=""}
+  else if((c==="\n"||c==="\r")&&!q){if(c==="\r"&&n==="\n")i++;row.push(cell);if(row.some(v=>v.trim()))lines.push(row);row=[];cell=""}
+  else cell+=c;
+ }
+ row.push(cell);if(row.some(v=>v.trim()))lines.push(row);
+ const h=(lines.shift()||[]).map(x=>x.trim().toLowerCase());
+ return lines.map(a=>Object.fromEntries(h.map((k,i)=>[k,(a[i]||"").trim()])));
+}
+
+/* ---------------- Text matching ---------------- */
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9α-ω]+/g," ").trim()}
+function distance(a,b){
+ let prev=[...Array(b.length+1).keys()];
+ for(let i=1;i<=a.length;i++){
+  const cur=[i];
+  for(let j=1;j<=b.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+  prev=cur;
+ }
+ return prev[b.length];
+}
+const split=s=>String(s||"").split(";").map(x=>x.trim()).filter(Boolean);
+const isPrefixMatch=(a,b)=>{
+ if(a===b)return true;
+ let p=0;while(p<a.length&&a[p]===b[p])p++;
+ if(p>=4&&p/Math.max(a.length,b.length)>=.65)return true;
+ return Math.min(a.length,b.length)>=6&&distance(a,b)<=1;
+};
+const genus=s=>norm(s).split(" ")[0];
+const isSpp=s=>/\bspp?\.?$/i.test(String(s).trim());
+/* Grades a Latin name. For bacteria and fungi the genus is enough, as on the exam form;
+   for parasites it is enough only when the slide itself is labelled "spp." */
+function gradeName(answer,x){
+ const a=norm(answer),names=[x.ime,...split(x.sinonimi)],full=names.filter(n=>!isSpp(n)).map(norm);
+ const near=(p,q)=>distance(p,q)<=(q.length>12?2:q.length>5?1:0);
+ if(full.includes(a))return {cls:"correct"};
+ // Usual abbreviation: E. coli
+ if(full.some(n=>{const [g,s]=n.split(" ");return s&&a===g[0]+" "+s}))return {cls:"correct"};
+ const other=data.some(y=>norm(y.ime)===a&&norm(y.ime)!==norm(x.ime));
+ if(!other&&full.some(n=>near(a,n)))return {cls:"correct",msg:"spelling"};
+ const g=a.split(" ")[0],hit=names.map(genus).find(n=>near(g,n)),otherGenus=allGenera.has(g)&&g!==hit;
+ if(hit&&!otherGenus){
+  const only=a.split(" ").length===1||/ spp?$/.test(a);
+  if(isSpp(x.ime))return {cls:"correct",msg:g===hit?"":"spelling"};
+  if(only&&x.skupina!=="Parazit")return {cls:"correct",msg:"genusOk"};
+  return {cls:"partial",msg:"genusOnly"};
+ }
+ return x.slovensko_ime&&norm(x.slovensko_ime)===a?{cls:"partial",msg:"commonName"}:{cls:"incorrect"};
+}
+const STOP=new Set("pri prek ter kot nad pod med tudi vec manj manjsa manjse vecja vecje zelo lahko npr tipa bolezen bolezni ucinek ucinki zdravljenje preprecevanje delovanje with from that this and the for not may".split(" "));
+/* Grades a free list of key terms */
+function gradeTerms(answer,reference,whole=false){
+ const words=s=>[...new Set(norm(String(s).toLowerCase().replace(/(visok|zvišan|povišan)\S* krvni tlak/g,"hipertenzija").replace(/\b(alfa|alpha)[ -]?(?=\d)/g,"α").replace(/\bbeta[ -]?(?=\d)/g,"β")).split(" ").filter(w=>(w.length>2||(w.length>1&&/\d/.test(w)))&&!STOP.has(w)))];
+ const ref=words(reference),ans=words(answer);
+ const hit=ref.filter(r=>ans.some(a=>isPrefixMatch(a,r)));
+ // Either enough single words, or enough whole items of the list
+ const items=String(reference).split(/[,;:()]| – /).map(words).filter(w=>w.length);
+ const itemHits=items.filter(w=>w.filter(r=>hit.includes(r)).length/w.length>=.5).length;
+ const score=!ref.length?(norm(answer)===norm(reference)?1:0):whole?hit.length/ref.length
+  :Math.max(hit.length/Math.min(5,ref.length),items.length>1?itemHits/Math.min(3,items.length):0);
+ return {cls:score>=.72?"correct":score>=.38?"partial":"incorrect",
+  missing:String(reference).split(/[,;:()]| – /).map(x=>x.trim()).filter(x=>{const w=words(x);return w.length&&!w.some(r=>hit.includes(r))}).slice(0,12)};
+}
+
+/* ---------------- Data ---------------- */
+let data=[],allGenera=new Set(),glossary=[],photo="",examGroup="",current=null,mode="study",uploads={},dbValue="",builtins=[];
+let round=[],deck=[],position=0,missed=[],tally={},result=null,revealed=false,options=[],repeating=false,statusKey="loading";
+
+function prepare(rows){
+ return rows.filter(x=>x.ime).map(x=>({...x,_photos:split(x.slike),_text:norm(Object.values(x).join(" ")),
+  _signature:CLUES.map(k=>x[k]||"").join("|")}));
+}
+const CLUES=["podskupina","vzorec","barvanje","oblika","razporeditev","razvojna_oblika","kuznina","posebnosti","gojisce"];
+/* The description must not give the name away */
+const hidden=(x,s)=>{let v=String(s||"");[x.ime,...split(x.sinonimi)].forEach(n=>{const [g,sp]=n.split(" ");
+ [n,g+(sp&&!isSpp(n)?" "+sp:""),g[0]+". "+(sp||""),g].forEach(p=>{if(p.length>3)v=v.split(p).join("…")})});return v};
+function filtered(){
+ const f=$("family").value,g=$("group").value,q=norm($("search").value);
+ return data.filter(x=>(!f||x.podskupina===f)&&(!g||x.skupina===g)&&(!q||x._text.includes(q)));
+}
+
+/* ---------------- Practical exam form ----------------
+   Same rows as the faculty form. type: name | terms | select | features
+------------------------------------------------------- */
+const FORMS={
+ Bakterija:[["ime","name"],["barvanje","select",["po Gramu pozitivna","po Gramu negativna","po Ziehl-Neelsenu","metilensko modrilo","brez barvanja, temno polje"]],["oblika","terms"],["razporeditev","terms"],["posebnosti","features"]],
+ Gliva:[["rod","name"],["tip","select",["kvasovka","vlaknata gliva"]]],
+ Parazit:[["parazit","name"],["razvojna_oblika","terms"],["deblo","select",["pražival","helmint","členonožec"]],["kuznina","terms"]]
+};
+const examValue=(k,x)=>({ime:x.ime,rod:x.ime,parazit:x.ime,tip:x.podskupina==="Kvasovka"?"kvasovka":"vlaknata gliva",deblo:String(x.podskupina||"").split(",")[0].toLowerCase(),
+ posebnosti:[x.vzorec,x.posebnosti].filter(Boolean).join("; ")}[k]??x[k]??"");
+/* One right item is enough: "grozdi" for "v grozdih, gručah", "blato" for "blato, serum" */
+function gradeAny(answer,expected){
+ const a=answer.replace(/iztreb\S*|feces\S*|fekal\S*/gi,"blato").replace(/(^|\s)se[čc](?=\s|$)/gi,"$1urin");
+ const items=expected.replace(/\([^)]*\)|pri cisticerkozi/g,"").split(/[,;]| ali | in /).map(s=>s.trim()).filter(Boolean);
+ if(items.some(i=>gradeTerms(a,i).cls==="correct"))return {cls:"correct"};
+ return items.some(i=>gradeTerms(a,i).cls==="partial")?{cls:"partial"}:gradeTerms(a,expected);
+}
+function gradeField(type,k,answer,x){
+ const v=examValue(k,x);if(!v)return null;
+ if(!answer)return {cls:"incorrect"};
+ if(type==="name")return gradeName(answer,x);
+ if(type==="select")return {cls:norm(answer)===norm(v)?"correct":"incorrect"};
+ if(type==="features"){
+  // Culture or specimen is what the form expects first; other features add to it
+  const sample=norm(x.vzorec),ok=!sample||norm(answer).split(" ").some(w=>isPrefixMatch(w,sample)||(w.length>3&&sample.startsWith(w)));
+  const more=gradeTerms(answer,x.posebnosti).cls!=="incorrect"||norm(answer).split(" ").some(w=>w.length>3&&norm(x.posebnosti).split(" ").some(z=>isPrefixMatch(w,z)));
+  return {cls:ok&&(more||!/spor|kapsul|kord/.test(norm(x.posebnosti)))?"correct":ok||more?"partial":"incorrect"};
+ }
+ return k==="razporeditev"||k==="kuznina"?gradeAny(answer,v):gradeTerms(answer,v);
+}
+function gradeExam(group,answers,x){
+ const right=group===x.skupina,rows=FORMS[x.skupina].map(([k,type])=>{
+  const g=gradeField(type,k,right?answers[k]:"",x);return g&&{k,cls:g.cls,answer:right?answers[k]:"",expected:examValue(k,x)};
+ }).filter(Boolean);
+ const pts=rows.reduce((s,r)=>s+(r.cls==="correct"?1:r.cls==="partial"?.5:0),0),share=pts/rows.length;
+ return {cls:share>=.8?"correct":share>=.4?"partial":"incorrect",rows,points:String(pts).replace(".",lang==="sl"?",":".")+" / "+rows.length,msg:right?"":"wrongGroup",group};
+}
+
+/* ---------------- Modes ----------------
+   need:   which records can be asked
+   kind:   view | text | area | choice | flash | form
+   main:   the large word; clue: show the description without the name
+   expect: the correct answer that is shown
+   grade:  returns {cls, msg?, missing?}
+------------------------------------------ */
+const same=x=>data.filter(y=>y._signature===x._signature);
+const clues=x=>CLUES.filter(k=>x[k]).map(k=>[k,hidden(x,x[k])]);
+const full=x=>x.ime+(x.slovensko_ime?" ("+x.slovensko_ime+")":"");
+const kind=x=>[x.vzorec,x.razvojna_oblika].filter(Boolean).join(", ");
+const firstOfName=x=>data.find(y=>y.ime===x.ime)===x;
+const MODES={
+ study:{kind:"view",need:x=>true},
+ exam:{kind:"form",photo:true,need:x=>x._photos.length&&FORMS[x.skupina]},
+ photo:{kind:"text",ph:"ph_name",photo:true,need:x=>x._photos.length,expect:full,grade:gradeName},
+ photomc:{kind:"choice",photo:true,need:x=>x._photos.length,label:full,expect:full},
+ stain:{kind:"stain",need:x=>x.skupina==="Bakterija"&&x.barvanje&&x.barvanje!=="metilensko modrilo"&&data.find(y=>y.ime===x.ime&&y.barvanje)===x,main:x=>x.ime,expect:x=>x.barvanje},
+ shape:{kind:"area",need:x=>x.skupina==="Bakterija"&&x.oblika&&firstOfName(x),main:x=>x.ime,expect:x=>[x.oblika,x.razporeditev].filter(Boolean).join("; "),grade:(a,x)=>gradeTerms(a,[x.oblika,x.razporeditev].filter(Boolean).join("; "))},
+ specimen:{kind:"area",need:x=>x.skupina==="Parazit"&&x.kuznina&&x.kuznina!=="okolje",main:x=>x.ime,sub:x=>x.razvojna_oblika,expect:x=>x.kuznina,grade:(a,x)=>gradeAny(a,x.kuznina)},
+ disease:{kind:"choice",need:x=>x.bolezen&&firstOfName(x),main:x=>hidden(x,x.bolezen).replace(/ \(…[^)]*\)/g,""),label:full,expect:full},
+ identify:{kind:"text",ph:"ph_name",need:x=>x.posebnosti,clue:true,expect:full,grade:gradeName},
+ cases:{kind:"choice",need:x=>x.posebnosti,clue:true,label:full,expect:full},
+ flash:{kind:"flash",need:x=>true,main:x=>x.ime,sub:x=>kind(x)},
+ glossary:{kind:"choice",glossary:true,need:x=>true,label:x=>x.TERM,expect:x=>x.TERM}
+};
+const STAINS=["po Gramu pozitivna","po Gramu negativna","po Ziehl-Neelsenu","brez barvanja, temno polje"];
+const pool=m=>MODES[m].glossary?glossary:filtered().filter(MODES[m].need);
+const available=m=>MODES[m].glossary?glossary.length>3:data.some(MODES[m].need);
+
+/* ---------------- Rounds ---------------- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startRound(events){
+ const all=pool(mode);
+ if(events){round=shuffle([...events]);repeating=true}
+ else{
+  const size=Math.min(Number($("roundSelect").value)||all.length,all.length);
+  if(!repeating)deck.push(...round.slice(position));
+  deck=shuffle([...new Set(deck)].filter(x=>all.includes(x)));
+  round=deck.splice(0,size);
+  if(round.length<size){deck=shuffle(all.filter(x=>!round.includes(x)));round.push(...deck.splice(0,size-round.length))}
+  repeating=false;
+ }
+ position=0;missed=[];tally={correct:0,partial:0,incorrect:0,skipped:0};
+ showStatus();nextCard();
+}
+function resetRound(){deck=[];round=[];position=0;repeating=false;startRound()}
+function nextCard(){
+ result=null;revealed=false;current=round[position]||null;
+ examGroup="";
+ if(current&&MODES[mode].photo)photo=current._photos[Math.floor(Math.random()*current._photos.length)];
+ if(current&&MODES[mode].kind==="stain")options=STAINS;
+ if(current&&MODES[mode].kind==="choice"){
+  // Wrong answers are other organisms, first from the same subgroup and group
+  const seen=new Set([current.ime]),close=y=>(y.podskupina===current.podskupina?2:0)+(y.skupina===current.skupina?1:0);
+  const others=MODES[mode].glossary?shuffle(glossary.filter(y=>y!==current))
+   :shuffle([...data]).sort((a,b)=>close(b)-close(a)).filter(y=>{
+     const clash=seen.has(y.ime)||(genus(y.ime)===genus(current.ime)&&(isSpp(y.ime)||isSpp(current.ime)))||(mode==="disease"&&(!y.bolezen||y.bolezen===current.bolezen));
+     if(clash)return false;seen.add(y.ime);return true});
+  options=shuffle([current,...others.slice(0,3)]);
+ }
+ render(true);
+}
+function advance(){position++;nextCard()}
+function skip(){tally.skipped++;missed.push(current);advance()}
+
+function addStat(m,ok,first=true){
+ const s=store.get(STATS_KEY,{});s[m]=s[m]||{a:0,c:0};
+ if(first)s[m].a++;if(ok)s[m].c++;
+ store.set(STATS_KEY,s);showStats();
+}
+function record(r){
+ result=r;tally[r.cls]++;if(r.cls!=="correct")missed.push(current);
+ addStat(mode,r.cls==="correct");
+}
+function overrideResult(){
+ tally[result.cls]--;tally.correct++;missed.pop();
+ result={...result,cls:"correct",msg:"",missing:[]};addStat(mode,true,false);render();
+}
+function submit(){
+ if(result||!current)return;
+ if(MODES[mode].kind==="form"){
+  if(!examGroup)return;
+  const answers={};FORMS[examGroup].forEach(([k])=>answers[k]=$("f_"+k).value.trim());
+  record(gradeExam(examGroup,answers,current));render();return;
+ }
+ const answer=$("answer").value.trim();if(!answer)return;
+ record({...MODES[mode].grade(answer,current),answer});render();
+}
+
+/* ---------------- Rendering ---------------- */
+function profile(x){
+ return `<dl class="profile">`+Object.entries(TEXT[lang].f).filter(([k])=>x[k]).map(([k,v])=>
+  `<div${k==="posebnosti"?' class="wide"':""}><dt>${esc(v)}</dt><dd>${esc(x[k])}</dd></div>`).join("")+`</dl>`;
+}
+const photos=x=>x._photos.length?`<div class="photos">${x._photos.map(p=>`<img src="${esc(p)}" alt="${esc(x.ime)}" loading="lazy">`).join("")}</div>`:"";
+function formHTML(){
+ let h=`<div class="choose"><div class="hint">${t("chooseGroup")}</div><div class="actions">${Object.keys(FORMS).map(g=>`<button class="btn ghost group${g===examGroup?" on":""}" data-g="${g}" aria-pressed="${g===examGroup}">${t("g_"+g)}</button>`).join("")}</div></div>`;
+ if(examGroup)h+=`<div class="form">${FORMS[examGroup].map(([k,type,opts])=>`<label for="f_${k}">${t("e_"+k)}</label>`+(type==="select"
+  ?`<select id="f_${k}"><option value="">${t("pick")}</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`
+  :`<input id="f_${k}" autocomplete="off" autocapitalize="off" spellcheck="false">`)).join("")}</div>`;
+ return h+`<div class="actions">${examGroup?`<button class="btn" id="check">${t("check")}</button>`:""}<button class="btn ghost" id="skip">${t("skip")}</button></div>`;
+}
+function examResult(){
+ const r=result,mark={correct:"✓",partial:"~",incorrect:"✗"};
+ return `<div class="result ${r.cls}"><span class="verdict verdict-${r.cls}">${t("v"+r.cls[0].toUpperCase()+r.cls.slice(1))}</span>${r.msg?t(r.msg)+" ":""}<b>${t("points",r.points)}</b>
+ <table class="marks"><tbody>${r.rows.map(q=>`<tr class="${q.cls}"><td class="mark" aria-label="${t("v"+q.cls[0].toUpperCase()+q.cls.slice(1))}">${mark[q.cls]}</td><th scope="row">${t("e_"+q.k)}</th><td><b>${esc(q.expected)}</b>${q.cls!=="correct"?`<small>${t("yourAnswer")} ${esc(q.answer||t("noAnswer"))}</small>`:""}</td></tr>`).join("")}</tbody></table>
+ ${r.cls!=="correct"?`<button class="link" id="override">${t("override")}</button>`:""}</div>`;
+}
+function resultHTML(m){
+ if(!result)return "";
+ const r=result,verdict=t("v"+r.cls[0].toUpperCase()+r.cls.slice(1));
+ return `<div class="result ${r.cls}" id="result"><span class="verdict verdict-${r.cls}">${verdict}</span>${r.msg?t(r.msg):""}
+ <div class="details">${t("expected")} <b>${esc(m.expect(current))}</b></div>
+ ${false?``:""}
+ ${r.missing?.length&&r.cls!=="correct"?`<div class="details">${t("missed")}<div class="chips">${r.missing.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div></div>`:""}
+ ${r.cls!=="correct"&&!["choice","stain"].includes(m.kind)?`<button class="link" id="override">${t("override")}</button>`:""}</div>`;
+}
+function render(fresh){
+ const done=round.length>0&&position>=round.length,m=MODES[mode],stage=$("stage"),x=current;
+ $("finish").classList.toggle("hidden",!done);$("roundHead").classList.toggle("hidden",!round.length);
+ if(round.length){
+  $("progressFill").style.width=position/round.length*100+"%";
+  $("progressText").textContent=Math.min(position+1,round.length)+" / "+round.length;
+ }
+ if(!round.length){stage.innerHTML=`<p class="description empty">${statusKey==="loaded"?t("noMatch"):t(statusKey)}</p>`;return}
+ if(done){
+  stage.innerHTML="";
+  $("finishSummary").textContent=m.kind==="view"?t("studyDone",round.length):t("quizDone",tally);
+  $("repeatMissed").textContent=t("repeatMissed",missed.length);
+  $("repeatMissed").classList.toggle("hidden",!missed.length);
+  if(fresh)setTimeout(()=>$("finishTitle").focus({preventScroll:true}),50);
+  return;
+ }
+ const typed=!fresh&&$("answer")?$("answer").value:"";
+ const kept={};if(!fresh)stage.querySelectorAll(".form input,.form select").forEach(f=>kept[f.id]=f.value);
+ const next=`<div class="actions"><button class="btn primary" id="next">${t("next")}</button></div>`;
+ let h="";
+ if(m.kind!=="view")h+=`<div class="prompt-label">${t("q_"+mode)}</div>`;
+ if(m.kind==="view")h+=`<div class="plant"><i>${esc(x.ime)}</i></div><div class="plant-sub">${esc([x.slovensko_ime,kind(x)].filter(Boolean).join(" · "))}</div>${photos(x)}${profile(x)}${next}`;
+ else{
+  if(m.photo)h+=`<a href="${esc(photo)}" target="_blank" rel="noopener"><img class="photo" src="${esc(photo)}" alt="${t("q_photo")}"></a>`;
+  if(m.main)h+=`<div class="plant">${esc(m.main(x))}</div>`+(m.sub&&m.sub(x)?`<div class="plant-sub">${esc(m.sub(x))}</div>`:"");
+  if(m.glossary)h+=`<div class="description">${esc(x.DEFINITION)}</div>`;
+  if(m.clue)h+=`<dl class="profile clues">${clues(x).map(([k,v])=>`<div><dt>${esc(TEXT[lang].f[k])}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+ }
+ if(m.kind==="text"||m.kind==="area"){
+  const ph=m.kind==="area"?"ph_list":m.ph,ro=result?" readonly":"";
+  h+=`<div class="answer">`+(m.kind==="area"?`<textarea id="answer" placeholder="${t(ph)}" aria-label="${t("q_"+mode)}"${ro}></textarea><div class="hint">${t("areaHint")}</div>`
+   :`<input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t(ph)}" aria-label="${t("q_"+mode)}"${ro}>`)+`</div>`;
+  h+=result?`<div aria-live="polite">${resultHTML(m)}</div>${next}<div class="continue-hint">${t("pressEnter")}</div>`
+   :`<div class="actions"><button class="btn" id="check">${t("check")}</button><button class="btn ghost" id="skip">${t("skip")}</button></div>`;
+ }
+ if(m.kind==="form")h+=result?examResult()+next:formHTML();
+ if(m.kind==="stain"){
+  h+=`<div class="options">${options.map((o,i)=>`<button class="option${!result?"":o===x.barvanje?" right":i===result.choice?" bad":""}" data-i="${i}"${result?" disabled":""}>${esc(o)}</button>`).join("")}</div>`
+   +(result?resultHTML(m)+next:`<div class="actions"><button class="btn ghost" id="skip">${t("skip")}</button></div>`);
+ }
+ if(m.kind==="choice"){
+  h+=`<div class="options">${options.map((o,i)=>{
+   const c=!result?"":o===x?" right":i===result.choice?" bad":"";
+   return `<button class="option${c}" data-i="${i}"${result?" disabled":""}>${esc(m.label(o))}</button>`}).join("")}</div>`;
+  h+=result?resultHTML(m)+next:`<div class="actions"><button class="btn ghost" id="skip">${t("skip")}</button></div>`;
+ }
+ if(m.kind==="flash")h+=revealed?photos(x)+profile(x)+`<div class="actions"><button class="btn primary" id="knew">${t("knew")}</button><button class="btn ghost" id="didnt">${t("didnt")}</button></div>`
+  :`<div class="actions"><button class="btn" id="reveal">${t("reveal")}</button></div>`;
+ stage.innerHTML=h;
+ Object.entries(kept).forEach(([id,v])=>{if($(id))$(id).value=v});
+
+ const on=(id,fn)=>{if($(id))$(id).onclick=fn};
+ on("next",advance);on("skip",skip);on("check",submit);on("override",overrideResult);
+ on("reveal",()=>{revealed=true;render()});
+ on("knew",()=>{tally.correct++;addStat(mode,true);advance()});
+ on("didnt",()=>{tally.incorrect++;missed.push(current);addStat(mode,false);advance()});
+ stage.querySelectorAll(".option").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;record({cls:(m.kind==="stain"?options[i]===x.barvanje:options[i]===current)?"correct":"incorrect",choice:i});render()});
+ stage.querySelectorAll(".group").forEach(b=>b.onclick=()=>{examGroup=b.dataset.g;render();const f=stage.querySelector(".form input,.form select");if(f)f.focus({preventScroll:true})});
+ stage.querySelectorAll(".form input").forEach(f=>f.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();const all=[...stage.querySelectorAll(".form input,.form select")],n=all[all.indexOf(f)+1];n?n.focus():submit()}});
+ const a=$("answer");
+ if(a){
+  a.value=result?result.answer:typed;
+  a.onkeydown=e=>{if(e.key==="Enter"&&(m.kind==="text"||e.ctrlKey||e.metaKey)){e.preventDefault();result?advance():submit()}};
+ }
+ // Move focus only after the user has started practising
+ if(started){const f=$("next")||(revealed?$("knew"):null)||a||$("reveal");if(f)setTimeout(()=>f.focus({preventScroll:!result}),40)}
+}
+if(innerWidth<760)document.querySelector(".filters").open=false;
+let started=false;
+$("stage").addEventListener("pointerdown",()=>started=true);
+$("stage").addEventListener("keydown",()=>started=true);
+
+function showStatus(){
+ $("status").textContent=statusKey!=="loaded"?t(statusKey):MODES[mode].glossary?t("countTerms",glossary.length):t("count",pool(mode).length);
+}
+function showStats(){
+ const s=store.get(STATS_KEY,{});
+ $("statgrid").innerHTML=Object.keys(MODES).filter(m=>m!=="study").map(m=>{const v=s[m]||{a:0,c:0};
+  return `<div><span>${t("m_"+m)[0]}</span><b>${v.a?Math.round(v.c/v.a*100)+"%":"–"}</b><small>${v.c} / ${v.a}</small></div>`}).join("");
+}
+function showModes(){
+ $("modes").innerHTML=Object.keys(MODES).filter(available).map(m=>`<button class="mode${m===mode?" active":""}" data-mode="${m}" aria-pressed="${m===mode}"><b>${t("m_"+m)[0]}</b><small>${t("m_"+m)[1]}</small></button>`).join("");
+ document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;started=true;showModes();resetRound()});
+}
+function showDatabases(){
+ $("db").innerHTML=builtins.map(d=>`<option value="b:${esc(d.file)}">${esc(d.name)}</option>`).join("")
+  +Object.keys(uploads).map(n=>`<option value="u:${esc(n)}">${t("myUpload")}: ${esc(n)}</option>`).join("");
+ if(dbValue)$("db").value=dbValue;
+}
+function showFilters(){
+ const f=$("family").value,g=$("group").value;
+ const topic=x=>!g||x.skupina===g;
+ $("family").innerHTML=`<option value="">${t("allFamilies")}</option>`+[...new Set(data.filter(topic).map(x=>x.podskupina).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"sl")).map(x=>`<option>${esc(x)}</option>`).join("");
+ $("group").innerHTML=`<option value="">${t("allGroups")}</option>`+[...new Set(data.map(x=>x.skupina).filter(Boolean))].map(k=>`<option>${esc(k)}</option>`).join("");
+ $("family").value=f;$("group").value=g;
+ if($("family").selectedIndex<0)$("family").value="";if($("group").selectedIndex<0)$("group").value="";
+}
+function applyLanguage(){
+ document.documentElement.lang=lang;document.title=t("title");
+ document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(e=>e.placeholder=t(e.dataset.i18nPlaceholder));
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ showDatabases();showFilters();showModes();showStats();showStatus();render();
+}
+
+/* ---------------- Loading ---------------- */
+function useRows(rows,value){
+ data=prepare(rows);allGenera=new Set(data.map(x=>genus(x.ime)));dbValue=value;statusKey="loaded";
+ $("family").value="";$("group").value="";$("search").value="";
+ showFilters();if(!available(mode))mode="study";
+ showModes();resetRound();
+}
+async function getCSV(file){
+ const r=await fetch(file+"?v="+Date.now());if(!r.ok)throw new Error(file+" ("+r.status+")");
+ return parseCSV(await r.text());
+}
+async function loadDatabase(){
+ const v=$("db").value;
+ try{useRows(v.startsWith("u:")?uploads[v.slice(2)]||[]:await getCSV(v.slice(2)),v)}
+ catch(e){data=[];round=[];current=null;statusKey="loadFailed";showStatus();render()}
+}
+$("db").onchange=loadDatabase;
+$("csvFile").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{
+  const rows=parseCSV(r.result),missing=REQUIRED.filter(k=>!rows[0]||!(k in rows[0]));
+  if(missing.length){alert(t("missingColumns")+missing.join(", "));return}
+  const name=f.name.replace(/\.csv$/i,"");uploads[name]=rows;store.set(UPLOADS_KEY,uploads);
+  dbValue="u:"+name;showDatabases();useRows(rows,dbValue);
+ };
+ r.readAsText(f);e.target.value="";
+};
+$("family").onchange=resetRound;
+$("group").onchange=()=>{showFilters();resetRound()};
+$("search").oninput=resetRound;
+$("clear").onclick=()=>{$("family").value="";$("group").value="";$("search").value="";showFilters();resetRound()};
+$("roundSelect").value=store.get(ROUND_KEY,"10");
+if($("roundSelect").selectedIndex<0)$("roundSelect").value="10";
+$("roundSelect").onchange=()=>{store.set(ROUND_KEY,$("roundSelect").value);startRound()};
+$("newRound").onclick=()=>startRound();
+$("repeatMissed").onclick=()=>startRound(missed);
+$("resetStats").onclick=()=>{if(confirm(t("confirmReset"))){store.set(STATS_KEY,{});showStats()}};
+$("deleteUploads").onclick=()=>{if(confirm(t("confirmDelete"))){uploads={};store.set(UPLOADS_KEY,uploads);if(dbValue.startsWith("u:"))dbValue="";showDatabases();loadDatabase()}};
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;store.set(LANG_KEY,lang);applyLanguage()});
+
+(async()=>{
+ uploads=store.get(UPLOADS_KEY,{});
+ applyLanguage();
+ const found=await Promise.all(BUILTIN.map(d=>getCSV(d.file).then(rows=>rows.some(x=>x.ime),()=>false)));
+ builtins=BUILTIN.filter((d,i)=>found[i]);
+ glossary=await getCSV(GLOSSARY_FILE).catch(()=>[]);
+ showDatabases();loadDatabase();
+})();
+</script>
+</body>
+</html>

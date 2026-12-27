@@ -3,170 +3,730 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pharmacognosy Trainer — Advanced</title>
+<title>Pharmacognosy Trainer</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
+
 :root{
- --paper:#EAE6DA;--card:#FBF9F3;--card-line:#F1EDDF;--ink:#211E19;--ink-soft:#5C5646;
- --ink-faint:#9C9481;--line:#D8D2BF;--line-strong:#B7AE94;--navy:#2C3B52;--navy-soft:#44577A;
- --on-navy:#F3F1E7;--stamp:#3B5A45;--stampbg:#E3EBDF;--caution:#8B6420;--cautionbg:#F1E5C6;
- --danger:#8B2E2E;--dangerbg:#F4E1DD;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace
+  --paper:#EAE6DA;
+  --card:#FBF9F3;
+  --card-line:#F1EDDF;
+  --ink:#211E19;
+  --ink-soft:#5C5646;
+  --ink-faint:#9C9481;
+  --line:#D8D2BF;
+  --line-strong:#B7AE94;
+  --navy:#2C3B52;
+  --navy-soft:#44577A;
+  --on-navy:#F3F1E7;
+  --stamp:#3B5A45;
+  --stampbg:#E3EBDF;
+  --caution:#8B6420;
+  --cautionbg:#F1E5C6;
+  --danger:#8B2E2E;
+  --dangerbg:#F4E1DD;
+  --radius-sm:4px;
+  --radius-md:7px;
+  --font-serif:'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+  --font-mono:'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
 }
-*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.55}
-.container{max-width:1000px;margin:42px auto;padding:20px}.mast{text-align:center;padding-bottom:24px;margin-bottom:26px;border-bottom:1px solid var(--line)}
-h1{margin:0 0 8px;font-style:italic;font-size:clamp(30px,6vw,43px)} .sub{margin:0;color:var(--ink-soft);font:12px var(--mono)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:25px;margin-bottom:19px;box-shadow:0 1px 2px rgba(33,30,25,.05)}
-h2{margin:0 0 18px;padding-bottom:11px;border-bottom:1px solid var(--line);font:600 13px var(--mono);color:var(--ink-soft);letter-spacing:.04em}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.filter{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}
-label{display:block;margin-bottom:7px;color:var(--ink-soft);font:600 12px var(--mono)}
-select,input,textarea{width:100%;padding:12px 13px;border:1px solid var(--line-strong);border-radius:4px;background:var(--card);color:var(--ink);font:inherit}
-textarea{min-height:130px;resize:vertical}.btn{padding:12px 20px;border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);border-radius:4px;cursor:pointer;font:600 13px var(--mono)}
-.btn:hover{background:var(--navy-soft)}.btn.ghost{background:transparent;color:var(--ink-soft);border-color:var(--line-strong)}
-.btn.primary{background:var(--stamp);border-color:var(--stamp)}.btn:disabled{opacity:.45;cursor:not-allowed}
-.upload{display:block;border:1.5px dashed var(--line-strong);background:var(--card-line);padding:17px;text-align:center;border-radius:4px;cursor:pointer;color:var(--ink-soft)}
-#csvFile{display:none}.hint,.status{color:var(--ink-faint);font-size:12.5px}.hint{font-style:italic;margin-top:7px}.status{text-align:center;font:11px var(--mono);margin-top:8px}
-.modes{display:flex;gap:2px;overflow:auto;border-bottom:1px solid var(--line)}.mode{min-width:135px;flex:1;padding:12px;background:transparent;border:0;border-bottom:3px solid transparent;text-align:left;cursor:pointer}
-.mode:hover{background:var(--card-line)}.mode.active{background:var(--card-line);border-bottom-color:var(--navy)}
-.mode b{display:block;font-style:italic}.mode small{display:block;color:var(--ink-soft);font:10px var(--mono)}
-.practice{border-top:3px solid var(--navy)}.question{text-align:center}.label{color:var(--ink-soft);font-style:italic;font-size:14px}
-.mainword{font:700 clamp(27px,6vw,45px) var(--mono);color:var(--navy);margin:7px 0 15px;letter-spacing:-1px}
-.question-text{max-width:70ch;margin:auto;font-size:18px}.answer{max-width:720px;margin:18px auto 0}
-.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:15px}.result{max-width:780px;margin:17px auto 0;padding:15px 17px;border-left:3px solid;border-radius:3px}
-.correct{background:var(--stampbg);color:var(--stamp);border-color:var(--stamp)}.partial{background:var(--cautionbg);color:var(--caution);border-color:var(--caution)}.wrong{background:var(--dangerbg);color:var(--danger);border-color:var(--danger)}
-.details{color:var(--ink);font-size:15px;margin-top:8px}.profile{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.item{background:var(--card-line);border:1px solid var(--line);padding:12px;border-radius:4px}.key{font:10px var(--mono);color:var(--ink-faint);text-transform:uppercase;margin-bottom:4px}.val{font-size:15px}
-.progress{text-align:center;color:var(--ink-faint);font:11px var(--mono);margin-top:14px}
-.flash{perspective:1000px;max-width:720px;margin:auto}.inner{position:relative;min-height:245px;transform-style:preserve-3d;transition:transform .45s}.flash.flipped .inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card-line);border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.back{transform:rotateY(180deg);align-items:stretch;text-align:left;overflow:auto}.flashword{font:700 28px var(--mono);color:var(--navy);margin-top:8px}
-.case{max-width:790px;margin:auto}.vignette{background:var(--card-line);border-left:3px solid var(--navy);padding:17px 19px}.options{display:grid;gap:8px;margin-top:14px}
-.option{padding:12px 14px;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;text-align:left;cursor:pointer}.option.correct{background:var(--stampbg);border-color:var(--stamp)}.option.wrong{background:var(--dangerbg);border-color:var(--danger)}
-.stats{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;text-align:center;font:12px var(--mono);color:var(--ink-soft)}.stats b{display:block;color:var(--ink);font-size:21px}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.statbox{background:var(--card-line);border:1px solid var(--line);padding:10px;text-align:center}.statbox small{font:9px var(--mono);color:var(--ink-faint);text-transform:uppercase}.statbox b{display:block;font:19px var(--mono);margin-top:3px}
-.hidden{display:none!important}@media(max-width:760px){.grid,.filter,.profile,.statgrid{grid-template-columns:1fr}.container{margin:14px auto;padding:13px}.card{padding:19px}.modes{flex-direction:column}.mode{border-bottom:1px solid var(--line)}.btn{width:100%}.actions{flex-direction:column}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-serif);font-size:17px;line-height:1.55}
+
+.container{max-width:900px;margin:44px auto;padding:20px}
+
+/* ---------- Masthead ---------- */
+.masthead{text-align:center;padding-bottom:24px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 8px;font-family:var(--font-serif);font-style:italic;font-weight:700;font-size:clamp(30px,6vw,42px);letter-spacing:.2px;color:var(--ink)}
+.subtitle{margin:0;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.03em;color:var(--ink-soft)}
+
+/* ---------- Cards & section headers ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:26px 26px 24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(33,30,25,.05)}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ink-soft)}
+h2 .step{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:0 0 auto;border:1px solid var(--line-strong);border-radius:3px;font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);background:var(--card-line)}
+h2 .mode-title{color:var(--ink);font-family:var(--font-serif);font-style:italic;font-size:17px;font-weight:700;letter-spacing:0}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* ---------- Practice mode tabs ---------- */
+.modes{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:-2px -2px 0}
+.mode{flex:1;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:13px 12px 11px;cursor:pointer;text-align:left;transition:background .15s ease,border-color .15s ease}
+.mode:hover{background:var(--card-line)}
+.mode b{display:block;font-family:var(--font-serif);font-style:italic;font-weight:700;font-size:15px;color:var(--ink);margin-bottom:3px}
+.mode small{display:block;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-soft);letter-spacing:.01em}
+.mode.active{background:var(--card-line);border-bottom-color:var(--navy)}
+.mode.active b{color:var(--navy)}
+
+/* ---------- Buttons ---------- */
+.btn{font-family:var(--font-mono);font-size:13.5px;font-weight:600;letter-spacing:.02em;border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);border-radius:var(--radius-sm);padding:13px 22px;min-height:46px;cursor:pointer;transition:background .15s ease,transform .08s ease}
+.btn:hover{background:var(--navy-soft)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.secondary,.btn.ghost{background:transparent;color:var(--ink-soft);border-color:var(--line-strong);font-weight:500}
+.btn.secondary:hover,.btn.ghost:hover{background:var(--card-line);color:var(--ink)}
+.btn.primary{background:var(--stamp);border-color:var(--stamp)}
+.btn.primary:hover{background:#2E4636}
+.btn.danger{background:var(--danger);border-color:var(--danger)}
+.btn.danger:hover{background:#732424}
+
+/* ---------- Form controls ---------- */
+select,input,textarea{width:100%;padding:12px 13px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(44,59,82,.12)}
+label{display:block;font-family:var(--font-mono);font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-soft);margin-bottom:8px}
+.upload{display:block;border:1.5px dashed var(--line-strong);background:var(--card-line);padding:18px;border-radius:var(--radius-sm);text-align:center;cursor:pointer;font-family:var(--font-serif);color:var(--ink-soft);transition:background .15s ease,border-color .15s ease}
+.upload:hover{background:#EAE4D2;border-color:var(--navy)}
+.upload small{font-family:var(--font-mono);font-size:11px}
+.hint.exact-date{font-weight:700}
+.status{text-align:center;color:var(--ink-soft);font-family:var(--font-mono);font-size:12px;margin-top:10px}
+.hint{font-family:var(--font-serif);font-style:italic;font-size:13.5px;color:var(--ink-faint);margin-top:8px}
+
+/* ---------- Practice cards ---------- */
+.practice-card{border-top:3px solid var(--navy)}
+.question{text-align:center}
+.prompt-label{font-family:var(--font-serif);font-style:italic;color:var(--ink-soft);font-size:15px;margin-bottom:2px}
+.year{font-family:var(--font-mono);font-weight:700;font-size:clamp(34px,8vw,54px);letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--navy);margin:6px 0 18px}
+.description{font-size:19px;line-height:1.65;max-width:56ch;margin:0 auto}
+
+.answer{max-width:640px;margin:0 auto}
+.answer textarea{text-align:left;min-height:150px;resize:vertical}
+.answer input{text-align:center;font-size:19px}
+.answer textarea[readonly],.answer input[readonly]{background:var(--card-line);color:var(--ink-soft)}
+
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.continue-hint{text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);margin-top:8px}
+
+/* ---------- Results ---------- */
+.result{margin:20px auto 0;padding:16px 18px;border-radius:var(--radius-sm);max-width:640px;line-height:1.6;border-left:3px solid transparent;font-family:var(--font-serif);font-size:16px}
+.result.correct{background:var(--stampbg);color:var(--stamp);border-left-color:var(--stamp)}
+.result.partial{background:var(--cautionbg);color:var(--caution);border-left-color:var(--caution)}
+.result.incorrect{background:var(--dangerbg);color:var(--danger);border-left-color:var(--danger)}
+.verdict{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border:1.5px solid currentColor;border-radius:3px;margin-right:10px;transform:rotate(-2deg)}
+.verdict-correct{color:var(--stamp)}
+.verdict-partial{color:var(--caution)}
+.verdict-incorrect{color:var(--danger)}
+.details{margin-top:9px;color:var(--ink);font-size:15px}
+.details b{color:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{background:var(--card-line);border:1px solid var(--line-strong);color:var(--ink-soft);padding:3px 9px;border-radius:3px;font-family:var(--font-mono);font-size:11px}
+
+.progress{text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);margin-top:16px}
+
+/* ---------- Statistics ---------- */
+.stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;font-family:var(--font-mono);font-size:13px;color:var(--ink-soft)}
+.stats b{display:block;font-size:22px;color:var(--ink);margin-top:4px;font-weight:600}
+.card .actions{margin-top:22px}
+
+.hidden{display:none!important}
+
+/* ---------- Accessibility ---------- */
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:760px){
+  .container{margin:16px auto;padding:14px}
+  .card{padding:20px 18px}
+  .grid{grid-template-columns:1fr}
+  .description{font-size:18px}
+}
+@media (max-width:520px){
+  .modes{flex-direction:column;border-bottom:none;gap:6px}
+  .mode{border-bottom:1px solid var(--line);border-left:3px solid transparent;padding:12px}
+  .mode.active{border-bottom:1px solid var(--line);border-left-color:var(--navy)}
+  .stats{gap:20px 26px}
+  .btn{width:100%}
+  .actions{flex-direction:column}
+}
+
+/* ---------- Language switch ---------- */
+.masthead{position:relative}
+.lang{position:absolute;top:-8px;right:0;display:flex;border:1px solid var(--line-strong);border-radius:var(--radius-sm);overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ink-soft);font-family:var(--font-mono);font-size:12px;font-weight:600;min-width:42px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}
+.lang button:focus-visible{outline-offset:-3px;outline-color:currentColor}
+
+/* ---------- Setup card ---------- */
+.setup{padding-bottom:0;overflow:hidden}
+.setup-row{display:grid;grid-template-columns:1fr 180px;gap:16px}
+.setup-row>*{min-width:0}
+.setup-foot{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:12px 0 18px}
+.setup .status{margin:0}
+.setup .upload{display:inline;margin:0;padding:4px 0;border:0;background:none;font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.setup .upload:hover{color:var(--navy-soft);background:none}
+#csvFile{display:block;position:absolute;width:1px;height:1px;padding:0;opacity:0;pointer-events:none}
+#csvFile:focus-visible+.upload{outline:2px solid var(--navy);outline-offset:3px}
+.setup .modes{margin:0 -26px;border-top:1px solid var(--line);border-bottom:0}
+.setup .mode{padding:15px 18px 13px}
+
+/* ---------- Round progress ---------- */
+.round-head{display:flex;align-items:center;gap:14px;margin-bottom:26px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.track{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--stamp);transition:width .25s ease}
+.practice-card{min-height:330px}
+.practice-card .hint{text-align:center;color:var(--ink-soft)}
+.practice-card .hint.exact-date{color:var(--caution)}
+.answer{margin-top:22px}
+.year{line-height:1.2;text-wrap:balance}
+.description{text-wrap:balance}
+
+/* ---------- End of round ---------- */
+.finish{text-align:center;padding:22px 0 10px}
+.finish-stamp{display:inline-block;max-width:100%;padding:14px 30px 16px;border:3px double var(--stamp);border-radius:6px;color:var(--stamp);font-style:italic;font-weight:700;font-size:clamp(28px,7vw,46px);line-height:1.2;transform:rotate(-3deg);animation:stamp .28s ease-out}
+.finish-stamp:focus{outline:none}
+.finish-summary{margin:28px 0 0;font-family:var(--font-mono);font-size:13.5px;color:var(--ink-soft)}
+@keyframes stamp{from{transform:rotate(-3deg) scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.finish-stamp{animation:none}}
+
+.stats i{font-style:normal}
+.quiet-actions{display:flex;justify-content:center;gap:8px 28px;flex-wrap:wrap;margin-top:20px}
+.link{border:0;background:none;padding:8px 0;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link:hover{color:var(--ink)}
+.link.danger{color:var(--danger)}
+
+@media (max-width:760px){
+  .setup{padding-bottom:0}
+  .setup .modes{margin:0 -18px}
+}
+@media (max-width:520px){
+  .masthead{padding-top:36px}
+  .setup-row{grid-template-columns:1fr 112px;gap:12px}
+  .setup .modes{flex-direction:row;gap:0}
+  .setup .mode{padding:13px 8px;text-align:center;border-left:0;border-bottom:3px solid transparent}
+  .setup .mode.active{border-bottom:3px solid var(--navy)}
+  .setup .mode small{display:none}
+}
+
+/* ---------- Pharmacognosy ---------- */
+.container{max-width:940px}
+.setup .modes{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.setup .mode{background:var(--card);padding:12px 16px 10px;min-width:0}
+.setup .mode:hover,.setup .mode.active{background:var(--card-line)}
+.filters{margin:0 0 18px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.filters summary{cursor:pointer;padding:4px 0;width:max-content}
+.filter-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:10px}
+.filter-grid>*{min-width:0}
+.prompt-label{text-align:center}
+.plant{text-align:center;font-weight:700;font-size:clamp(25px,5vw,38px);line-height:1.25;color:var(--navy);margin:6px 0 4px;text-wrap:balance}
+.plant-sub{text-align:center;font-style:italic;color:var(--ink-soft)}
+.photo{display:block;max-width:100%;max-height:min(56vh,480px);margin:12px auto 0;border-radius:var(--radius-sm);border:1px solid var(--line)}
+.photos{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.photos img{height:210px;max-width:100%;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--line)}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:22px 0 0}
+.profile>div{padding:10px 0;border-top:1px solid var(--line)}
+.profile dt{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft)}
+.profile dd{margin:2px 0 0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.profile.clues{grid-template-columns:1fr;max-width:640px;margin:16px auto 0}
+.options{display:grid;gap:8px;max-width:640px;margin:22px auto 0}
+.option{padding:12px 15px;min-height:46px;background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius-sm);text-align:left;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+.option:hover:not(:disabled){background:var(--card-line)}
+.option:disabled{cursor:default;color:var(--ink-soft)}
+.option.right{background:var(--stampbg);border-color:var(--stamp);color:var(--stamp)}
+.option.bad{background:var(--dangerbg);border-color:var(--danger);color:var(--danger)}
+.details.small{font-size:13.5px;color:var(--ink-soft)}
+.empty{text-align:center;padding:60px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px 18px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.statgrid span,.statgrid b,.statgrid small{display:block}
+.statgrid b{font-size:20px;color:var(--ink);font-weight:600;line-height:1.4}
+@media (max-width:760px){
+  .setup .modes{grid-template-columns:repeat(3,1fr)}
+  .filter-grid,.profile{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .setup .mode{padding:12px 6px;display:flex;align-items:center;justify-content:center}
+  .setup .mode b{font-size:13.5px;margin:0;line-height:1.25;hyphens:auto}
+  .statgrid{grid-template-columns:1fr 1fr}
+  .photos img{height:auto;max-height:260px}
+}
 </style>
 </head>
 <body>
 <div class="container">
-<header class="mast">
-<h1>Pharmacognosy Trainer</h1>
-<p class="sub">Advanced crude drugs, botanical sources, microscopy, phytochemistry, identification and applied pharmacognosy.</p>
+
+<header class="masthead">
+<div class="lang" role="group" aria-label="Language / Jezik">
+<button type="button" data-lang="sl" lang="sl" title="Slovenščina">SL</button>
+<button type="button" data-lang="en" lang="en" title="English">EN</button>
+</div>
+<h1 data-i18n="title"></h1>
+<p class="subtitle" data-i18n="subtitle"></p>
 </header>
 
-<div class="card">
-<h2>1 · DATABASE</h2>
-<div class="grid">
-<div><label>Choose database</label><select id="db"></select><div class="hint">Built-in starter databases are included. Uploaded CSVs are saved locally in this browser.</div></div>
-<div><label for="csvFile">Upload your own CSV</label><label class="upload" for="csvFile">Click to upload pharmacognosy CSV<br><small>Required: drug_name, botanical_source, family, part_used, origin, macroscopy, microscopy, constituents, marker_compound, pharmacological_action, uses, adverse_effects, contraindications, identification, adulterants, storage, preparation, notes</small></label><input id="csvFile" type="file" accept=".csv"><div class="status" id="status">No database loaded.</div></div>
+<div class="card setup">
+<div class="setup-row">
+<div><label for="db" data-i18n="chooseDb"></label><select id="db"></select></div>
+<div><label for="roundSelect" data-i18n="roundLength"></label>
+<select id="roundSelect"><option>10</option><option>25</option><option>50</option><option value="0" data-i18n="all"></option></select></div>
 </div>
+<div class="setup-foot">
+<span class="status" id="status" role="status"></span>
+<span><input id="csvFile" type="file" accept=".csv"><label class="upload" for="csvFile" data-i18n="upload"></label></span>
 </div>
-
-<div class="card">
-<h2>2 · FILTERS</h2>
-<div class="filter">
-<div><label>Family</label><select id="family"><option value="">All families</option></select></div>
-<div><label>Phytochemical / therapeutic group</label><select id="group"><option value="">All groups</option></select></div>
-<div class="wide"><label>Search</label><input id="search" placeholder="Search drug, botanical source, family, constituents, uses..."></div>
+<details class="filters">
+<summary data-i18n="filters"></summary>
+<div class="filter-grid">
+<div><label for="family" data-i18n="family"></label><select id="family"></select></div>
+<div><label for="group" data-i18n="group"></label><select id="group"></select></div>
+<div><label for="search" data-i18n="search"></label><input id="search" type="search" autocomplete="off" data-i18n-placeholder="searchPh"></div>
 </div>
-<div class="actions"><button class="btn ghost" id="clear">Clear filters</button></div><div class="status" id="filterStatus"></div>
-</div>
-
-<div class="card">
-<h2>3 · PRACTICE MODE</h2>
-<div class="modes">
-<button class="mode active" data-mode="study"><b>Study</b><small>Complete monograph.</small></button>
-<button class="mode" data-mode="identify"><b>Identify</b><small>Clues → crude drug.</small></button>
-<button class="mode" data-mode="source"><b>Botanical source</b><small>Drug → source.</small></button>
-<button class="mode" data-mode="family"><b>Family</b><small>Drug → family.</small></button>
-<button class="mode" data-mode="constituents"><b>Constituents</b><small>Drug → chemistry.</small></button>
-<button class="mode" data-mode="uses"><b>Uses</b><small>Drug → uses.</small></button>
-<button class="mode" data-mode="flash"><b>Flashcards</b><small>Flip & recall.</small></button>
-<button class="mode" data-mode="cases"><b>Cases</b><small>Applied reasoning.</small></button>
-</div>
+<button class="link" id="clear" data-i18n="clear"></button>
+</details>
+<div class="modes" id="modes"></div>
 </div>
 
-<section id="study" class="card practice"><h2>STUDY</h2><div class="question"><div class="mainword" id="sName">—</div><div class="question-text" id="sIntro">Load a database to begin.</div></div><div class="profile" id="sProfile"></div><div class="actions"><button class="btn primary" id="sNext">Next question →</button></div><div class="progress" id="sProg"></div></section>
-
-<section id="identify" class="card practice hidden"><h2>IDENTIFY THE CRUDE DRUG</h2><div class="question"><div class="label">Which crude drug is described by these clues?</div><div class="question-text" id="iQ">—</div></div><div class="answer"><input id="iA" placeholder="Enter the crude drug name"></div><div class="actions" id="iActions"><button class="btn" id="iCheck">Check answer</button><button class="btn ghost" id="iSkip">Skip</button></div><div id="iR"></div><div class="actions hidden" id="iNextA"><button class="btn primary" id="iNext">Next question →</button></div><div class="progress" id="iProg"></div></section>
-
-<section id="source" class="card practice hidden"><h2>BOTANICAL SOURCE</h2><div class="question"><div class="label">What is the botanical source of:</div><div class="mainword" id="srcName">—</div></div><div class="answer"><textarea id="srcA" placeholder="Give the accepted botanical name and, where relevant, plant part."></textarea></div><div class="actions" id="srcActions"><button class="btn" id="srcCheck">Check answer</button><button class="btn ghost" id="srcSkip">Skip</button></div><div id="srcR"></div><div class="actions hidden" id="srcNextA"><button class="btn primary" id="srcNext">Next question →</button></div><div class="progress" id="srcProg"></div></section>
-
-<section id="family" class="card practice hidden"><h2>FAMILY</h2><div class="question"><div class="label">Which botanical family does this crude drug belong to?</div><div class="mainword" id="famName">—</div></div><div class="answer"><input id="famA" placeholder="e.g. Lamiaceae"></div><div class="actions" id="famActions"><button class="btn" id="famCheck">Check answer</button><button class="btn ghost" id="famSkip">Skip</button></div><div id="famR"></div><div class="actions hidden" id="famNextA"><button class="btn primary" id="famNext">Next question →</button></div><div class="progress" id="famProg"></div></section>
-
-<section id="constituents" class="card practice hidden"><h2>CONSTITUENTS</h2><div class="question"><div class="label">What are the important constituents / marker compounds of:</div><div class="mainword" id="cName">—</div></div><div class="answer"><textarea id="cA" placeholder="List the major constituent classes and important marker compounds."></textarea></div><div class="actions" id="cActions"><button class="btn" id="cCheck">Check answer</button><button class="btn ghost" id="cSkip">Skip</button></div><div id="cR"></div><div class="actions hidden" id="cNextA"><button class="btn primary" id="cNext">Next question →</button></div><div class="progress" id="cProg"></div></section>
-
-<section id="uses" class="card practice hidden"><h2>USES</h2><div class="question"><div class="label">What are the main pharmacological uses of:</div><div class="mainword" id="uName">—</div></div><div class="answer"><textarea id="uA" placeholder="State the principal traditional/pharmacological uses."></textarea></div><div class="actions" id="uActions"><button class="btn" id="uCheck">Check answer</button><button class="btn ghost" id="uSkip">Skip</button></div><div id="uR"></div><div class="actions hidden" id="uNextA"><button class="btn primary" id="uNext">Next question →</button></div><div class="progress" id="uProg"></div></section>
-
-<section id="flash" class="card practice hidden"><h2>FLASHCARDS</h2><div class="flash" id="flashcard"><div class="inner"><div class="face"><div class="label">Crude drug</div><div class="flashword" id="fFront">—</div><div class="hint">Flip to reveal the monograph.</div></div><div class="face back"><div class="label">Profile</div><div id="fBack">—</div></div></div></div><div class="actions"><button class="btn" id="flip">Flip card</button><button class="btn primary" id="fNext">Next card →</button></div><div class="progress" id="fProg"></div></section>
-
-<section id="cases" class="card practice hidden"><h2>APPLIED CASES</h2><div class="case"><div class="vignette" id="caseQ">—</div><div class="options" id="caseOptions"></div><div id="caseR"></div><div class="actions"><button class="btn primary hidden" id="caseNext">Next case →</button></div></div><div class="progress" id="caseProg"></div></section>
+<div class="card practice-card">
+<div class="round-head" id="roundHead"><div class="track"><div class="fill" id="progressFill"></div></div><span id="progressText"></span></div>
+<div id="stage"></div>
+<div class="finish hidden" id="finish">
+<div class="finish-stamp" id="finishTitle" tabindex="-1" data-i18n="roundDone"></div>
+<p class="finish-summary" id="finishSummary"></p>
+<div class="actions">
+<button class="btn primary" id="newRound" data-i18n="newRound"></button>
+<button class="btn ghost" id="repeatMissed"></button>
+</div>
+</div>
+</div>
 
 <div class="card">
-<h2>4 · STATISTICS</h2>
-<div class="stats"><div>Current mode<b id="total">0</b>attempts</div><div>Correct<b id="correct">0</b></div><div>Accuracy<b id="accuracy">0%</b></div></div>
+<h2 data-i18n="statistics"></h2>
 <div class="statgrid" id="statgrid"></div>
-<div class="actions"><button class="btn danger" id="resetStats">Reset statistics</button></div>
+<div class="quiet-actions">
+<button class="link" id="resetStats" data-i18n="resetStats"></button>
+<button class="link danger" id="deleteUploads" data-i18n="deleteUploads"></button>
 </div>
+</div>
+
 </div>
 
 <script>
-const REQUIRED=["drug_name","botanical_source","family","part_used","origin","macroscopy","microscopy","constituents","marker_compound","pharmacological_action","uses","adverse_effects","contraindications","identification","adulterants","storage","preparation","notes"];
-const BUILTIN={
- "Starter — Core crude drugs":[
- {drug_name:"Peppermint leaf",botanical_source:"Mentha × piperita L.",family:"Lamiaceae",part_used:"Leaves",origin:"Cultivated; Europe and other temperate regions",macroscopy:"Green to dark-green leaves, characteristic aromatic odour, serrate margin.",microscopy:"Dorsiventral leaf; glandular trichomes with multicellular heads and characteristic stomata.",constituents:"Volatile oil, flavonoids, phenolic acids.",marker_compound:"Menthol; menthone",pharmacological_action:"Carminative, antispasmodic; peppermint oil also has local cooling effects.",uses:"Dyspeptic complaints, flatulence and mild gastrointestinal spasms.",adverse_effects:"May cause reflux or gastrointestinal irritation; concentrated oil may irritate mucosa.",contraindications:"Use of concentrated preparations requires caution in young children and in conditions where reflux is problematic.",identification:"Aromatic odour and characteristic glandular trichomes; volatile oil rich in menthol.",adulterants:"Other Mentha species or exhausted/adulterated leaves.",storage:"Protect from light, moisture and excessive heat.",preparation:"Infusion or standardized preparations; essential oil in suitable formulations.",notes:"Educational starter entry."},
- {drug_name:"Chamomile flower",botanical_source:"Matricaria chamomilla L. (syn. M. recutita L.)",family:"Asteraceae",part_used:"Flower heads",origin:"Europe and western Asia; widely cultivated",macroscopy:"Small capitula with white ray florets and yellow tubular disc florets; strong aromatic odour.",microscopy:"Secretory structures and characteristic pollen; Asteraceae capitulum anatomy.",constituents:"Volatile oil, flavonoids, phenolic compounds.",marker_compound:"Apigenin derivatives; chamazulene in the volatile oil.",pharmacological_action:"Anti-inflammatory, antispasmodic and mild sedative actions.",uses:"Mild gastrointestinal complaints; topical use for minor inflammation and irritation.",adverse_effects:"Allergic reactions can occur, especially in people sensitive to Asteraceae plants.",contraindications:"Hypersensitivity to Asteraceae constituents.",identification:"Characteristic capitulum with white ligulate and yellow tubular florets plus aromatic volatile oil.",adulterants:"Other Matricaria/Chamomilla species or visually similar Asteraceae flowers.",storage:"Protect from moisture and light.",preparation:"Infusion, extracts and topical preparations.",notes:"Botanical nomenclature may vary by pharmacopoeial source."},
- {drug_name:"Senna leaf",botanical_source:"Senna alexandrina Mill. (senna leaflets)",family:"Fabaceae",part_used:"Leaflets",origin:"North Africa and cultivated regions",macroscopy:"Thin, greenish leaflets with characteristic shape and venation.",microscopy:"Dorsiventral leaflet with characteristic epidermal and stomatal features.",constituents:"Hydroxyanthracene derivatives and flavonoids.",marker_compound:"Sennosides A and B",pharmacological_action:"Stimulant laxative after colonic metabolism of sennosides.",uses:"Short-term treatment of occasional constipation.",adverse_effects:"Abdominal cramps, diarrhoea and electrolyte disturbances with excessive or prolonged use.",contraindications:"Intestinal obstruction, acute inflammatory abdominal conditions and unexplained abdominal pain.",identification:"Characteristic leaflets and detection of hydroxyanthracene derivatives.",adulterants:"Other Senna species or non-official leaflets.",storage:"Dry and protected from light.",preparation:"Standardized oral preparations according to pharmacopoeial requirements.",notes:"Long-term unsupervised use is inappropriate."},
- {drug_name:"Liquorice root",botanical_source:"Glycyrrhiza glabra L.",family:"Fabaceae",part_used:"Roots and stolons",origin:"Mediterranean and western Asia; cultivated elsewhere",macroscopy:"Yellowish-brown exterior with yellow interior and characteristic sweet taste.",microscopy:"Cork, secondary phloem, medullary rays and calcium oxalate features.",constituents:"Triterpenoid saponins, flavonoids and polysaccharides.",marker_compound:"Glycyrrhizin (glycyrrhizic acid)",pharmacological_action:"Demulcent and expectorant properties; glycyrrhizin has mineralocorticoid-like effects at high exposure.",uses:"Symptomatic relief in cough and dyspeptic complaints in appropriate preparations.",adverse_effects:"Excessive/prolonged intake may cause sodium retention, hypokalaemia and hypertension.",contraindications:"Severe hypertension, hypokalaemia and conditions aggravated by sodium retention.",identification:"Yellow root with characteristic sweet taste and glycyrrhizin content.",adulterants:"Other Glycyrrhiza species or exhausted material.",storage:"Dry and protected from moisture.",preparation:"Decoctions, extracts and standardized preparations.",notes:"Duration and dose matter because of mineralocorticoid-like adverse effects."}
- ],
- "Starter — Phytochemistry":[
- {drug_name:"Clove",botanical_source:"Syzygium aromaticum (L.) Merr. & L.M.Perry",family:"Myrtaceae",part_used:"Dried flower buds",origin:"Originally Moluccas; cultivated in tropical regions",macroscopy:"Dark reddish-brown nail-shaped flower buds with a strong aromatic odour.",microscopy:"Oil glands and characteristic secretory structures in the floral tissues.",constituents:"Volatile oil, phenolic compounds and tannins.",marker_compound:"Eugenol",pharmacological_action:"Antimicrobial and local analgesic actions; aromatic carminative.",uses:"Dental preparations, aromatic digestive preparations and flavouring.",adverse_effects:"Concentrated oil may irritate tissues; excessive exposure can be toxic.",contraindications:"Avoid inappropriate concentrated topical or oral exposure.",identification:"Characteristic nail-shaped buds and eugenol-rich volatile oil.",adulterants:"Spent cloves or other plant material.",storage:"Well closed, dry and protected from light.",preparation:"Whole drug, powdered drug, essential oil and extracts.",notes:"A classic volatile-oil-containing crude drug."},
- {drug_name:"Valerian root",botanical_source:"Valeriana officinalis L.",family:"Caprifoliaceae",part_used:"Rhizome and roots",origin:"Europe and parts of Asia; cultivated",macroscopy:"Yellowish-brown rhizome with numerous roots and characteristic odour.",microscopy:"Parenchymatous tissues with secretory structures and characteristic root anatomy.",constituents:"Valerenic acids, volatile oil and iridoids/valepotriates.",marker_compound:"Valerenic acid",pharmacological_action:"Sedative and anxiolytic effects associated with several constituents.",uses:"Traditional use for mild nervous tension and sleep disturbances.",adverse_effects:"Gastrointestinal discomfort, headache or drowsiness may occur.",contraindications:"Use with caution with other sedatives; avoid inappropriate combination with CNS depressants.",identification:"Characteristic odour and detection of valerenic acids.",adulterants:"Other Valeriana species or exhausted roots.",storage:"Dry, protected from light and moisture.",preparation:"Infusions and standardized extracts.",notes:"Constituent profile varies with processing."}
- ]};
-let dbs={...BUILTIN}, data=[], current=null, mode="study", attempts=0, right=0;
-const $=id=>document.getElementById(id), modes=["study","identify","source","family","constituents","uses","flash","cases"];
-const keys={study:["Study"],identify:["Identify"],source:["Botanical source"],family:["Family"],constituents:["Constituents"],uses:["Uses"],flash:["Flashcards"],cases:["Cases"]};
+/* ==========================================================
+   CONFIGURATION
+   Built-in databases are CSV files beside this page.
+   Required columns: botanical_source, drug_name. All others are optional.
+   "image" holds one or more photo paths separated by ";".
+   Several drug names in "drug_name" are separated by ";".
+========================================================== */
+const BUILTIN=[
+ {name:"Farmakognozija – izpit",file:"farmakognozija.csv"},
+ {name:"Core crude drugs (EN)",file:"pharmacognosy_core.csv"},
+ {name:"Alkaloids (EN)",file:"alkaloids.csv"},
+ {name:"Glycosides (EN)",file:"glycosides.csv"},
+ {name:"Flavonoids and tannins (EN)",file:"flavonoids_tannins.csv"},
+ {name:"Volatile oils (EN)",file:"volatile_oils.csv"}
+];
+const GLOSSARY_FILE="slovarcek.csv";
+const REQUIRED=["botanical_source","drug_name"];
+const UPLOADS_KEY="pharmacoUploaded",STATS_KEY="pharmacoStats",LANG_KEY="pharmacoLang",ROUND_KEY="pharmacoRound";
+/* Databases that older versions of this page stored together with the uploads */
+const OLD_BUILTIN=["Starter — Core crude drugs","Starter — Phytochemistry"];
 
-function guessGroup(x){const c=norm(x.constituents); if(c.includes("alkaloid")) return "Alkaloids"; if(c.includes("saponin")) return "Saponins"; if(c.includes("flavonoid")) return "Flavonoids"; if(c.includes("tannin")) return "Tannins"; if(c.includes("volatile oil")||c.includes("essential oil")) return "Volatile oils"; if(c.includes("hydroxyanthracene")||c.includes("anthraquin")) return "Anthraquinone derivatives"; return "Other phytochemicals"}
-function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
-function similarity(a,b){a=norm(a);b=norm(b);if(!a||!b)return 0;if(a===b)return 1;if(a.includes(b)||b.includes(a))return .82;let A=new Set(a.split(" ")),B=new Set(b.split(" ")),inter=[...A].filter(x=>B.has(x)).length;return inter/Math.max(A.size,B.size)}
-function filtered(){let f=$("family").value,g=$("group").value,q=norm($("search").value);return data.filter(x=>(!f||x.family===f)&&(!g||x._group===g)&&(!q||Object.values(x).some(v=>norm(v).includes(q))))}
-function pick(){let a=filtered();if(!a.length)return null;let x=a[Math.floor(Math.random()*a.length)];return x}
-function setDBOptions(){let names=Object.keys(dbs);$("db").innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join("");loadDB(names[0])}
-function loadDB(name){data=(dbs[name]||[]).map(x=>({...x, _group:x._group||guessGroup(x)}));data.forEach(x=>x._group=x._group||"Unclassified");$("status").textContent=`Loaded ${data.length} records.`;populateFilters();newQuestion()}
-function populateFilters(){let fs=[...new Set(data.map(x=>x.family).filter(Boolean))].sort(), gs=[...new Set(data.map(x=>x._group).filter(Boolean))].sort();$("family").innerHTML='<option value="">All families</option>'+fs.map(x=>`<option>${esc(x)}</option>`).join("");$("group").innerHTML='<option value="">All groups</option>'+gs.map(x=>`<option>${esc(x)}</option>`).join("");updateFilterStatus()}
-function updateFilterStatus(){let n=filtered().length;$("filterStatus").textContent=`${n} record${n===1?"":"s"} match the current filters.`}
-function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
-function profile(x){let fields=[["Botanical source",x.botanical_source],["Family",x.family],["Part used",x.part_used],["Origin",x.origin],["Macroscopy",x.macroscopy],["Microscopy",x.microscopy],["Constituents",x.constituents],["Marker compound",x.marker_compound],["Pharmacological action",x.pharmacological_action],["Uses",x.uses],["Adverse effects",x.adverse_effects],["Contraindications",x.contraindications],["Identification",x.identification],["Adulterants",x.adulterants],["Storage",x.storage],["Preparation",x.preparation],["Notes",x.notes]];return fields.map(([k,v])=>`<div class="item"><div class="key">${esc(k)}</div><div class="val">${esc(v||"—")}</div></div>`).join("")}
-function newQuestion(){current=pick(); if(!current){$("status").textContent="No records match the filters.";return} resetModeUI(); renderMode(); updateStats()}
-function resetModeUI(){document.querySelectorAll(".result").forEach(e=>e.innerHTML="");document.querySelectorAll(".actions").forEach(e=>{});["iNextA","srcNextA","famNextA","cNextA","uNextA","caseNext"].forEach(id=>$(id)?.classList.add("hidden"));["iActions","srcActions","famActions","cActions","uActions"].forEach(id=>$(id)?.classList.remove("hidden"));document.querySelectorAll("textarea,input").forEach(e=>{if(e.id!=="search")e.value=""});$("flashcard").classList.remove("flipped")}
-function renderMode(){let x=current; if(!x)return;$("sName").textContent=x.drug_name;$("sIntro").textContent=`${x.botanical_source} · ${x.family} · ${x.part_used}`;$("sProfile").innerHTML=profile(x);$("sProg").textContent=`${filtered().length} available · ${keys[mode]?.[0]||"Study"} mode`;
- $("iQ").textContent=`${x.part_used}; ${x.macroscopy}; ${x.identification}; major constituents: ${x.constituents}.`;$("srcName").textContent=x.drug_name;$("famName").textContent=x.drug_name;$("cName").textContent=x.drug_name;$("uName").textContent=x.drug_name;
- $("fFront").textContent=x.drug_name;$("fBack").innerHTML=profile(x);$("fProg").textContent=`${filtered().length} available`;
- $("caseQ").textContent=caseText(x);$("caseProg").textContent=`${filtered().length} available`; if(mode==="cases") buildCaseOptions(x);
+/* ---------------- Interface texts ---------------- */
+const TEXT={
+en:{
+ title:"Pharmacognosy Trainer",subtitle:"Medicinal plants, crude drugs, constituents and uses.",
+ chooseDb:"Database",roundLength:"Round length",all:"All",upload:"Upload your own CSV",myUpload:"My upload",
+ filters:"Filters",family:"Family",group:"Constituent group",search:"Search",searchPh:"Plant, drug, constituent, use...",clear:"Clear filters",
+ allFamilies:"All families",allGroups:"All groups",loading:"Loading…",
+ count:n=>`Plants: ${n}`,countTerms:n=>`Terms: ${n}`,noMatch:"No plants match the filters.",
+ m_study:["Study","Complete profile"],m_photo:["Photo","Photo → Latin name"],m_latin:["Latin name","Slovenian → Latin"],
+ m_drug:["Crude drug","Plant → drug"],m_source:["Source","Drug → plant"],m_family:["Family","Plant → family"],
+ m_constituents:["Constituents","Plant → chemistry"],m_uses:["Action and use","Plant → action, use"],m_identify:["Identify","Clues → plant"],
+ m_cases:["Multiple choice","Clues → 1 of 4"],m_flash:["Flashcards","Recall and flip"],m_glossary:["Glossary","Definition → term"],
+ q_photo:"Which plant is this?",q_latin:"Latin name of:",q_drug:"Which crude drug do we obtain from:",q_source:"Which plant is the source of:",
+ q_family:"Which family does it belong to:",q_constituents:"Main constituents of:",q_uses:"Action and use of:",q_identify:"Which plant is described?",
+ q_cases:"Which plant is described?",q_flash:"What do you know about:",q_glossary:"Which term matches the definition?",
+ ph_name:"Latin name, e.g. Salvia officinalis",ph_drug:"Latin drug name, e.g. Salviae folium",ph_family:"e.g. Lamiaceae",ph_list:"List the key terms...",ph_identify:"Latin or common name",
+ areaHint:"Key terms are enough. (Ctrl+Enter to check)",photoGroup:"These species share one slide; any of them counts.",
+ next:"Next →",check:"Check answer",skip:"Skip",pressEnter:"Press Enter to continue",reveal:"Show profile",knew:"I knew it",didnt:"I didn't",
+ vCorrect:"Correct",vPartial:"Close",vIncorrect:"Incorrect",
+ genusOnly:"The genus is right, check the species.",commonName:"Right plant, but the Latin name is required.",spelling:"Watch the spelling.",
+ yourAnswer:"Your answer:",expected:"Correct answer:",missed:"Not mentioned:",override:"Count as correct",
+ roundDone:"Good luck on the exam!",studyDone:n=>`Reviewed: ${n}`,
+ quizDone:r=>`Correct: ${r.correct} · Close: ${r.partial} · Incorrect: ${r.incorrect} · Skipped: ${r.skipped}`,
+ newRound:"New round →",repeatMissed:n=>`Repeat missed (${n})`,
+ statistics:"Statistics",resetStats:"Reset statistics",deleteUploads:"Delete uploaded databases",
+ confirmReset:"Reset all statistics?",confirmDelete:"Delete all uploaded databases saved in this browser?",
+ loadFailed:"The database could not be loaded.",missingColumns:"Missing columns: ",
+ f:{synonyms:"Synonyms",name_sl:"Slovenian name",family:"Family",drug_name:"Crude drug",drug_name_sl:"Crude drug (Slovenian)",part_used:"Part used",origin:"Origin",macroscopy:"Macroscopy",microscopy:"Microscopy",constituents:"Constituents",marker_compound:"Marker compound",pharmacological_action:"Action",uses:"Use",adverse_effects:"Adverse effects",contraindications:"Contraindications",identification:"Identification",adulterants:"Adulterants",storage:"Storage",preparation:"Preparation",notes:"Notes"},
+ g:{alk:"Alkaloids",sap:"Saponins",fla:"Flavonoids",tan:"Tannins",oil:"Essential oils",ant:"Anthranoids",muc:"Mucilages and polysaccharides",bit:"Bitters, iridoids, sesquiterpene lactones",cou:"Coumarins",phe:"Phenols and phenolic acids",ste:"Sterols and triterpenoids",oth:"Other"}
+},
+sl:{
+ title:"Vadnica farmakognozije",subtitle:"Zdravilne rastline, droge, učinkovine in uporaba.",
+ chooseDb:"Zbirka",roundLength:"Dolžina kroga",all:"Vse",upload:"Naloži svoj CSV",myUpload:"Moja",
+ filters:"Filtri",family:"Družina",group:"Skupina spojin",search:"Iskanje",searchPh:"Rastlina, droga, spojina, uporaba ...",clear:"Počisti filtre",
+ allFamilies:"Vse družine",allGroups:"Vse skupine",loading:"Nalagam …",
+ count:n=>`Rastlin: ${n}`,countTerms:n=>`Izrazov: ${n}`,noMatch:"Filtrom ne ustreza nobena rastlina.",
+ m_study:["Učenje","Celoten profil"],m_photo:["Fotografija","Slika → latinsko ime"],m_latin:["Latinsko ime","Slovensko → latinsko"],
+ m_drug:["Droga","Rastlina → droga"],m_source:["Izvor","Droga → rastlina"],m_family:["Družina","Rastlina → družina"],
+ m_constituents:["Spojine","Rastlina → spojine"],m_uses:["Delovanje in uporaba","Rastlina → indikacija"],m_identify:["Prepoznaj","Opis → rastlina"],
+ m_cases:["Izbirna vprašanja","Opis → 1 od 4"],m_flash:["Kartice","Prikliči in obrni"],m_glossary:["Slovarček","Razlaga → izraz"],
+ q_photo:"Katera rastlina je na sliki?",q_latin:"Latinsko ime za:",q_drug:"Katero drogo pridobivamo iz rastline:",q_source:"Iz katere rastline je:",
+ q_family:"V katero družino spada:",q_constituents:"Glavne spojine v rastlini:",q_uses:"Delovanje in uporaba:",q_identify:"Katera rastlina je opisana?",
+ q_cases:"Katera rastlina je opisana?",q_flash:"Kaj veš o rastlini:",q_glossary:"Kateri izraz ustreza razlagi?",
+ ph_name:"Latinsko ime, npr. Salvia officinalis",ph_drug:"Latinsko ime droge, npr. Salviae folium",ph_family:"npr. Lamiaceae",ph_list:"Naštej ključne pojme ...",ph_identify:"Latinsko ali slovensko ime",
+ areaHint:"Dovolj so ključni pojmi. (Ctrl+Enter za preverjanje)",photoGroup:"Te vrste so na istem diapozitivu, zato velja katera koli.",
+ next:"Naprej →",check:"Preveri odgovor",skip:"Preskoči",pressEnter:"Za nadaljevanje pritisni Enter",reveal:"Pokaži profil",knew:"Znam",didnt:"Ne znam",
+ vCorrect:"Pravilno",vPartial:"Skoraj",vIncorrect:"Napačno",
+ genusOnly:"Rod je pravi, preveri še vrsto.",commonName:"Rastlina je prava, potrebno pa je latinsko ime.",spelling:"Pazi na zapis.",
+ yourAnswer:"Tvoj odgovor:",expected:"Pravilen odgovor:",missed:"Ni omenjeno:",override:"Štej kot pravilno",
+ roundDone:"Srečno na izpitu!",studyDone:n=>`Pregledano: ${n}`,
+ quizDone:r=>`Pravilno: ${r.correct} · Skoraj: ${r.partial} · Napačno: ${r.incorrect} · Preskočeno: ${r.skipped}`,
+ newRound:"Nov krog →",repeatMissed:n=>`Ponovi zgrešene (${n})`,
+ statistics:"Statistika",resetStats:"Ponastavi statistiko",deleteUploads:"Izbriši naložene zbirke",
+ confirmReset:"Ponastavim vso statistiko?",confirmDelete:"Izbrišem vse naložene zbirke, shranjene v tem brskalniku?",
+ loadFailed:"Zbirke ni bilo mogoče naložiti.",missingColumns:"Manjkajo stolpci: ",
+ f:{synonyms:"Sinonimi",name_sl:"Slovensko ime",family:"Družina",drug_name:"Droga",drug_name_sl:"Droga (slovensko)",part_used:"Uporabni del",origin:"Izvor",macroscopy:"Makroskopija",microscopy:"Mikroskopija",constituents:"Spojine",marker_compound:"Označevalna spojina",pharmacological_action:"Delovanje",uses:"Uporaba",adverse_effects:"Neželeni učinki",contraindications:"Kontraindikacije",identification:"Identifikacija",adulterants:"Potvorbe",storage:"Shranjevanje",preparation:"Priprava",notes:"Opombe"},
+ g:{alk:"Alkaloidi",sap:"Saponini",fla:"Flavonoidi",tan:"Tanini",oil:"Eterična olja",ant:"Antranoidi",muc:"Sluzi in polisaharidi",bit:"Grenčine, iridoidi, seskviterpenski laktoni",cou:"Kumarini",phe:"Fenoli in fenolne kisline",ste:"Steroli in triterpenoidi",oth:"Drugo"}
+}};
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+let lang=store.get(LANG_KEY,"");
+if(!TEXT[lang])lang=(navigator.language||"").toLowerCase().startsWith("sl")?"sl":"en";
+const t=(k,a)=>{const v=TEXT[lang][k];return typeof v==="function"?v(a):v};
+
+/* ---------------- CSV ---------------- */
+function parseCSV(text){
+ const lines=[];let row=[],cell="",q=false;text=text.replace(/^\uFEFF/,"");
+ for(let i=0;i<text.length;i++){
+  const c=text[i],n=text[i+1];
+  if(c==='"'&&q&&n==='"'){cell+='"';i++}
+  else if(c==='"')q=!q;
+  else if(c===","&&!q){row.push(cell);cell=""}
+  else if((c==="\n"||c==="\r")&&!q){if(c==="\r"&&n==="\n")i++;row.push(cell);if(row.some(v=>v.trim()))lines.push(row);row=[];cell=""}
+  else cell+=c;
+ }
+ row.push(cell);if(row.some(v=>v.trim()))lines.push(row);
+ const h=(lines.shift()||[]).map(x=>x.trim());
+ return lines.map(a=>Object.fromEntries(h.map((k,i)=>[k,(a[i]||"").trim()])));
 }
-function caseText(x){return `A student is given a crude drug described as ${x.macroscopy.toLowerCase()} The material is associated with ${x.constituents.toLowerCase()}. Its principal marker is ${x.marker_compound}. Which statement is most appropriate for this crude drug?`}
-function check(field,inputId,resultId,actionsId,nextId,modeName){let x=current,a=$(inputId).value,answer=x[field]||"",sim=similarity(a,answer),keywords=norm(answer).split(" ").filter(w=>w.length>3),hits=keywords.filter(k=>norm(a).includes(k)).length,score=Math.max(sim,keywords.length?hits/Math.min(5,keywords.length):0);let ok=score>=.72,partial=score>=.38;attempts++;if(ok)right++;saveStats(modeName,ok);$(actionsId).classList.add("hidden");$(nextId).classList.remove("hidden");$(resultId).innerHTML=`<div class="result ${ok?"correct":partial?"partial":"wrong"}"><b>${ok?"CORRECT":partial?"PARTIAL":"NOT QUITE"}</b><div class="details"><b>Expected:</b> ${esc(answer)}</div>${a?`<div class="details"><b>Your answer:</b> ${esc(a)}</div>`:""}</div>`;updateStats()}
-function saveStats(m,ok){let s=JSON.parse(localStorage.getItem("pharmacoStats")||"{}");s[m]=s[m]||{a:0,c:0};s[m].a++;if(ok)s[m].c++;localStorage.setItem("pharmacoStats",JSON.stringify(s))}
-function updateStats(){let s=JSON.parse(localStorage.getItem("pharmacoStats")||"{}"),v=s[mode]||{a:0,c:0};$("total").textContent=v.a;$("correct").textContent=v.c;$("accuracy").textContent=v.a?Math.round(v.c/v.a*100)+"%":"0%";$("statgrid").innerHTML=modes.map(m=>{let z=s[m]||{a:0,c:0};return `<div class="statbox"><small>${keys[m][0]}</small><b>${z.a?Math.round(z.c/z.a*100):0}%</b><small>${z.c}/${z.a}</small></div>`}).join("")}
-function skip(m){attempts++;saveStats(m,false);newQuestion()}
-function buildCaseOptions(x){let pool=filtered().filter(z=>z!==x).sort(()=>Math.random()-.5).slice(0,3);let opts=[x,...pool].sort(()=>Math.random()-.5);$("caseOptions").innerHTML=opts.map((z,i)=>`<button class="option" data-name="${esc(z.drug_name)}">${esc(z.drug_name)} — ${esc(z.marker_compound)}</button>`).join("");document.querySelectorAll(".option").forEach(b=>b.onclick=()=>{let ok=b.dataset.name===x.drug_name;attempts++;if(ok)right++;saveStats("cases",ok);document.querySelectorAll(".option").forEach(o=>o.disabled=true);b.classList.add(ok?"correct":"wrong");$("caseR").innerHTML=`<div class="result ${ok?"correct":"wrong"}"><b>${ok?"CORRECT":"INCORRECT"}</b><div class="details">${esc(x.drug_name)}: ${esc(x.pharmacological_action)} Main uses: ${esc(x.uses)}</div></div>`;$("caseNext").classList.remove("hidden");updateStats()})}
-function activate(m){mode=m;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));modes.forEach(z=>$(z).classList.toggle("hidden",z!==m));if(!current)current=pick();renderMode();updateStats()}
-document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>activate(b.dataset.mode));
-$("db").onchange=()=>loadDB($("db").value);["family","group","search"].forEach(id=>$(id).addEventListener("input",()=>{updateFilterStatus();newQuestion()}));
-$("clear").onclick=()=>{$("family").value="";$("group").value="";$("search").value="";updateFilterStatus();newQuestion()};
-$("sNext").onclick=newQuestion;$("iNext").onclick=newQuestion;$("srcNext").onclick=newQuestion;$("famNext").onclick=newQuestion;$("cNext").onclick=newQuestion;$("uNext").onclick=newQuestion;$("fNext").onclick=newQuestion;$("caseNext").onclick=newQuestion;
-$("iCheck").onclick=()=>check("drug_name","iA","iR","iActions","iNextA","identify");$("iSkip").onclick=()=>skip("identify");
-$("srcCheck").onclick=()=>check("botanical_source","srcA","srcR","srcActions","srcNextA","source");$("srcSkip").onclick=()=>skip("source");
-$("famCheck").onclick=()=>check("family","famA","famR","famActions","famNextA","family");$("famSkip").onclick=()=>skip("family");
-$("cCheck").onclick=()=>check("constituents","cA","cR","cActions","cNextA","constituents");$("cSkip").onclick=()=>skip("constituents");
-$("uCheck").onclick=()=>check("uses","uA","uR","uActions","uNextA","uses");$("uSkip").onclick=()=>skip("uses");
-$("flip").onclick=()=>$("flashcard").classList.toggle("flipped");
-$("resetStats").onclick=()=>{if(confirm("Reset all Pharmacognosy Trainer statistics?")){localStorage.removeItem("pharmacoStats");updateStats()}};
-$("csvFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let rows=parseCSV(r.result);let missing=REQUIRED.filter(k=>!(k in rows[0]));if(missing.length)throw new Error("Missing columns: "+missing.join(", "));let name=f.name.replace(/\.csv$/i,"");dbs[name]=rows;setDBOptions();$("db").value=name;loadDB(name);localStorage.setItem("pharmacoUploaded",JSON.stringify(dbs));}catch(err){$("status").textContent=err.message}};r.readAsText(f)};
-function parseCSV(t){let lines=[],row=[],cell="",q=false;for(let i=0;i<t.length;i++){let c=t[i],n=t[i+1];if(c==='"'&&q&&n==='"'){cell+='"';i++;continue}if(c==='"'){q=!q;continue}if(c===','&&!q){row.push(cell);cell="";continue}if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))lines.push(row);row=[];cell="";continue}cell+=c}if(cell.length||row.length){row.push(cell);lines.push(row)}let h=lines.shift().map(x=>x.trim());return lines.map(a=>Object.fromEntries(h.map((k,i)=>[k,(a[i]||"").trim()])));}
-try{let saved=JSON.parse(localStorage.getItem("pharmacoUploaded")||"{}");dbs={...dbs,...saved}}catch(e){}
-setDBOptions();activate("study");
-buildCaseOptions(current);
-buildCaseOptions(current);
+
+/* ---------------- Text matching ---------------- */
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9α-ω]+/g," ").trim()}
+function distance(a,b){
+ let prev=[...Array(b.length+1).keys()];
+ for(let i=1;i<=a.length;i++){
+  const cur=[i];
+  for(let j=1;j<=b.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+  prev=cur;
+ }
+ return prev[b.length];
+}
+/* "Mentha × piperita L." -> "mentha piperita" */
+const binomial=s=>norm(String(s).replace(/×/g," ").trim().split(/\s+/).slice(0,2).join(" "));
+const split=s=>String(s||"").split(";").map(x=>x.trim()).filter(Boolean);
+const plantNames=x=>[x.botanical_source,...split(x.synonyms)];
+const isPrefixMatch=(a,b)=>{
+ if(a===b)return true;
+ let p=0;while(p<a.length&&a[p]===b[p])p++;
+ if(p>=4&&p/Math.max(a.length,b.length)>=.65)return true;
+ return Math.min(a.length,b.length)>=6&&distance(a,b)<=1;
+};
+/* Grades a name against a list of accepted names */
+function gradeName(answer,accepted,normalise=norm){
+ const a=norm(answer);let best={cls:"incorrect"};
+ for(const name of accepted){
+  const e=normalise(name),d=distance(a,e);
+  if(d===0)return {cls:"correct"};
+  if(d<=(e.length>12?2:e.length>5?1:0))best={cls:"correct",msg:"spelling"};
+  else if(best.cls==="incorrect"&&normalise===binomial){
+   const g=e.split(" ")[0];
+   if(g.length>3&&distance(a.split(" ")[0],g)<=1)best={cls:"partial",msg:"genusOnly"};
+  }
+ }
+ return best;
+}
+const STOP=new Set("tudi lahko deluje delujejo delovanje ucinek uporaba zato pred proti preko njihovi with from that this and the for not may appropriate preparations".split(" "));
+/* Grades a free list of key terms */
+function gradeTerms(answer,reference){
+ const words=s=>[...new Set(norm(s.replace(/\beo\b/gi,"eterično olje")).split(" ").filter(w=>w.length>3&&!STOP.has(w)))];
+ const ref=words(reference),ans=words(answer);
+ const hit=ref.filter(r=>ans.some(a=>isPrefixMatch(a,r)));
+ const score=ref.length?hit.length/Math.min(5,ref.length):(norm(answer)===norm(reference)?1:0);
+ return {cls:score>=.72?"correct":score>=.38?"partial":"incorrect",
+  missing:String(reference).split(/[,;:()]| – /).map(x=>x.trim()).filter(x=>{const w=words(x);return w.length&&!w.some(r=>hit.includes(r))}).slice(0,12)};
+}
+
+/* ---------------- Data ---------------- */
+let data=[],glossary=[],current=null,mode="study",uploads={},dbValue="",builtins=[];
+let round=[],deck=[],position=0,missed=[],tally={},result=null,revealed=false,photo="",options=[],repeating=false,statusKey="loading";
+
+const GROUPS=[["alk",/alkaloid/],["sap",/saponin/],["fla",/flavon|flavan|flavolign/],["tan",/tanin|tannin/],["oil",/etericn|volatile|essential oil|linalool|mentol|evgenol/],["ant",/antran|anthra/],["muc",/sluz|mucilag|pektin|polisaharid|polysaccharid/],["bit",/grencin|iridoid|seskviterpenski lakton|sesquiterpene lactone/],["cou",/kumarin|coumarin/],["phe",/fenol|phenol/],["ste",/sterol|steroid|triterpen/]];
+function prepare(rows){
+ return rows.filter(x=>x.botanical_source&&(x.drug_name||x.name_sl)).map(x=>{
+  const c=norm(x.constituents),g=GROUPS.filter(([,re])=>re.test(c)).map(([k])=>k);
+  return {...x,_groups:g.length?g:["oth"],_photos:split(x.image),_text:norm(Object.values(x).join(" ")),
+   _signature:[x.constituents,x.pharmacological_action,x.uses].join("|"),
+   _action:[x.pharmacological_action,x.uses].filter(Boolean).join("; ")};
+ });
+}
+function filtered(){
+ const f=$("family").value,g=$("group").value,q=norm($("search").value);
+ return data.filter(x=>(!f||x.family===f)&&(!g||x._groups.includes(g))&&(!q||x._text.includes(q)));
+}
+const latin=x=>x.botanical_source;
+const drugs=x=>split(x.drug_name).join(", ");
+
+/* ---------------- Modes ----------------
+   need:   which records can be asked
+   kind:   view | text | area | choice | flash
+   main:   the large word; clue: a longer text
+   expect: the correct answer that is shown
+   grade:  returns {cls, msg?, missing?}
+------------------------------------------ */
+const same=x=>data.filter(y=>y._signature===x._signature);
+const onPhoto=()=>data.filter(y=>y._photos.includes(photo));
+const clues=x=>[["part_used",x.part_used],["macroscopy",x.macroscopy],["constituents",x.constituents],["marker_compound",x.marker_compound],["pharmacological_action",x.pharmacological_action],["uses",x.uses]].filter(([,v])=>v);
+const MODES={
+ study:{kind:"view",need:x=>true},
+ photo:{kind:"text",ph:"ph_name",need:x=>x._photos.length,
+  expect:()=>onPhoto().map(y=>latin(y)+(y.name_sl?" ("+y.name_sl+")":"")).join(" / "),
+  grade:a=>{
+   const r=gradeName(a,onPhoto().flatMap(plantNames),binomial);
+   if(r.cls==="incorrect"&&gradeName(a,onPhoto().flatMap(y=>[...commonNames(y),String(y.name_sl||"").split(" (")[0].split(" ").pop()])).cls==="correct")return {cls:"partial",msg:"commonName"};
+   return r;
+  }},
+ latin:{kind:"text",ph:"ph_name",need:x=>x.name_sl,main:x=>x.name_sl,expect:latin,grade:(a,x)=>gradeName(a,plantNames(x),binomial)},
+ drug:{kind:"text",ph:"ph_drug",need:x=>x.drug_name,main:latin,sub:x=>x.name_sl,expect:x=>drugs(x)+(x.drug_name_sl?" ("+x.drug_name_sl+")":""),
+  grade:(a,x)=>{
+   const parts=a.split(/[,;\/]/).filter(p=>p.trim()),rs=[a,...parts].map(p=>gradeName(p,split(x.drug_name)));
+   const ok=rs.find(r=>r.cls==="correct"&&!r.msg)||rs.find(r=>r.cls==="correct");
+   return ok||(split(x.drug_name).some(d=>isPrefixMatch(norm(a).split(" ")[0],norm(d).split(" ")[0]))?{cls:"partial"}:{cls:"incorrect"});
+  }},
+ source:{kind:"text",ph:"ph_name",need:x=>x.drug_name,main:drugs,
+  expect:x=>data.filter(y=>y.drug_name===x.drug_name).map(latin).join(" / "),
+  grade:(a,x)=>gradeName(a,data.filter(y=>y.drug_name===x.drug_name).flatMap(plantNames),binomial)},
+ family:{kind:"text",ph:"ph_family",need:x=>x.family,main:latin,sub:x=>x.name_sl,expect:x=>x.family,
+  grade:(a,x)=>{
+   const names=y=>String(y.family||"").split(/[(),]/).map(norm).filter(Boolean),r=gradeName(a,names(x));
+   // Fabaceae and Fagaceae differ by one letter: another real family is not a typo
+   return r.msg&&data.some(y=>names(y).includes(norm(a)))?{cls:"incorrect"}:r;
+  }},
+ constituents:{kind:"area",need:x=>x.constituents,main:latin,sub:x=>x.name_sl,expect:x=>[x.constituents,x.marker_compound].filter(Boolean).join("; "),
+  grade:(a,x)=>gradeTerms(a,[x.constituents,x.marker_compound].filter(Boolean).join("; "))},
+ uses:{kind:"area",need:x=>x._action,main:latin,sub:x=>x.name_sl,expect:x=>x._action,grade:(a,x)=>gradeTerms(a,x._action)},
+ identify:{kind:"text",ph:"ph_identify",need:x=>x.constituents,clue:true,expect:x=>same(x).map(y=>latin(y)+(y.name_sl?" ("+y.name_sl+")":"")).join(" / "),
+  grade:(a,x)=>{
+   const r=gradeName(a,same(x).flatMap(y=>[...commonNames(y),...split(y.drug_name)]));
+   return r.cls==="correct"?r:gradeName(a,same(x).flatMap(plantNames),binomial);
+  }},
+ cases:{kind:"choice",need:x=>x.constituents,clue:true,label:x=>latin(x)+(x.name_sl?" – "+x.name_sl:" – "+x.drug_name),expect:x=>latin(x)+(x.name_sl?" ("+x.name_sl+")":"")},
+ flash:{kind:"flash",need:x=>true,main:latin,sub:x=>x.name_sl||drugs(x)},
+ glossary:{kind:"choice",glossary:true,need:x=>true,label:x=>x.TERM,expect:x=>x.TERM}
+};
+/* "Zdravilna špajka (baldrijan)" -> both names, and "kamilica" style last words stay exact */
+function commonNames(x){return x.name_sl?[x.name_sl,...x.name_sl.split(/[()]/).map(s=>s.trim()).filter(Boolean)]:[]}
+const pool=m=>MODES[m].glossary?glossary:filtered().filter(MODES[m].need);
+const available=m=>MODES[m].glossary?glossary.length>3:data.some(MODES[m].need);
+
+/* ---------------- Rounds ---------------- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startRound(events){
+ const all=pool(mode);
+ if(events){round=shuffle([...events]);repeating=true}
+ else{
+  const size=Math.min(Number($("roundSelect").value)||all.length,all.length);
+  if(!repeating)deck.push(...round.slice(position));
+  deck=shuffle([...new Set(deck)].filter(x=>all.includes(x)));
+  round=deck.splice(0,size);
+  if(round.length<size){deck=shuffle(all.filter(x=>!round.includes(x)));round.push(...deck.splice(0,size-round.length))}
+  repeating=false;
+ }
+ position=0;missed=[];tally={correct:0,partial:0,incorrect:0,skipped:0};
+ showStatus();nextCard();
+}
+function resetRound(){deck=[];round=[];position=0;repeating=false;startRound()}
+function nextCard(){
+ result=null;revealed=false;current=round[position]||null;
+ if(current&&mode==="photo")photo=current._photos[Math.floor(Math.random()*current._photos.length)];
+ if(current&&MODES[mode].kind==="choice"){
+  const g=MODES[mode].glossary;
+  const synonyms=["Antiflogistično","Antiinflamatorno"];
+  const others=shuffle((g?glossary:data).filter(y=>y!==current&&(g?!(synonyms.includes(y.TERM)&&synonyms.includes(current.TERM)):y.constituents&&y._signature!==current._signature)));
+  options=shuffle([current,...others.slice(0,3)]);
+ }
+ render(true);
+}
+function advance(){position++;nextCard()}
+function skip(){tally.skipped++;missed.push(current);advance()}
+
+function addStat(m,ok,first=true){
+ const s=store.get(STATS_KEY,{});s[m]=s[m]||{a:0,c:0};
+ if(first)s[m].a++;if(ok)s[m].c++;
+ store.set(STATS_KEY,s);showStats();
+}
+function record(r){
+ result=r;tally[r.cls]++;if(r.cls!=="correct")missed.push(current);
+ addStat(mode,r.cls==="correct");
+}
+function overrideResult(){
+ tally[result.cls]--;tally.correct++;missed.pop();
+ result={...result,cls:"correct",msg:"",missing:[]};addStat(mode,true,false);render();
+}
+function submit(){
+ if(result||!current)return;
+ const answer=$("answer").value.trim();if(!answer)return;
+ record({...MODES[mode].grade(answer,current),answer});render();
+}
+
+/* ---------------- Rendering ---------------- */
+function profile(x){
+ return `<dl class="profile">`+Object.entries(TEXT[lang].f).filter(([k])=>x[k]).map(([k,v])=>
+  `<div><dt>${esc(v)}</dt><dd>${esc(k==="drug_name"?drugs(x):x[k])}</dd></div>`).join("")+`</dl>`;
+}
+const photos=x=>x._photos.length?`<div class="photos">${x._photos.map(p=>`<img src="${esc(p)}" alt="${esc(latin(x))}" loading="lazy">`).join("")}</div>`:"";
+function resultHTML(m){
+ if(!result)return "";
+ const r=result,verdict=t("v"+r.cls[0].toUpperCase()+r.cls.slice(1));
+ return `<div class="result ${r.cls}" id="result"><span class="verdict verdict-${r.cls}">${verdict}</span>${r.msg?t(r.msg):""}
+ <div class="details">${t("expected")} <b>${esc(m.expect(current))}</b></div>
+ ${mode==="photo"&&onPhoto().length>1?`<div class="details small">${t("photoGroup")}</div>`:""}
+ ${r.missing?.length&&r.cls!=="correct"?`<div class="details">${t("missed")}<div class="chips">${r.missing.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div></div>`:""}
+ ${r.cls!=="correct"&&m.kind!=="choice"?`<button class="link" id="override">${t("override")}</button>`:""}</div>`;
+}
+function render(fresh){
+ const done=round.length>0&&position>=round.length,m=MODES[mode],stage=$("stage"),x=current;
+ $("finish").classList.toggle("hidden",!done);$("roundHead").classList.toggle("hidden",!round.length);
+ if(round.length){
+  $("progressFill").style.width=position/round.length*100+"%";
+  $("progressText").textContent=Math.min(position+1,round.length)+" / "+round.length;
+ }
+ if(!round.length){stage.innerHTML=`<p class="description empty">${statusKey==="loaded"?t("noMatch"):t(statusKey)}</p>`;return}
+ if(done){
+  stage.innerHTML="";
+  $("finishSummary").textContent=m.kind==="view"?t("studyDone",round.length):t("quizDone",tally);
+  $("repeatMissed").textContent=t("repeatMissed",missed.length);
+  $("repeatMissed").classList.toggle("hidden",!missed.length);
+  if(fresh)setTimeout(()=>$("finishTitle").focus({preventScroll:true}),50);
+  return;
+ }
+ const typed=!fresh&&$("answer")?$("answer").value:"";
+ const next=`<div class="actions"><button class="btn primary" id="next">${t("next")}</button></div>`;
+ let h="";
+ if(m.kind!=="view")h+=`<div class="prompt-label">${t("q_"+mode)}</div>`;
+ if(m.kind==="view")h+=`<div class="plant"><i>${esc(latin(x))}</i></div><div class="plant-sub">${esc(x.name_sl||drugs(x))}</div>${photos(x)}${profile(x)}${next}`;
+ else{
+  if(mode==="photo")h+=`<img class="photo" src="${esc(photo)}" alt="${t("q_photo")}">`;
+  if(m.main)h+=`<div class="plant">${esc(m.main(x))}</div>`+(m.sub&&m.sub(x)?`<div class="plant-sub">${esc(m.sub(x))}</div>`:"");
+  if(m.clue)h+=`<dl class="profile clues">${clues(x).map(([k,v])=>`<div><dt>${esc(TEXT[lang].f[k])}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+  if(m.glossary)h+=`<div class="description">${esc(x.DEFINITION)}</div>`;
+ }
+ if(m.kind==="text"||m.kind==="area"){
+  const ph=m.kind==="area"?"ph_list":m.ph,ro=result?" readonly":"";
+  h+=`<div class="answer">`+(m.kind==="area"?`<textarea id="answer" placeholder="${t(ph)}" aria-label="${t("q_"+mode)}"${ro}></textarea><div class="hint">${t("areaHint")}</div>`
+   :`<input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t(ph)}" aria-label="${t("q_"+mode)}"${ro}>`)+`</div>`;
+  h+=result?`<div aria-live="polite">${resultHTML(m)}</div>${next}<div class="continue-hint">${t("pressEnter")}</div>`
+   :`<div class="actions"><button class="btn" id="check">${t("check")}</button><button class="btn ghost" id="skip">${t("skip")}</button></div>`;
+ }
+ if(m.kind==="choice"){
+  h+=`<div class="options">${options.map((o,i)=>{
+   const c=!result?"":o===x?" right":i===result.choice?" bad":"";
+   return `<button class="option${c}" data-i="${i}"${result?" disabled":""}>${esc(m.label(o))}</button>`}).join("")}</div>`;
+  h+=result?resultHTML(m)+next:`<div class="actions"><button class="btn ghost" id="skip">${t("skip")}</button></div>`;
+ }
+ if(m.kind==="flash")h+=revealed?photos(x)+profile(x)+`<div class="actions"><button class="btn primary" id="knew">${t("knew")}</button><button class="btn ghost" id="didnt">${t("didnt")}</button></div>`
+  :`<div class="actions"><button class="btn" id="reveal">${t("reveal")}</button></div>`;
+ stage.innerHTML=h;
+
+ const on=(id,fn)=>{if($(id))$(id).onclick=fn};
+ on("next",advance);on("skip",skip);on("check",submit);on("override",overrideResult);
+ on("reveal",()=>{revealed=true;render()});
+ on("knew",()=>{tally.correct++;addStat(mode,true);advance()});
+ on("didnt",()=>{tally.incorrect++;missed.push(current);addStat(mode,false);advance()});
+ stage.querySelectorAll(".option").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;record({cls:options[i]===current?"correct":"incorrect",choice:i});render()});
+ const a=$("answer");
+ if(a){
+  a.value=result?result.answer:typed;
+  a.onkeydown=e=>{if(e.key==="Enter"&&(m.kind==="text"||e.ctrlKey||e.metaKey)){e.preventDefault();result?advance():submit()}};
+ }
+ // Move focus only after the user has started practising
+ if(started){const f=$("next")||(revealed?$("knew"):null)||a||$("reveal");if(f)setTimeout(()=>f.focus({preventScroll:!result}),40)}
+}
+let started=false;
+$("stage").addEventListener("pointerdown",()=>started=true);
+$("stage").addEventListener("keydown",()=>started=true);
+
+function showStatus(){
+ $("status").textContent=statusKey!=="loaded"?t(statusKey):MODES[mode].glossary?t("countTerms",glossary.length):t("count",pool(mode).length);
+}
+function showStats(){
+ const s=store.get(STATS_KEY,{});
+ $("statgrid").innerHTML=Object.keys(MODES).filter(m=>m!=="study").map(m=>{const v=s[m]||{a:0,c:0};
+  return `<div><span>${t("m_"+m)[0]}</span><b>${v.a?Math.round(v.c/v.a*100)+"%":"–"}</b><small>${v.c} / ${v.a}</small></div>`}).join("");
+}
+function showModes(){
+ $("modes").innerHTML=Object.keys(MODES).filter(available).map(m=>`<button class="mode${m===mode?" active":""}" data-mode="${m}" aria-pressed="${m===mode}"><b>${t("m_"+m)[0]}</b><small>${t("m_"+m)[1]}</small></button>`).join("");
+ document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;started=true;showModes();resetRound()});
+}
+function showDatabases(){
+ $("db").innerHTML=builtins.map(d=>`<option value="b:${esc(d.file)}">${esc(d.name)}</option>`).join("")
+  +Object.keys(uploads).map(n=>`<option value="u:${esc(n)}">${t("myUpload")}: ${esc(n)}</option>`).join("");
+ if(dbValue)$("db").value=dbValue;
+}
+function showFilters(){
+ const f=$("family").value,g=$("group").value;
+ $("family").innerHTML=`<option value="">${t("allFamilies")}</option>`+[...new Set(data.map(x=>x.family).filter(Boolean))].sort().map(x=>`<option>${esc(x)}</option>`).join("");
+ $("group").innerHTML=`<option value="">${t("allGroups")}</option>`+[...GROUPS.map(([k])=>k),"oth"].filter(k=>data.some(x=>x._groups.includes(k))).map(k=>`<option value="${k}">${TEXT[lang].g[k]}</option>`).join("");
+ $("family").value=f;$("group").value=g;
+ if($("family").selectedIndex<0)$("family").value="";if($("group").selectedIndex<0)$("group").value="";
+}
+function applyLanguage(){
+ document.documentElement.lang=lang;document.title=t("title");
+ document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(e=>e.placeholder=t(e.dataset.i18nPlaceholder));
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ showDatabases();showFilters();showModes();showStats();showStatus();render();
+}
+
+/* ---------------- Loading ---------------- */
+function useRows(rows,value){
+ data=prepare(rows);dbValue=value;statusKey="loaded";
+ $("family").value="";$("group").value="";$("search").value="";
+ showFilters();if(!available(mode))mode="study";
+ showModes();resetRound();
+}
+async function getCSV(file){
+ const r=await fetch(file+"?v="+Date.now());if(!r.ok)throw new Error(file+" ("+r.status+")");
+ return parseCSV(await r.text());
+}
+async function loadDatabase(){
+ const v=$("db").value;
+ try{useRows(v.startsWith("u:")?uploads[v.slice(2)]||[]:await getCSV(v.slice(2)),v)}
+ catch(e){data=[];round=[];current=null;statusKey="loadFailed";showStatus();render()}
+}
+$("db").onchange=loadDatabase;
+$("csvFile").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{
+  const rows=parseCSV(r.result),missing=REQUIRED.filter(k=>!rows[0]||!(k in rows[0]));
+  if(missing.length){alert(t("missingColumns")+missing.join(", "));return}
+  const name=f.name.replace(/\.csv$/i,"");uploads[name]=rows;store.set(UPLOADS_KEY,uploads);
+  dbValue="u:"+name;showDatabases();useRows(rows,dbValue);
+ };
+ r.readAsText(f);e.target.value="";
+};
+["family","group"].forEach(id=>$(id).onchange=resetRound);
+$("search").oninput=resetRound;
+$("clear").onclick=()=>{$("family").value="";$("group").value="";$("search").value="";resetRound()};
+$("roundSelect").value=store.get(ROUND_KEY,"25");
+if($("roundSelect").selectedIndex<0)$("roundSelect").value="25";
+$("roundSelect").onchange=()=>{store.set(ROUND_KEY,$("roundSelect").value);startRound()};
+$("newRound").onclick=()=>startRound();
+$("repeatMissed").onclick=()=>startRound(missed);
+$("resetStats").onclick=()=>{if(confirm(t("confirmReset"))){store.set(STATS_KEY,{});showStats()}};
+$("deleteUploads").onclick=()=>{if(confirm(t("confirmDelete"))){uploads={};store.set(UPLOADS_KEY,uploads);if(dbValue.startsWith("u:"))dbValue="";showDatabases();loadDatabase()}};
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;store.set(LANG_KEY,lang);applyLanguage()});
+
+(async()=>{
+ uploads=store.get(UPLOADS_KEY,{});OLD_BUILTIN.forEach(k=>delete uploads[k]);
+ applyLanguage();
+ const found=await Promise.all(BUILTIN.map(d=>fetch(d.file,{method:"HEAD"}).then(r=>r.ok,()=>false)));
+ builtins=BUILTIN.filter((d,i)=>found[i]);
+ glossary=await getCSV(GLOSSARY_FILE).catch(()=>[]);
+ showDatabases();loadDatabase();
+})();
 </script>
 </body>
 </html>

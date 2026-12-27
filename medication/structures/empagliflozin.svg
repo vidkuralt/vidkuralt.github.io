@@ -1,0 +1,310 @@
+<?xml version='1.0' encoding='iso-8859-1'?>
+<svg version='1.1' baseProfile='full'
+              xmlns='http://www.w3.org/2000/svg'
+                      xmlns:rdkit='http://www.rdkit.org/xml'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
+                  xml:space='preserve'
+width='460px' height='320px' viewBox='0 0 460 320'>
+<path d='M 421.4,198.6 L 403.7,221.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 369.8,217.5 L 369.9,216.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 373.2,218.2 L 373.3,217.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 376.5,218.9 L 376.7,217.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 379.9,219.6 L 380.2,217.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 383.2,220.3 L 383.6,217.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 386.6,221.1 L 387.0,217.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 389.9,221.8 L 390.4,217.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 393.3,222.5 L 393.8,218.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 396.6,223.2 L 397.3,218.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 400.0,223.9 L 400.7,218.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 366.5,216.7 L 354.9,188.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 345.9,181.3 L 314.8,177.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 313.8,174.0 L 313.3,174.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 312.7,170.7 L 311.7,171.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 311.7,167.4 L 310.1,168.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 310.6,164.2 L 308.6,165.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 309.6,160.9 L 307.0,162.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 308.5,157.7 L 305.4,159.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 307.5,154.4 L 303.8,155.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 306.4,151.1 L 302.3,152.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 305.4,147.9 L 300.7,149.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 304.3,144.6 L 299.1,146.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 300.4,142.5 L 323.2,112.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 323.2,112.7 L 308.8,78.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 316.8,111.9 L 304.9,83.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 308.8,78.0 L 271.6,73.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 271.6,73.2 L 259.1,43.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 271.6,73.2 L 248.8,103.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 274.1,79.2 L 255.2,103.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 248.8,103.0 L 211.5,98.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 211.5,98.2 L 188.7,128.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 188.7,128.0 L 151.5,123.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 151.5,123.1 L 128.6,153.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 154.0,129.1 L 135.1,153.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 128.6,153.0 L 143.1,187.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 143.1,187.6 L 125.3,210.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 86.3,213.4 L 86.4,212.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 89.5,214.2 L 89.7,212.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 92.8,214.9 L 93.1,212.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 96.1,215.7 L 96.5,212.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 99.4,216.5 L 99.8,213.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 102.6,217.3 L 103.2,213.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 105.9,218.1 L 106.5,213.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 109.2,218.8 L 109.9,213.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 83.0,212.6 L 65.0,179.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 65.0,179.6 L 28.1,186.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 28.1,186.5 L 24.1,217.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 29.4,226.7 L 57.2,239.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 143.1,187.6 L 180.3,192.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 147.0,182.5 L 177.8,186.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 180.3,192.5 L 203.1,162.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 248.8,103.0 L 263.2,137.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 314.8,177.2 L 292.0,207.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 292.0,207.0 L 261.8,205.9 L 262.5,200.4 Z' style='fill:#000000;fill-rule:evenodd;fill-opacity:1;stroke:#000000;stroke-width:0.4px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 292.0,207.0 L 306.4,241.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 304.6,244.7 L 304.0,244.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 302.8,247.6 L 301.7,246.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 301.0,250.6 L 299.3,249.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 299.1,253.6 L 296.9,251.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 297.3,256.5 L 294.5,254.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 295.5,259.5 L 292.1,256.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 293.7,262.4 L 289.8,259.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 291.9,265.4 L 287.4,262.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 306.4,241.7 L 343.7,246.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 343.7,246.6 L 357.4,272.3 L 352.2,274.5 Z' style='fill:#000000;fill-rule:evenodd;fill-opacity:1;stroke:#000000;stroke-width:0.4px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 343.7,246.6 L 366.5,216.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 263.2,137.7 L 300.4,142.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 267.1,132.5 L 297.9,136.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 203.1,162.7 L 188.7,128.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 196.7,161.8 L 184.8,133.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 57.2,239.9 L 83.0,212.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 365.9,215.3 L 366.5,216.7 L 365.3,218.2' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 316.4,177.4 L 314.8,177.2 L 313.7,178.7' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 301.6,141.1 L 300.4,142.5 L 298.6,142.3' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 322.1,114.2 L 323.2,112.7 L 322.5,111.0' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 309.5,79.8 L 308.8,78.0 L 307.0,77.8' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 213.4,98.4 L 211.5,98.2 L 210.4,99.7' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 153.3,123.4 L 151.5,123.1 L 150.3,124.6' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 129.8,151.5 L 128.6,153.0 L 129.4,154.7' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 82.1,211.0 L 83.0,212.6 L 81.7,214.0' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 65.9,181.3 L 65.0,179.6 L 63.2,180.0' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 30.0,186.2 L 28.1,186.5 L 27.9,188.0' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 55.8,239.2 L 57.2,239.9 L 58.5,238.5' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 178.4,192.2 L 180.3,192.5 L 181.4,191.0' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 202.0,164.2 L 203.1,162.7 L 202.4,160.9' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 262.5,136.0 L 263.2,137.7 L 265.0,137.9' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 293.2,205.5 L 292.0,207.0 L 292.7,208.8' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 305.7,240.0 L 306.4,241.7 L 308.3,242.0' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 341.8,246.3 L 343.7,246.6 L 344.8,245.1' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 421.7 191.8
+Q 421.7 189.2, 422.9 187.8
+Q 424.2 186.4, 426.5 186.4
+Q 428.9 186.4, 430.2 187.8
+Q 431.4 189.2, 431.4 191.8
+Q 431.4 194.4, 430.1 195.9
+Q 428.9 197.3, 426.5 197.3
+Q 424.2 197.3, 422.9 195.9
+Q 421.7 194.4, 421.7 191.8
+M 426.5 196.1
+Q 428.2 196.1, 429.0 195.0
+Q 429.9 193.9, 429.9 191.8
+Q 429.9 189.7, 429.0 188.7
+Q 428.2 187.6, 426.5 187.6
+Q 424.9 187.6, 424.0 188.6
+Q 423.2 189.7, 423.2 191.8
+Q 423.2 193.9, 424.0 195.0
+Q 424.9 196.1, 426.5 196.1
+' fill='#000000'/>
+<path d='M 433.1 186.5
+L 434.5 186.5
+L 434.5 191.0
+L 440.0 191.0
+L 440.0 186.5
+L 441.4 186.5
+L 441.4 197.1
+L 440.0 197.1
+L 440.0 192.2
+L 434.5 192.2
+L 434.5 197.1
+L 433.1 197.1
+L 433.1 186.5
+' fill='#000000'/>
+<path d='M 347.2 182.1
+Q 347.2 179.5, 348.4 178.1
+Q 349.7 176.7, 352.1 176.7
+Q 354.4 176.7, 355.7 178.1
+Q 357.0 179.5, 357.0 182.1
+Q 357.0 184.7, 355.7 186.2
+Q 354.4 187.6, 352.1 187.6
+Q 349.7 187.6, 348.4 186.2
+Q 347.2 184.7, 347.2 182.1
+M 352.1 186.4
+Q 353.7 186.4, 354.6 185.3
+Q 355.4 184.2, 355.4 182.1
+Q 355.4 180.0, 354.6 179.0
+Q 353.7 177.9, 352.1 177.9
+Q 350.4 177.9, 349.6 178.9
+Q 348.7 180.0, 348.7 182.1
+Q 348.7 184.2, 349.6 185.3
+Q 350.4 186.4, 352.1 186.4
+' fill='#000000'/>
+<path d='M 247.2 38.9
+Q 247.2 36.2, 248.4 34.9
+Q 249.7 33.5, 252.0 33.5
+Q 254.2 33.5, 255.4 35.0
+L 254.4 35.8
+Q 253.5 34.7, 252.0 34.7
+Q 250.4 34.7, 249.6 35.8
+Q 248.7 36.8, 248.7 38.9
+Q 248.7 41.0, 249.6 42.1
+Q 250.5 43.2, 252.2 43.2
+Q 253.4 43.2, 254.7 42.4
+L 255.2 43.6
+Q 254.6 43.9, 253.8 44.1
+Q 252.9 44.4, 252.0 44.4
+Q 249.7 44.4, 248.4 42.9
+Q 247.2 41.5, 247.2 38.9
+' fill='#000000'/>
+<path d='M 256.5 32.8
+L 257.9 32.8
+L 257.9 44.2
+L 256.5 44.2
+L 256.5 32.8
+' fill='#000000'/>
+<path d='M 115.4 217.5
+Q 115.4 214.9, 116.6 213.5
+Q 117.9 212.1, 120.2 212.1
+Q 122.6 212.1, 123.9 213.5
+Q 125.1 214.9, 125.1 217.5
+Q 125.1 220.1, 123.9 221.5
+Q 122.6 223.0, 120.2 223.0
+Q 117.9 223.0, 116.6 221.5
+Q 115.4 220.1, 115.4 217.5
+M 120.2 221.8
+Q 121.9 221.8, 122.7 220.7
+Q 123.6 219.6, 123.6 217.5
+Q 123.6 215.4, 122.7 214.3
+Q 121.9 213.3, 120.2 213.3
+Q 118.6 213.3, 117.7 214.3
+Q 116.9 215.4, 116.9 217.5
+Q 116.9 219.6, 117.7 220.7
+Q 118.6 221.8, 120.2 221.8
+' fill='#000000'/>
+<path d='M 18.4 223.8
+Q 18.4 221.2, 19.7 219.8
+Q 20.9 218.4, 23.3 218.4
+Q 25.6 218.4, 26.9 219.8
+Q 28.2 221.2, 28.2 223.8
+Q 28.2 226.4, 26.9 227.8
+Q 25.6 229.3, 23.3 229.3
+Q 20.9 229.3, 19.7 227.8
+Q 18.4 226.4, 18.4 223.8
+M 23.3 228.1
+Q 24.9 228.1, 25.8 227.0
+Q 26.7 225.9, 26.7 223.8
+Q 26.7 221.7, 25.8 220.6
+Q 24.9 219.6, 23.3 219.6
+Q 21.7 219.6, 20.8 220.6
+Q 19.9 221.7, 19.9 223.8
+Q 19.9 225.9, 20.8 227.0
+Q 21.7 228.1, 23.3 228.1
+' fill='#000000'/>
+<path d='M 239.4 196.9
+L 240.8 196.9
+L 240.8 201.4
+L 246.3 201.4
+L 246.3 196.9
+L 247.7 196.9
+L 247.7 207.6
+L 246.3 207.6
+L 246.3 202.7
+L 240.8 202.7
+L 240.8 207.6
+L 239.4 207.6
+L 239.4 196.9
+' fill='#000000'/>
+<path d='M 249.9 202.2
+Q 249.9 199.7, 251.2 198.2
+Q 252.4 196.8, 254.8 196.8
+Q 257.1 196.8, 258.4 198.2
+Q 259.7 199.7, 259.7 202.2
+Q 259.7 204.8, 258.4 206.3
+Q 257.1 207.7, 254.8 207.7
+Q 252.4 207.7, 251.2 206.3
+Q 249.9 204.8, 249.9 202.2
+M 254.8 206.5
+Q 256.4 206.5, 257.3 205.4
+Q 258.2 204.3, 258.2 202.2
+Q 258.2 200.1, 257.3 199.1
+Q 256.4 198.0, 254.8 198.0
+Q 253.2 198.0, 252.3 199.1
+Q 251.4 200.1, 251.4 202.2
+Q 251.4 204.4, 252.3 205.4
+Q 253.2 206.5, 254.8 206.5
+' fill='#000000'/>
+<path d='M 268.2 266.3
+L 269.7 266.3
+L 269.7 270.8
+L 275.1 270.8
+L 275.1 266.3
+L 276.5 266.3
+L 276.5 276.9
+L 275.1 276.9
+L 275.1 272.0
+L 269.7 272.0
+L 269.7 276.9
+L 268.2 276.9
+L 268.2 266.3
+' fill='#000000'/>
+<path d='M 278.7 271.6
+Q 278.7 269.0, 280.0 267.6
+Q 281.2 266.2, 283.6 266.2
+Q 286.0 266.2, 287.2 267.6
+Q 288.5 269.0, 288.5 271.6
+Q 288.5 274.1, 287.2 275.6
+Q 285.9 277.1, 283.6 277.1
+Q 281.3 277.1, 280.0 275.6
+Q 278.7 274.2, 278.7 271.6
+M 283.6 275.9
+Q 285.2 275.9, 286.1 274.8
+Q 287.0 273.7, 287.0 271.6
+Q 287.0 269.5, 286.1 268.4
+Q 285.2 267.4, 283.6 267.4
+Q 282.0 267.4, 281.1 268.4
+Q 280.2 269.5, 280.2 271.6
+Q 280.2 273.7, 281.1 274.8
+Q 282.0 275.9, 283.6 275.9
+' fill='#000000'/>
+<path d='M 353.2 281.3
+Q 353.2 278.7, 354.5 277.3
+Q 355.7 275.9, 358.1 275.9
+Q 360.4 275.9, 361.7 277.3
+Q 363.0 278.7, 363.0 281.3
+Q 363.0 283.9, 361.7 285.3
+Q 360.4 286.8, 358.1 286.8
+Q 355.7 286.8, 354.5 285.3
+Q 353.2 283.9, 353.2 281.3
+M 358.1 285.6
+Q 359.7 285.6, 360.6 284.5
+Q 361.5 283.4, 361.5 281.3
+Q 361.5 279.2, 360.6 278.1
+Q 359.7 277.1, 358.1 277.1
+Q 356.5 277.1, 355.6 278.1
+Q 354.7 279.2, 354.7 281.3
+Q 354.7 283.4, 355.6 284.5
+Q 356.5 285.6, 358.1 285.6
+' fill='#000000'/>
+<path d='M 364.6 276.0
+L 366.1 276.0
+L 366.1 280.5
+L 371.5 280.5
+L 371.5 276.0
+L 372.9 276.0
+L 372.9 286.6
+L 371.5 286.6
+L 371.5 281.7
+L 366.1 281.7
+L 366.1 286.6
+L 364.6 286.6
+L 364.6 276.0
+' fill='#000000'/>
+</svg>
