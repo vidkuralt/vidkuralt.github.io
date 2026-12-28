@@ -44,23 +44,23 @@ Things I make outside the lab: books, music, games, language notes and small too
 
 | Entry   | Year   | Language |     Description                                     |
 | --------| ------ | ---------| --------------------------------------------------- |
-| [Artikel Trainer](https://vidkuralt.github.io/school/Artikel_Trainer.html)  | 2026      | DEU       |     Übung: der, die oder das?         |
-| [Verben mit Präpositionen](https://vidkuralt.github.io/school/Verben_Dat_Akk.html)  | 2025      | DEU       |     Übung für Niveau B1.1.         |
-| [Unregelmäßige Verben](https://vidkuralt.github.io/school/unregelmassige_verben.html)  | 2025     | DEU          |     Übung für Niveau B1.1.         |
-| [Irregular Verbs](https://vidkuralt.github.io/school/irregular-verbs-trainer.html)  | 2025      | ENG        |      B2 Exercise.         |
-| [Polish-Slovenian Learning document](/files/Studying_Polish.pdf)  | 2025      | POL/SLO        |     Dla początkujących. Za začetnike.         |
-| [Czech-Slovenian Learning document](/files/Studying_Czech.pdf)  | 2024      | CZE/SLO        |     Pro začátečníky. Za začetnike.         |
-| [DEUTSCHE GRAMMATIK FÜR GYMNASIEN](/files/DEUTSCHE_GRAMMATIK_FÜR_GYMNASIEN.pdf)  | 2020     | DEU        |       Zapiski z Gimnazije Kranj.       |
-| [ENGLISH GRAMMAR FOR GRAMMAR SCHOOLS](/files/ENGLISH_GRAMMAR_FOR_GRAMMAR_SCHOOLS.pdf)  | 2019      | ENG        |    Zapiski z Gimnazije Kranj.          |
+| [Artikel Trainer](/school/languages/german/artikel_trainer.html)  | 2026      | DEU       |     Übung: der, die oder das?         |
+| [Verben mit Präpositionen](/school/languages/german/verben_mit_praepositionen.html)  | 2025      | DEU       |     Übung für Niveau B1.1.         |
+| [Unregelmäßige Verben](/school/languages/german/unregelmaessige_verben.html)  | 2025     | DEU          |     Übung für Niveau B1.1.         |
+| [Irregular Verbs](/school/languages/english/irregular_verbs.html)  | 2025      | ENG        |      B2 Exercise.         |
+| [Polish-Slovenian Learning document](/school/languages/polish/Studying_Polish.pdf)  | 2025      | POL/SLO        |     Dla początkujących. Za začetnike.         |
+| [Czech-Slovenian Learning document](/school/languages/czech/Studying_Czech.pdf)  | 2024      | CZE/SLO        |     Pro začátečníky. Za začetnike.         |
+| [DEUTSCHE GRAMMATIK FÜR GYMNASIEN](/school/languages/german/DEUTSCHE_GRAMMATIK_FÜR_GYMNASIEN.pdf)  | 2020     | DEU        |       Zapiski z Gimnazije Kranj.       |
+| [ENGLISH GRAMMAR FOR GRAMMAR SCHOOLS](/school/languages/english/ENGLISH_GRAMMAR_FOR_GRAMMAR_SCHOOLS.pdf)  | 2019      | ENG        |    Zapiski z Gimnazije Kranj.          |
 
 ## Learning Tools
 
 | Entry   | Year   | Language |     Description                                     |
 | --------| ------ | ---------| --------------------------------------------------- |
-| [Medication](https://vidkuralt.github.io/medication/medication.html)  | 2023      | ENG, SLO |   Drug trainer: INN, ATC class, mechanism, pharmacokinetics, indications, side effects and contraindications.  |
-| [Pharmacognosy](https://vidkuralt.github.io/pharmacognosy/pharmacognosy.html)  | 2022     | ENG, SLO          |   Crude-drug trainer: botanical source, constituents, marker compounds, identification and uses.     |
-| [Microbiology](https://vidkuralt.github.io/microbes/microbes.html)  | 2021     | ENG, SLO          |   Slide trainer for the practical exam: bacteria, fungi and parasites, staining, shape, specimens and diseases. 
-| [History practicer](https://vidkuralt.github.io/history_practicer/history_practicer.html)  | 2020     | ENG, SLO      |      Practise historical dates and events.     |
+| [Medication](/school/master_of_pharmacy/medicines/medicines.html)  | 2023      | ENG, SLO |   Drug trainer: INN, ATC class, mechanism, pharmacokinetics, indications, side effects and contraindications.  |
+| [Pharmacognosy](/school/master_of_pharmacy/pharmacognosy/pharmacognosy.html)  | 2022     | ENG, SLO          |   Crude-drug trainer: botanical source, constituents, marker compounds, identification and uses.     |
+| [Microbiology](/school/master_of_pharmacy/microbiology/microbiology.html)  | 2021     | ENG, SLO          |   Slide trainer for the practical exam: bacteria, fungi and parasites, staining, shape, specimens and diseases. 
+| [History practicer](/school/gimnazija/history_practicer/history_practicer.html)  | 2020     | ENG, SLO      |      Practise historical dates and events.     |
 
 ## Other Tools
 
