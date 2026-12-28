@@ -19,7 +19,8 @@ Built with Jekyll on GitHub Pages, based on the [AcademicPages](https://github.c
 | The Pinned Globe (updated nightly from the Google Maps list, settings at the top of `scripts/update_pinned_globe.py`) | `_pages/pinned-globe.html`, `assets/pinned-globe/` |
 | Terms & privacy | `_pages/terms.md` |
 | PDFs linked from the site | `files/` |
-| Standalone tools and trainers | `CSV_reader/`, `school/`, `medication/`, `pharmacognosy/`, `history_practicer/` |
+| Standalone tools and trainers | `school/`, `medication/`, `pharmacognosy/`, `history_practicer/` |
+| Tools in their own repositories, served from this domain | [`SiPT`](https://github.com/vidkuralt/SiPT), [`CSV_reader`](https://github.com/vidkuralt/CSV_reader), [`text-locker`](https://github.com/vidkuralt/text-locker) |
 | Archive of the previous website (hosts the old games) | `archive/` |
 
 ## Posting on The VK front page

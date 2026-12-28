@@ -66,8 +66,9 @@ Things I make outside the lab: books, music, games, language notes and small too
 
 | Entry   | Year   | Language |     Description                                     |
 | --------| ------ | ---------| --------------------------------------------------- |
+| [SiPT](https://vidkuralt.github.io/SiPT/)  | 2026      | JavaScript, CSS, HTML  |    Slovenian Public Transport: journey search for trains, intercity and city buses in Slovenia, with live delays and vehicle positions. Installable, in nine languages. Open source: [GitHub](https://github.com/vidkuralt/SiPT). |
 | [Text Locker](/locker/)  | 2026      | JavaScript, CSS, HTML  |    Lock text, notes or links with a password (AES-256, in the browser) and share them as a link. Open source: [GitHub](https://github.com/vidkuralt/text-locker). |
-| [CSV reader 2.0](https://vidkuralt.github.io/CSV_reader/csv-viewer.html)  | 2026      | JavaScript, CSS, HTML  |    A progressive web app for viewing CSV files, with a sticky header and frozen first column. |
+| [CSV reader 2.0](https://vidkuralt.github.io/CSV_reader/csv-viewer.html)  | 2026      | JavaScript, CSS, HTML  |    A progressive web app for viewing CSV files, with a sticky header and frozen first column. Open source: [GitHub](https://github.com/vidkuralt/CSV_reader). |
 | [Samsung Health to Garmin TCX](https://github.com/vidkuralt/Samsung-Health-to-Garmin-conversion/tree/main)  | 2026     | Python          |     Converts runs recorded with Samsung Health into Garmin TCX format.         |
 | [CSV-reader](https://github.com/vidkuralt/Side_projects/blob/main/show_csv.py)  | 2025     | Python      |     A simple Python script for viewing CSV files.       |
 
