@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>OSCE Trainer</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-icon-180x180.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
+
+:root{
+  --paper:#EAE6DA;
+  --card:#FBF9F3;
+  --card-line:#F1EDDF;
+  --ink:#211E19;
+  --ink-soft:#5C5646;
+  --ink-faint:#9C9481;
+  --line:#D8D2BF;
+  --line-strong:#B7AE94;
+  --navy:#2C3B52;
+  --navy-soft:#44577A;
+  --on-navy:#F3F1E7;
+  --stamp:#3B5A45;
+  --stampbg:#E3EBDF;
+  --caution:#8B6420;
+  --cautionbg:#F1E5C6;
+  --danger:#8B2E2E;
+  --dangerbg:#F4E1DD;
+  --radius-sm:4px;
+  --radius-md:7px;
+  --font-serif:'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+  --font-mono:'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-serif);font-size:17px;line-height:1.55}
+
+.container{max-width:900px;margin:44px auto;padding:20px}
+
+/* ---------- Masthead ---------- */
+.masthead{text-align:center;padding-bottom:24px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 8px;font-family:var(--font-serif);font-style:italic;font-weight:700;font-size:clamp(30px,6vw,42px);letter-spacing:.2px;color:var(--ink)}
+.subtitle{margin:0;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.03em;color:var(--ink-soft)}
+
+/* ---------- Cards & section headers ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:26px 26px 24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(33,30,25,.05)}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ink-soft)}
+h2 .step{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:0 0 auto;border:1px solid var(--line-strong);border-radius:3px;font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);background:var(--card-line)}
+h2 .mode-title{color:var(--ink);font-family:var(--font-serif);font-style:italic;font-size:17px;font-weight:700;letter-spacing:0}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* ---------- Practice mode tabs ---------- */
+.modes{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:-2px -2px 0}
+.mode{flex:1;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:13px 12px 11px;cursor:pointer;text-align:left;transition:background .15s ease,border-color .15s ease}
+.mode:hover{background:var(--card-line)}
+.mode b{display:block;font-family:var(--font-serif);font-style:italic;font-weight:700;font-size:15px;color:var(--ink);margin-bottom:3px}
+.mode small{display:block;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-soft);letter-spacing:.01em}
+.mode.active{background:var(--card-line);border-bottom-color:var(--navy)}
+.mode.active b{color:var(--navy)}
+
+/* ---------- Buttons ---------- */
+.btn{font-family:var(--font-mono);font-size:13.5px;font-weight:600;letter-spacing:.02em;border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);border-radius:var(--radius-sm);padding:13px 22px;min-height:46px;cursor:pointer;transition:background .15s ease,transform .08s ease}
+.btn:hover{background:var(--navy-soft)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.secondary,.btn.ghost{background:transparent;color:var(--ink-soft);border-color:var(--line-strong);font-weight:500}
+.btn.secondary:hover,.btn.ghost:hover{background:var(--card-line);color:var(--ink)}
+.btn.primary{background:var(--stamp);border-color:var(--stamp)}
+.btn.primary:hover{background:#2E4636}
+.btn.danger{background:var(--danger);border-color:var(--danger)}
+.btn.danger:hover{background:#732424}
+
+/* ---------- Form controls ---------- */
+select,input,textarea{width:100%;padding:12px 13px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(44,59,82,.12)}
+label{display:block;font-family:var(--font-mono);font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-soft);margin-bottom:8px}
+.upload{display:block;border:1.5px dashed var(--line-strong);background:var(--card-line);padding:18px;border-radius:var(--radius-sm);text-align:center;cursor:pointer;font-family:var(--font-serif);color:var(--ink-soft);transition:background .15s ease,border-color .15s ease}
+.upload:hover{background:#EAE4D2;border-color:var(--navy)}
+.upload small{font-family:var(--font-mono);font-size:11px}
+.hint.exact-date{font-weight:700}
+.status{text-align:center;color:var(--ink-soft);font-family:var(--font-mono);font-size:12px;margin-top:10px}
+.hint{font-family:var(--font-serif);font-style:italic;font-size:13.5px;color:var(--ink-faint);margin-top:8px}
+
+/* ---------- Practice cards ---------- */
+.practice-card{border-top:3px solid var(--navy)}
+.question{text-align:center}
+.prompt-label{font-family:var(--font-serif);font-style:italic;color:var(--ink-soft);font-size:15px;margin-bottom:2px}
+.year{font-family:var(--font-mono);font-weight:700;font-size:clamp(34px,8vw,54px);letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--navy);margin:6px 0 18px}
+.description{font-size:19px;line-height:1.65;max-width:56ch;margin:0 auto}
+
+.answer{max-width:640px;margin:0 auto}
+.answer textarea{text-align:left;min-height:150px;resize:vertical}
+.answer input{text-align:center;font-size:19px}
+.answer textarea[readonly],.answer input[readonly]{background:var(--card-line);color:var(--ink-soft)}
+
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.continue-hint{text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);margin-top:8px}
+
+/* ---------- Results ---------- */
+.result{margin:20px auto 0;padding:16px 18px;border-radius:var(--radius-sm);max-width:640px;line-height:1.6;border-left:3px solid transparent;font-family:var(--font-serif);font-size:16px}
+.result.correct{background:var(--stampbg);color:var(--stamp);border-left-color:var(--stamp)}
+.result.partial{background:var(--cautionbg);color:var(--caution);border-left-color:var(--caution)}
+.result.incorrect{background:var(--dangerbg);color:var(--danger);border-left-color:var(--danger)}
+.verdict{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border:1.5px solid currentColor;border-radius:3px;margin-right:10px;transform:rotate(-2deg)}
+.verdict-correct{color:var(--stamp)}
+.verdict-partial{color:var(--caution)}
+.verdict-incorrect{color:var(--danger)}
+.details{margin-top:9px;color:var(--ink);font-size:15px}
+.details b{color:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{background:var(--card-line);border:1px solid var(--line-strong);color:var(--ink-soft);padding:3px 9px;border-radius:3px;font-family:var(--font-mono);font-size:11px}
+
+.progress{text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);margin-top:16px}
+
+/* ---------- Statistics ---------- */
+.stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;font-family:var(--font-mono);font-size:13px;color:var(--ink-soft)}
+.stats b{display:block;font-size:22px;color:var(--ink);margin-top:4px;font-weight:600}
+.card .actions{margin-top:22px}
+
+.hidden{display:none!important}
+
+/* ---------- Accessibility ---------- */
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:760px){
+  .container{margin:16px auto;padding:14px}
+  .card{padding:20px 18px}
+  .grid{grid-template-columns:1fr}
+  .description{font-size:18px}
+}
+@media (max-width:520px){
+  .modes{flex-direction:column;border-bottom:none;gap:6px}
+  .mode{border-bottom:1px solid var(--line);border-left:3px solid transparent;padding:12px}
+  .mode.active{border-bottom:1px solid var(--line);border-left-color:var(--navy)}
+  .stats{gap:20px 26px}
+  .btn{width:100%}
+  .actions{flex-direction:column}
+}
+
+/* ---------- Language switch ---------- */
+.masthead{position:relative}
+.lang{position:absolute;top:-8px;right:0;display:flex;border:1px solid var(--line-strong);border-radius:var(--radius-sm);overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ink-soft);font-family:var(--font-mono);font-size:12px;font-weight:600;min-width:42px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}
+.lang button:focus-visible{outline-offset:-3px;outline-color:currentColor}
+
+/* ---------- Setup card ---------- */
+.setup{padding-bottom:0;overflow:hidden}
+.setup-row{display:grid;grid-template-columns:1fr 180px;gap:16px}
+.setup-row>*{min-width:0}
+.setup-foot{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:12px 0 18px}
+.setup .status{margin:0}
+.setup .upload{display:inline;margin:0;padding:4px 0;border:0;background:none;font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.setup .upload:hover{color:var(--navy-soft);background:none}
+#csvFile{display:block;position:absolute;width:1px;height:1px;padding:0;opacity:0;pointer-events:none}
+#csvFile:focus-visible+.upload{outline:2px solid var(--navy);outline-offset:3px}
+.setup .modes{margin:0 -26px;border-top:1px solid var(--line);border-bottom:0}
+.setup .mode{padding:15px 18px 13px}
+
+/* ---------- Round progress ---------- */
+.round-head{display:flex;align-items:center;gap:14px;margin-bottom:26px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.track{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--stamp);transition:width .25s ease}
+.practice-card{min-height:330px}
+.practice-card .hint{text-align:center;color:var(--ink-soft)}
+.practice-card .hint.exact-date{color:var(--caution)}
+.answer{margin-top:22px}
+.year{line-height:1.2;text-wrap:balance}
+.description{text-wrap:balance}
+
+/* ---------- End of round ---------- */
+.finish{text-align:center;padding:22px 0 10px}
+.finish-stamp{display:inline-block;max-width:100%;padding:14px 30px 16px;border:3px double var(--stamp);border-radius:6px;color:var(--stamp);font-style:italic;font-weight:700;font-size:clamp(28px,7vw,46px);line-height:1.2;transform:rotate(-3deg);animation:stamp .28s ease-out}
+.finish-stamp:focus{outline:none}
+.finish-summary{margin:28px 0 0;font-family:var(--font-mono);font-size:13.5px;color:var(--ink-soft)}
+@keyframes stamp{from{transform:rotate(-3deg) scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.finish-stamp{animation:none}}
+
+.stats i{font-style:normal}
+.quiet-actions{display:flex;justify-content:center;gap:8px 28px;flex-wrap:wrap;margin-top:20px}
+.link{border:0;background:none;padding:8px 0;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link:hover{color:var(--ink)}
+.link.danger{color:var(--danger)}
+
+@media (max-width:760px){
+  .setup{padding-bottom:0}
+  .setup .modes{margin:0 -18px}
+}
+@media (max-width:520px){
+  .masthead{padding-top:36px}
+  .setup-row{grid-template-columns:1fr 112px;gap:12px}
+  .setup .modes{flex-direction:row;gap:0}
+  .setup .mode{padding:13px 8px;text-align:center;border-left:0;border-bottom:3px solid transparent}
+  .setup .mode.active{border-bottom:3px solid var(--navy)}
+  .setup .mode small{display:none}
+}
+
+/* ---------- Drugs ---------- */
+.container{max-width:940px}
+.setup .modes{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.setup .mode{background:var(--card);padding:12px 16px 10px;min-width:0}
+.setup .mode:hover,.setup .mode.active{background:var(--card-line)}
+.filters{margin:0 0 18px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.filters summary{cursor:pointer;padding:4px 0;width:max-content}
+.filter-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:10px}
+.filter-grid>*{min-width:0}
+.prompt-label{text-align:center}
+.plant{text-align:center;font-weight:700;font-size:clamp(25px,5vw,38px);line-height:1.25;color:var(--navy);margin:6px 0 4px;text-wrap:balance}
+.plant-sub{text-align:center;font-style:italic;color:var(--ink-soft)}
+.structure{display:block;width:460px;max-width:100%;height:auto;margin:14px auto 0}
+.profile .wide{grid-column:1/-1}
+.profile .smiles{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft)}
+.disclaimer{margin:16px 0 0;text-align:center;font-size:13.5px;font-style:italic;color:var(--ink-soft)}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:22px 0 0}
+.profile>div{padding:10px 0;border-top:1px solid var(--line)}
+.profile dt{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft)}
+.profile dd{margin:2px 0 0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.profile.clues{grid-template-columns:1fr;max-width:640px;margin:16px auto 0}
+.options{display:grid;gap:8px;max-width:640px;margin:22px auto 0}
+.option{padding:12px 15px;min-height:46px;background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius-sm);text-align:left;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+.option:hover:not(:disabled){background:var(--card-line)}
+.option:disabled{cursor:default;color:var(--ink-soft)}
+.option.right{background:var(--stampbg);border-color:var(--stamp);color:var(--stamp)}
+.option.bad{background:var(--dangerbg);border-color:var(--danger);color:var(--danger)}
+.details.small{font-size:13.5px;color:var(--ink-soft)}
+.empty{text-align:center;padding:60px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px 18px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.statgrid span,.statgrid b,.statgrid small{display:block}
+.statgrid b{font-size:20px;color:var(--ink);font-weight:600;line-height:1.4}
+@media (max-width:760px){
+  .setup .modes{grid-template-columns:repeat(3,1fr)}
+  .filter-grid,.profile{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .setup .mode{padding:12px 6px;display:flex;align-items:center;justify-content:center}
+  .setup .mode b{font-size:13.5px;margin:0;line-height:1.25;hyphens:auto}
+  .statgrid{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- OSCE: stations ---------- */
+.stations{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.station{display:grid;gap:7px;align-content:space-between;padding:11px 13px 12px;min-height:66px;text-align:left;background:transparent;border:1px solid var(--line-strong);border-radius:var(--radius-sm);cursor:pointer;color:var(--ink-soft);font:inherit;font-size:15px;line-height:1.3}
+.station[aria-pressed=true]{background:var(--card-line);border-color:var(--navy);color:var(--ink);box-shadow:inset 3px 0 0 var(--navy)}
+.station:hover{border-color:var(--navy)}
+.station .bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.station .bar i{display:block;height:100%;background:var(--stamp)}
+.setup-row{align-items:end}
+.setup-row .status{text-align:left;padding-bottom:12px}
+
+/* ---------- OSCE: questions ---------- */
+.practice-card{min-height:0}
+.ask-q{max-width:680px;margin:0 auto;font-size:20px;line-height:1.5;text-align:center;text-wrap:balance}
+.ask-q:focus{outline:none}
+.how{max-width:680px;margin:6px auto 0;text-align:center;font-style:italic;font-size:14.5px;color:var(--ink-soft)}
+.option{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;width:100%}
+.option .mark{width:18px;height:18px;margin-top:3px;border:1.5px solid var(--line-strong);background:var(--card)}
+.option.one .mark{border-radius:50%}
+.option.multi .mark{border-radius:3px}
+.option[aria-checked=true]{border-color:var(--navy);background:var(--card-line)}
+.option[aria-checked=true] .mark{background:var(--navy);border-color:var(--navy);box-shadow:inset 0 0 0 3px var(--card)}
+.option.right .mark,.option.bad .mark{border-color:currentColor}
+.option.right[aria-checked=true] .mark{background:var(--stamp)}
+.option.bad[aria-checked=true] .mark{background:var(--danger)}
+.option.missed{background:var(--card);border-style:dashed}
+.why{max-width:640px;margin:14px auto 0;padding:12px 16px;background:var(--card-line);border-radius:var(--radius-sm);font-size:15.5px}
+.block{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.block:first-child{margin-top:0;padding-top:0;border-top:0}
+
+/* matching */
+.pairs{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 14px;max-width:720px;margin:22px auto 0;align-items:start}
+.pairs>div{display:grid;gap:8px}
+.tile{display:grid;grid-template-columns:24px 1fr;gap:9px;align-items:start;width:100%;min-height:46px;padding:10px 12px;text-align:left;background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius-sm);font:inherit;font-size:15.5px;line-height:1.4;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+.tile:hover:not(:disabled){background:var(--card-line)}
+.tile:disabled{cursor:default}
+.tile .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:3px;border:1px solid var(--line-strong);font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.tile.on .n{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.tile.active{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.tile.right{background:var(--stampbg);border-color:var(--stamp)}
+.tile.right .n{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.tile.bad{background:var(--dangerbg);border-color:var(--danger)}
+.tile.bad .n{background:var(--danger);border-color:var(--danger);color:#fff}
+.tile small{display:block;margin-top:3px;color:var(--stamp);font-size:14px}
+.steps{display:grid;gap:8px;max-width:640px;margin:22px auto 0}
+
+/* key points */
+.points{list-style:none;max-width:640px;margin:16px auto 0;padding:0;border-top:1px solid var(--line)}
+.points li{border-bottom:1px solid var(--line)}
+.points label{display:grid;grid-template-columns:20px 1fr;gap:12px;margin:0;padding:10px 2px;font-family:var(--font-serif);font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink);cursor:pointer}
+.points input{width:18px;height:18px;margin:3px 0 0;padding:0;accent-color:var(--stamp)}
+.points label:not(:has(:checked)){color:var(--danger)}
+.points-head{max-width:640px;margin:22px auto 0;font-size:15px;color:var(--ink-soft)}
+
+/* patient case */
+.case-title{margin:0;text-align:center;font-size:clamp(23px,4.6vw,31px);font-style:italic;line-height:1.25;color:var(--navy);text-wrap:balance}
+.scene{max-width:640px;margin:10px auto 0;text-align:center;color:var(--ink-soft)}
+.talk{max-width:640px;margin:22px auto 0;display:grid;gap:10px}
+.said{justify-self:start;max-width:88%;padding:11px 16px;background:var(--card-line);border-radius:3px 14px 14px 14px}
+.asked{justify-self:end;max-width:88%;padding:11px 16px;background:var(--navy);color:var(--on-navy);border-radius:14px 3px 14px 14px}
+.rx{max-width:640px;margin:20px auto 0;border:1px solid var(--line-strong);border-radius:var(--radius-sm);overflow:hidden;font-size:15px}
+.rx caption{padding:0 0 6px;text-align:left;font-size:14.5px;color:var(--ink-soft)}
+table.rx{width:100%;border-collapse:collapse;border:0}
+.rx td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
+.rx td:first-child{width:38%;padding-right:12px;font-weight:700}
+.choices{max-width:640px;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:8px}
+.choices button{padding:9px 13px;min-height:42px;text-align:left;background:var(--card);border:1px solid var(--line-strong);border-radius:20px;font:inherit;font-size:15px;line-height:1.35;color:var(--ink);cursor:pointer}
+.choices button:hover{border-color:var(--navy);background:var(--card-line)}
+.part{max-width:640px;margin:0 auto 4px;font-size:15px;color:var(--ink-soft)}
+
+/* simulation */
+.sim-opts{display:grid;grid-template-columns:200px 1fr;gap:12px 22px;align-items:center;margin-bottom:18px}
+.checkline{display:flex;gap:10px;align-items:center;margin:0;font-family:var(--font-serif);font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink);cursor:pointer}
+.checkline input{width:18px;height:18px;padding:0;flex:none;accent-color:var(--navy)}
+.sim-text{margin:0 0 18px;max-width:66ch}
+.circuit{display:flex;gap:4px;margin:0 0 22px;padding:0;list-style:none}
+.circuit li{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.circuit li.done{background:var(--stamp)}
+.circuit li.now{background:var(--navy)}
+.clockbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;margin:-26px -26px 24px;padding:12px 26px;background:var(--card);border-bottom:1px solid var(--line)}
+.clockbar b{font-style:italic}
+.clock{font-family:var(--font-mono);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--navy)}
+.clock.low{color:var(--danger)}
+.door{text-align:center;padding:20px 0 8px}
+.door p{max-width:52ch;margin:14px auto 0}
+.report{list-style:none;margin:26px 0 0;padding:0}
+.report details{border-top:1px solid var(--line)}
+.report li:last-child details{border-bottom:1px solid var(--line)}
+.report summary{display:grid;grid-template-columns:minmax(0,1fr) 34% 52px;gap:16px;align-items:center;padding:14px 2px;cursor:pointer;list-style:none}
+.report summary::-webkit-details-marker{display:none}
+.report summary span:last-child{text-align:right;font-family:var(--font-mono);font-size:14px;font-variant-numeric:tabular-nums}
+.report .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.report .bar i{display:block;height:100%;background:var(--stamp)}
+.report .review{padding:12px 0 30px}
+.total{margin:18px 0 0;text-align:center;font-size:18px}
+.history{margin:0;padding:0;list-style:none;font-size:15px}
+.history li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.history li:first-child{border-top:0}
+
+@media (max-width:760px){
+  .stations{grid-template-columns:1fr 1fr}
+  .sim-opts{grid-template-columns:1fr}
+  .clockbar{margin:-20px -18px 20px;padding:10px 18px}
+}
+@media (max-width:520px){
+  .setup .modes{display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+  .setup .mode b{font-size:13.5px;overflow-wrap:anywhere}
+  .setup .mode{padding:12px 4px}
+  .setup-row{grid-template-columns:1fr 130px}
+  .pairs{gap:8px}
+  .tile{grid-template-columns:1fr;gap:5px;padding:9px 9px;font-size:14.5px}
+  .report summary{grid-template-columns:minmax(0,1fr) 22% 46px;gap:10px}
+  .ask-q{font-size:18.5px}
+}
+
+/* marked answers win over the selected style */
+.option.right[aria-checked]{background:var(--stampbg);border-color:var(--stamp)}
+.option.bad[aria-checked]{background:var(--dangerbg);border-color:var(--danger)}
+.option.missed[aria-checked]{background:var(--card)}
+.clockbar+.block{margin-top:0;padding-top:0;border-top:0}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="masthead">
+ <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">ENG</button><button type="button" data-lang="sl" lang="sl">SLO</button></div>
+ <h1 id="title">OSCE Trainer</h1>
+ <p class="subtitle" id="subtitle"></p>
+</header>
+<main>
+<section class="card setup" id="setup">
+ <div class="stations" id="stations" role="group"></div>
+ <div class="setup-row" id="setupRow">
+  <p class="status" id="status" role="status"></p>
+  <div><label for="size" id="sizeLabel"></label><select id="size"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="0"></option></select></div>
+ </div>
+ <div class="modes" id="modes" role="group" style="margin-top:18px"></div>
+</section>
+<section class="card practice-card" id="workCard"><div id="work"></div></section>
+<section class="card hidden" id="historyCard"><h2 id="historyTitle"></h2><ul class="history" id="history"></ul></section>
+</main>
+<p class="disclaimer" id="note"></p>
+<div class="quiet-actions"><button type="button" class="link danger" id="clear"></button></div>
+</div>
+<script>
+"use strict";
+const TEXT={
+en:{title:"OSCE Trainer",subtitle:"Six stations, patients at the counter and a timed simulation.",
+ st:{law:"Legislation",quality:"Quality",aid:"First aid",therapy:"Pharmacotherapy",comm:"Communication",forms:"Using dosage forms"},
+ stations:"Stations",length:"Round length",all:"All",count:n=>`Exercises: ${n}`,none:"No exercises. Choose at least one station.",
+ modes:{sim:["Simulation","Exam circuit with a clock"],choice:["Multiple choice","One or more answers"],write:["Writing","Key points are checked"],match:["Matching","Join the pairs"],order:["Order","Put the steps in order"],case:["Patients","Ask, decide, advise"],cards:["Flashcards","Recall and flip"],mixed:["Mixed","Everything together"]},
+ one:"One answer is correct.",many:"More than one answer is correct.",matchHow:"Tap an item on the left, then its pair on the right.",orderHow:"Tap the steps in the right order. Tap again to remove a number.",
+ writeHow:"Write as in the exam. Key terms are recognised, you can correct the ticks yourself.",writePh:"Write your answer…",tellPh:"Write what you would say…",
+ check:"Check",next:"Next",skip:"Skip",finish:"Finish round",vOk:"Correct",vPart:"Partly",vBad:"Incorrect",
+ points:(a,b)=>`Key points: ${a} of ${b}. Tick anything you covered in other words.`,model:"What a complete answer includes",
+ card:"On the health insurance card",talkHow:"What do you ask? Choose only what helps you. Unnecessary questions cost points.",toDecide:"I have asked enough",missedQ:"You did not ask:",
+ decide:"Your decision",advise:"Your advice",caseScore:(a,b,c)=>`Questions ${a} %, decisions ${b} %, advice ${c} %`,
+ reveal:"Show answer",knew:"I knew it",didnt:"I didn't",
+ done:"Good luck at the OSCE!",sum:(a,b)=>`Average score ${a} % in ${b} exercises.`,again:"New round",missed:n=>`Repeat missed (${n})`,quit:"End round",
+ simText:"Walk through the selected stations one by one. Answers are marked at the end, as in the exam. The clock starts when you enter a station.",
+ minutes:"Time per station",min:n=>`${n} minutes`,noLimit:"No limit",sound:"Bell one minute before the end and at the end",start:"Start the simulation",
+ station:(a,b)=>`Station ${a} of ${b}`,enter:"Enter the station",submit:"Finish the station",timeUp:"Time is up. The answers so far have been saved.",leave:"Leave the simulation",leaveAsk:"Leave the simulation? The answers will be lost.",
+ brief:{law:"Five questions with one or more correct answers.",quality:"Two written questions. Type quickly and in key points.",aid:"One emergency and one procedure to put in order.",therapy:"A patient with several medicines. Find the problems and suggest solutions.",comm:"A patient at the counter. Ask, decide and advise.",forms:"Demonstrate the correct use of a dosage form."},
+ report:"Results",total:n=>`Overall ${n} %`,reportHow:"Open a station to review your answers. Ticks in written answers can be corrected and the score updates.",newSim:"New simulation",back:"Back to practice",history:"Recent simulations",clear:"Delete progress",clearAsk:"Delete all progress and simulation results?",
+ note:"For studying only. The exercises were written from students' notes and lecture material, with key legislation checked in December 2026. Check current regulations, SmPCs and guidelines before the exam.",fail:"The question bank could not be loaded."},
+sl:{title:"Vadnica OSCE",subtitle:"Šest postaj, pacienti za pultom in simulacija s časomerom.",
+ st:{law:"Zakonodaja",quality:"Kakovost",aid:"Prva pomoč",therapy:"Farmakoterapija",comm:"Komunikacija",forms:"Uporaba farmacevtskih oblik"},
+ stations:"Postaje",length:"Dolžina kroga",all:"Vse",count:n=>`Nalog: ${n}`,none:"Ni nalog. Izberi vsaj eno postajo.",
+ modes:{sim:["Simulacija","Krog postaj s časomerom"],choice:["ABCD","En ali več odgovorov"],write:["Pisanje","Preverjanje ključnih točk"],match:["Povezovanje","Poveži pare"],order:["Zaporedje","Uredi korake"],case:["Pacienti","Vprašaj, odloči, svetuj"],cards:["Kartice","Prikliči in obrni"],mixed:["Mešano","Vse skupaj"]},
+ one:"Pravilen je en odgovor.",many:"Pravilnih je več odgovorov.",matchHow:"Tapni pojem na levi, nato njegov par na desni.",orderHow:"Tapni korake v pravilnem vrstnem redu. S ponovnim dotikom številko odstraniš.",
+ writeHow:"Piši kot na izpitu. Prepoznajo se ključni pojmi, kljukice pa lahko popraviš.",writePh:"Napiši odgovor …",tellPh:"Napiši, kaj bi povedal …",
+ check:"Preveri",next:"Naprej",skip:"Preskoči",finish:"Končaj krog",vOk:"Pravilno",vPart:"Delno",vBad:"Napačno",
+ points:(a,b)=>`Ključne točke: ${a} od ${b}. Odkljukaj, kar si zapisal z drugimi besedami.`,model:"Kaj vsebuje popoln odgovor",
+ card:"Na kartici zdravstvenega zavarovanja",talkHow:"Kaj vprašaš? Izberi le tisto, kar ti pomaga. Nepotrebna vprašanja stanejo točke.",toDecide:"Dovolj sem vprašal",missedQ:"Nisi vprašal:",
+ decide:"Tvoja odločitev",advise:"Tvoj nasvet",caseScore:(a,b,c)=>`Vprašanja ${a} %, odločitve ${b} %, nasvet ${c} %`,
+ reveal:"Pokaži odgovor",knew:"Znam",didnt:"Ne znam",
+ done:"Srečno na OSCE!",sum:(a,b)=>`Povprečna ocena ${a} %, število nalog: ${b}.`,again:"Nov krog",missed:n=>`Ponovi zgrešene (${n})`,quit:"Končaj krog",
+ simText:"Sprehodi se po izbranih postajah, eno za drugo. Odgovore dobiš ocenjene na koncu, kot na izpitu. Čas začne teči, ko vstopiš v postajo.",
+ minutes:"Čas na postajo",min:n=>`${n} minut`,noLimit:"Brez omejitve",sound:"Zvonec minuto pred koncem in na koncu",start:"Začni simulacijo",
+ station:(a,b)=>`Postaja ${a} od ${b}`,enter:"Vstopi v postajo",submit:"Končaj postajo",timeUp:"Čas je potekel. Dosedanji odgovori so shranjeni.",leave:"Zapusti simulacijo",leaveAsk:"Zapustiš simulacijo? Odgovori se izgubijo.",
+ brief:{law:"Pet vprašanj z enim ali več pravilnimi odgovori.",quality:"Dve pisni vprašanji. Tipkaj hitro in v ključnih točkah.",aid:"En nujni primer in en postopek, ki ga urediš.",therapy:"Pacient z več zdravili. Poišči težave in predlagaj rešitve.",comm:"Pacient za pultom. Vprašaj, odloči in svetuj.",forms:"Pokaži pravilno uporabo farmacevtske oblike."},
+ report:"Rezultati",total:n=>`Skupaj ${n} %`,reportHow:"Odpri postajo in preglej odgovore. Kljukice pri pisnih odgovorih lahko popraviš, ocena se posodobi.",newSim:"Nova simulacija",back:"Nazaj na vajo",history:"Zadnje simulacije",clear:"Izbriši napredek",clearAsk:"Izbrišem ves napredek in rezultate simulacij?",
+ note:"Samo za učenje. Naloge so napisane po študentskih zapiskih in gradivu predavanj, ključna zakonodaja je preverjena decembra 2026. Pred izpitom preveri veljavne predpise, SmPC in smernice.",fail:"Zbirke nalog ni bilo mogoče naložiti."}
+};
+const STATIONS=["law","quality","aid","therapy","comm","forms"],MODES=["sim","choice","write","match","order","case","cards","mixed"];
+const KEY="osce.";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=n=>[...Array(n).keys()];
+const pct=x=>Math.round(x*100);
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+
+let lang=store.get("lang","");
+if(!TEXT[lang])lang=(navigator.language||"").toLowerCase().startsWith("sl")?"sl":"en";
+const t=(k,...a)=>{const v=TEXT[lang][k];return typeof v==="function"?v(...a):v};
+/* Pick the current language from a "slovenian ¦ english" text. */
+const L=s=>{const p=String(s||"").replace(/^\*/,"").split("¦");return (lang==="en"&&p[1]?p[1]:p[0]).trim()};
+const H=s=>esc(L(s));
+
+let bank=[],mode=store.get("mode","choice"),chosen=new Set(store.get("stations",STATIONS)),seen=store.get("seen",{});
+let round=null,sim=null,timer=0;
+if(!MODES.includes(mode))mode="choice";
+
+/* ---------------- Items: state and scoring ---------------- */
+function choiceState(d){return {sel:[],perm:shuffle(range(d.o.length))}}
+function newItem(d){
+ const it={d,shown:false,st:{}};
+ if(d.t==="choice")it.st=choiceState(d);
+ if(d.t==="match")it.st={map:Array(d.p.length).fill(-1),perm:shuffle(range(d.p.length)),active:0};
+ if(d.t==="order"){let p;do p=shuffle(range(d.x.length));while(p.every((v,i)=>v===i));it.st={seq:[],perm:p}}
+ if(d.t==="write")it.st={text:"",ticks:null};
+ if(d.t==="case")it.st={asked:[],perm:shuffle(range(d.ask.length)),phase:0,dec:d.do.map(choiceState),text:"",ticks:null};
+ return it;
+}
+function choiceScore(d,st){
+ const good=d.o.map(o=>o[0]==="*"),g=good.filter(Boolean).length,b=good.length-g;
+ const hit=st.sel.filter(i=>good[i]).length,miss=st.sel.length-hit;
+ return Math.max(0,hit/g-(b?miss/b:0));
+}
+function findPoints(keys,text){const n=norm(text);return keys.map(k=>!!n&&new RegExp(k[1]).test(n))}
+const share=a=>a.length?a.filter(Boolean).length/a.length:0;
+function caseParts(it){
+ const {d,st}=it,need=d.ask.filter(a=>a[2]).length,ok=st.asked.filter(i=>d.ask[i][2]).length,extra=st.asked.length-ok;
+ return [Math.max(0,(ok-extra*.5)/need),d.do.reduce((s,q,i)=>s+choiceScore(q,st.dec[i]),0)/d.do.length,share(st.ticks||findPoints(d.tell,st.text))];
+}
+function score(it){
+ const {d,st}=it;
+ if(d.t==="choice")return choiceScore(d,st);
+ if(d.t==="match")return share(st.map.map((v,i)=>v===i));
+ if(d.t==="order"){ /* longest run of steps that are in the right relative order */
+  const s=st.seq,best=s.map(()=>1);
+  for(let i=0;i<s.length;i++)for(let j=0;j<i;j++)if(s[j]<s[i])best[i]=Math.max(best[i],best[j]+1);
+  return s.length<2?0:(Math.max(...best)-1)/(d.x.length-1);
+ }
+ if(d.t==="write")return share(st.ticks||findPoints(d.k,st.text));
+ const p=caseParts(it);return p[0]*.3+p[1]*.3+p[2]*.4;
+}
+function reveal(it){
+ it.shown=true;
+ if(it.d.t==="write"&&!it.st.ticks)it.st.ticks=findPoints(it.d.k,it.st.text);
+ if(it.d.t==="case"){it.st.phase=2;if(!it.st.ticks)it.st.ticks=findPoints(it.d.tell,it.st.text)}
+}
+const verdict=x=>x>=.85?["correct",t("vOk")]:x>=.5?["partial",t("vPart")]:["incorrect",t("vBad")];
+const badge=x=>{const v=verdict(x);return `<p class="actions"><span class="verdict verdict-${v[0]}">${esc(v[1])} · ${pct(x)} %</span></p>`};
+
+/* ---------------- Items: views ---------------- */
+/* data-a holds the action, data-i its index. `live` = feedback allowed during work (practice), false in the simulation. */
+function choiceView(d,st,shown,k){
+ const one=d.o.filter(o=>o[0]==="*").length===1;
+ return `<div class="options" role="${one?"radiogroup":"group"}">`+st.perm.map(i=>{
+  const on=st.sel.includes(i),good=d.o[i][0]==="*";
+  const c=shown?(good?(on?"right":"right missed"):on?"bad":""):"";
+  return `<button type="button" class="option ${one?"one":"multi"} ${c}" role="${one?"radio":"checkbox"}" aria-checked="${on}" data-a="pick" data-k="${k}" data-i="${i}" ${shown?"disabled":""}><span class="mark"></span><span>${H(d.o[i])}</span></button>`}).join("")+`</div>`+
+  (shown&&d.e?`<div class="why">${H(d.e)}</div>`:"");
+}
+function pointsView(keys,ticks){
+ return `<p class="points-head">${esc(t("points",ticks.filter(Boolean).length,ticks.length))}</p><ul class="points">`+keys.map((k,i)=>`<li><label><input type="checkbox" data-a="tick" data-i="${i}" ${ticks[i]?"checked":""}><span>${H(k[0])}</span></label></li>`).join("")+`</ul>`;
+}
+const area=(st,shown,ph)=>`<div class="answer"><textarea data-a="text" aria-label="${esc(ph)}" placeholder="${esc(ph)}" ${shown?"readonly":""}>${esc(st.text)}</textarea></div>`;
+function view(it){
+ const {d,st,shown}=it;
+ const head=(q,how)=>`<p class="ask-q" tabindex="-1">${H(q)}</p>${shown?"":`<p class="how">${esc(how)}</p>`}`;
+ if(d.t==="choice")return head(d.q,t(d.o.filter(o=>o[0]==="*").length===1?"one":"many"))+choiceView(d,st,shown,"");
+ if(d.t==="match"){
+  const num=st.map;
+  const left=d.p.map((p,i)=>`<button type="button" class="tile ${num[i]>=0?"on":""} ${!shown&&st.active===i?"active":""} ${shown?(num[i]===i?"right":"bad"):""}" data-a="left" data-i="${i}" ${shown?"disabled":""}><span class="n">${i+1}</span><span>${H(p[0])}</span></button>`).join("");
+  const right=st.perm.map(j=>{const i=num.indexOf(j);return `<button type="button" class="tile ${i>=0?"on":""} ${shown?(i===j?"right":"bad"):""}" data-a="right" data-i="${j}" ${shown?"disabled":""}><span class="n">${i>=0?i+1:""}</span><span>${H(d.p[j][1])}${shown&&i!==j?`<small>${j+1}. ${H(d.p[j][0])}</small>`:""}</span></button>`}).join("");
+  return head(d.q,t("matchHow"))+`<div class="pairs"><div>${left}</div><div>${right}</div></div>`;
+ }
+ if(d.t==="order"){
+  const list=shown?range(d.x.length):st.perm;
+  return head(d.q,t("orderHow"))+`<div class="steps">`+list.map(i=>{const n=st.seq.indexOf(i);
+   return `<button type="button" class="tile ${n>=0?"on":""} ${shown?(n===i?"right":"bad"):""}" data-a="step" data-i="${i}" ${shown?"disabled":""}><span class="n">${shown?i+1:n>=0?n+1:""}</span><span>${H(d.x[i])}</span></button>`}).join("")+`</div>`+(shown&&d.e?`<div class="why">${H(d.e)}</div>`:"");
+ }
+ if(d.t==="write")return head(d.q,t("writeHow"))+area(st,shown,t("writePh"))+(shown?pointsView(d.k,st.ticks):"");
+ /* patient case */
+ let h=`<h3 class="case-title" tabindex="-1">${H(d.n)}</h3><p class="scene">${H(d.i)}</p>`;
+ if(d.card.length)h+=`<table class="rx" style="max-width:640px"><caption>${esc(t("card"))}</caption>${d.card.map(c=>`<tr><td>${esc(c[0])}</td><td>${H(c[1])}</td></tr>`).join("")}</table>`;
+ h+=`<div class="talk"><div class="said">${H(d.say)}</div>${st.asked.map(i=>`<div class="asked">${H(d.ask[i][0])}</div><div class="said">${H(d.ask[i][1])}</div>`).join("")}</div>`;
+ if(shown){const m=d.ask.filter((a,i)=>a[2]&&!st.asked.includes(i));if(m.length)h+=`<div class="why"><b>${esc(t("missedQ"))}</b><br>${m.map(a=>H(a[0])).join("<br>")}</div>`}
+ if(st.phase===0&&!shown)h+=`<p class="how">${esc(t("talkHow"))}</p><div class="choices">${st.perm.filter(i=>!st.asked.includes(i)).map(i=>`<button type="button" data-a="ask" data-i="${i}">${H(d.ask[i][0])}</button>`).join("")}</div><div class="actions"><button type="button" class="btn" data-a="phase">${esc(t("toDecide"))}</button></div>`;
+ else{
+  d.do.forEach((q,k)=>{h+=`<div class="block"><p class="ask-q" ${k===0?'tabindex="-1" data-focus':""}>${H(q.q)}</p>${choiceView(q,st.dec[k],shown,k)}</div>`});
+  h+=`<div class="block"><p class="ask-q">${H(d.tq)}</p>${area(st,shown,t("tellPh"))}${shown?pointsView(d.tell,st.ticks):""}</div>`;
+ }
+ if(shown){const p=caseParts(it);h+=`<p class="how">${esc(t("caseScore",pct(p[0]),pct(p[1]),pct(p[2])))}</p>`}
+ return h;
+}
+/* Handle one action on an item. Returns true when the view must be drawn again. */
+function act(it,a,el){
+ const {d,st}=it,i=+el.dataset.i;
+ if(a==="tick"){st.ticks[i]=el.checked;return true}
+ if(it.shown)return false;
+ if(a==="pick"){
+  const k=el.dataset.k,q=k===""?d:d.do[+k],s=k===""?st:st.dec[+k];
+  if(q.o.filter(o=>o[0]==="*").length===1)s.sel=[i];
+  else s.sel=s.sel.includes(i)?s.sel.filter(x=>x!==i):[...s.sel,i];
+  return true;
+ }
+ if(a==="left"){st.active=i;return true}
+ if(a==="right"){
+  const was=st.map.indexOf(i);
+  if(was>=0)st.map[was]=-1;
+  if(was!==st.active)st.map[st.active]=i;
+  const free=st.map.indexOf(-1);if(free>=0)st.active=was===st.active?was:free;
+  return true;
+ }
+ if(a==="step"){st.seq=st.seq.includes(i)?st.seq.filter(x=>x!==i):[...st.seq,i];return true}
+ if(a==="ask"){st.asked.push(i);return true}
+ if(a==="phase"){st.phase=1;return "focus"}
+ return false;
+}
+/* Draw an item into a host element and keep it interactive. */
+function mount(host,it,after){
+ const draw=()=>{host.innerHTML=view(it)};
+ draw();
+ host.oninput=e=>{if(e.target.dataset.a==="text")it.st.text=e.target.value};
+ host.onclick=e=>{
+  const el=e.target.closest("[data-a]");if(!el||el.dataset.a==="text"||(el.dataset.a==="tick"&&e.target.tagName!=="INPUT"))return;
+  const sel=`[data-a="${el.dataset.a}"][data-i="${el.dataset.i}"]${el.dataset.k!==undefined?`[data-k="${el.dataset.k}"]`:""}`;
+  const r=act(it,el.dataset.a,el);if(!r)return;
+  draw();
+  const f=r==="focus"?host.querySelector("[data-focus]"):host.querySelector(sel);
+  if(f)f.focus({preventScroll:r!=="focus"});
+  if(r==="focus"&&f)f.scrollIntoView({block:"center"});
+  if(after)after(el.dataset.a);
+ };
+ return draw;
+}
+
+/* ---------------- Setup ---------------- */
+const inMode=d=>chosen.has(d.s)&&(mode==="mixed"||mode==="sim"||d.t===mode);
+function deck(){ /* flashcards come from written questions and pairs */
+ const out=[];
+ for(const d of bank)if(chosen.has(d.s)){
+  if(d.t==="write")out.push({id:d.id+"c",s:d.s,front:d.q,back:d.k.map(k=>k[0])});
+  if(d.t==="match")d.p.forEach((p,i)=>{if(L(p[0]).length>2)out.push({id:d.id+"c"+i,s:d.s,sub:d.q,front:p[0],back:[p[1]]})});
+  if(d.t==="choice"&&d.o.filter(o=>o[0]==="*").length===1&&/\?\s*¦/.test(d.q))out.push({id:d.id+"c",s:d.s,front:d.q,back:[d.o.find(o=>o[0]==="*")],e:d.e});
+ }
+ return out;
+}
+const pool=()=>mode==="cards"?deck():bank.filter(inMode);
+/* Missed first, then new, then known. Random inside each group. */
+const byNeed=a=>shuffle(a).sort((x,y)=>rank(x)-rank(y));
+const rank=d=>{const v=seen[d.id];return v===undefined?1:v<.85?0:2};
+function remember(id,x){seen[id]=Math.round(x*100)/100;store.set("seen",seen)}
+
+function drawSetup(){
+ document.documentElement.lang=lang;document.title=t("title");
+ $("title").textContent=t("title");$("subtitle").textContent=t("subtitle");$("note").textContent=t("note");
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ $("stations").setAttribute("aria-label",t("stations"));
+ $("stations").innerHTML=STATIONS.map(s=>{const a=bank.filter(d=>d.s===s),k=a.filter(d=>seen[d.id]>=.85).length;
+  return `<button type="button" class="station" data-s="${s}" aria-pressed="${chosen.has(s)}"><span>${esc(TEXT[lang].st[s])}</span><span class="bar" title="${k} / ${a.length}"><i style="width:${a.length?100*k/a.length:0}%"></i></span></button>`}).join("");
+ $("modes").innerHTML=MODES.map(m=>`<button type="button" class="mode ${m===mode?"active":""}" data-m="${m}" aria-pressed="${m===mode}"><b>${esc(TEXT[lang].modes[m][0])}</b><small>${esc(TEXT[lang].modes[m][1])}</small></button>`).join("");
+ $("sizeLabel").textContent=t("length");$("size").options[3].textContent=t("all");
+ $("status").textContent=t("count",pool().length);
+ $("setupRow").classList.toggle("hidden",mode==="sim");
+ $("clear").textContent=t("clear");
+ const hist=store.get("history",[]);
+ $("historyCard").classList.toggle("hidden",!(mode==="sim"&&hist.length));
+ $("historyTitle").textContent=t("history");
+ $("history").innerHTML=hist.map(h=>`<li><span>${esc(new Date(h.at).toLocaleString(lang==="sl"?"sl-SI":"en-GB",{dateStyle:"medium",timeStyle:"short"}))}</span><span>${h.n} × · ${h.p} %</span></li>`).join("");
+}
+
+/* ---------------- Practice ---------------- */
+function startRound(list){
+ stopClock();sim=null;$("setup").classList.remove("hidden");
+ if(mode==="sim"){simIntro();drawSetup();return}
+ const size=+$("size").value||1e9;
+ const items=list||byNeed(pool()).slice(0,size);
+ round={i:0,items:shuffle(items),scores:[],missed:[],it:null};
+ drawSetup();nextItem();
+}
+const roundHead=()=>`<div class="round-head"><span>${round.i+1} / ${round.items.length}</span><div class="track"><div class="fill" style="width:${100*round.i/round.items.length}%"></div></div><span>${esc(TEXT[lang].st[round.items[round.i].s])}</span></div>`;
+function nextItem(){
+ const box=$("work");
+ if(!round.items.length){box.innerHTML=`<p class="ask-q">${esc(t("none"))}</p>`;return}
+ if(round.i>=round.items.length)return endRound();
+ const d=round.items[round.i];
+ round.it=mode==="cards"?{card:d,shown:false}:newItem(d);
+ drawItem();
+}
+function drawItem(focus){
+ const it=round.it,box=$("work");
+ if(it.card){
+  const c=it.card;
+  box.innerHTML=roundHead()+(c.sub?`<p class="how">${H(c.sub)}</p>`:"")+`<p class="${c.sub?"plant":"ask-q"}">${H(c.front)}</p>`+
+   (it.shown?`<div class="why">${c.back.map(b=>`<div>${H(b)}</div>`).join("")}</div>${c.e?`<p class="how">${H(c.e)}</p>`:""}<div class="actions"><button type="button" class="btn secondary" id="no">${esc(t("didnt"))}</button><button type="button" class="btn primary" id="yes">${esc(t("knew"))}</button></div>`
+   :`<div class="actions"><button type="button" class="btn" id="flip">${esc(t("reveal"))}</button></div>`);
+  if(it.shown){$("yes").onclick=()=>gradeCard(1);$("no").onclick=()=>gradeCard(0);if(focus)$("yes").focus({preventScroll:true})}
+  else{$("flip").onclick=()=>{it.shown=true;drawItem(true)};if(focus)$("flip").focus({preventScroll:true})}
+  return;
+ }
+ box.innerHTML=roundHead()+`<div id="host"></div><div id="foot"></div>`;
+ const foot=()=>{
+  if(it.shown){
+   $("foot").innerHTML=badge(score(it))+`<div class="actions"><button type="button" class="btn" id="go">${esc(t("next"))}</button></div>`;
+   $("go").onclick=advance;return;
+  }
+  const waiting=it.d.t==="case"&&it.st.phase===0;
+  $("foot").innerHTML=`<div class="actions">${waiting?"":`<button type="button" class="btn" id="check">${esc(t("check"))}</button>`}<button type="button" class="btn secondary" id="skip">${esc(t("skip"))}</button></div>`;
+  if(!waiting)$("check").onclick=()=>{reveal(it);redraw();foot();$("go").focus({preventScroll:true});if(it.d.t==="write"||it.d.t==="case")$("host").querySelector(".points-head").scrollIntoView({block:"center"})};
+  $("skip").onclick=()=>{round.missed.push(it.d);round.i++;nextItem();toTop()};
+ };
+ const redraw=mount($("host"),it,()=>foot());
+ foot();
+}
+function record(d,x){round.scores.push(x);remember(d.id,x);if(x<.85)round.missed.push(d)}
+function advance(){record(round.it.d,score(round.it));round.i++;drawSetup();nextItem();toTop()}
+function gradeCard(x){record(round.it.card,x);round.i++;nextItem();if(round.i<round.items.length)$("flip").focus({preventScroll:true})}
+function toTop(){const y=$("workCard").getBoundingClientRect().top;if(y<0)$("workCard").scrollIntoView({block:"start"})}
+function endRound(){
+ const s=round.scores,avg=s.length?s.reduce((a,b)=>a+b,0)/s.length:0,m=round.missed;
+ drawSetup();
+ $("work").innerHTML=`<div class="finish"><div class="finish-stamp" tabindex="-1">${esc(t("done"))}</div><p class="finish-summary">${esc(t("sum",pct(avg),s.length))}</p><div class="actions">${m.length?`<button type="button" class="btn" id="rep">${esc(t("missed",m.length))}</button>`:""}<button type="button" class="btn ${m.length?"secondary":""}" id="new">${esc(t("again"))}</button></div></div>`;
+ $("new").onclick=()=>startRound();if(m.length)$("rep").onclick=()=>startRound(m);
+ round.over=true;$("work").querySelector(".finish-stamp").focus({preventScroll:true});
+}
+
+/* ---------------- Simulation ---------------- */
+let audio=null;
+function bell(times){
+ if(!sim||!sim.sound)return;
+ try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();
+  for(let k=0;k<times;k++){const o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+k*.45;
+   o.frequency.value=880;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.25,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+.4);o.start(at);o.stop(at+.42)}
+ }catch(e){}
+}
+function simIntro(){
+ round=null;
+ const o=store.get("sim",{min:5,sound:true});
+ $("work").innerHTML=`<p class="sim-text">${esc(t("simText"))}</p><div class="sim-opts"><div><label for="mins">${esc(t("minutes"))}</label><select id="mins">${[5,8,10,0].map(m=>`<option value="${m}" ${m===o.min?"selected":""}>${esc(m?t("min",m):t("noLimit"))}</option>`).join("")}</select></div><div><label class="checkline"><input type="checkbox" id="sound" ${o.sound?"checked":""}>${esc(t("sound"))}</label></div></div><div class="actions"><button type="button" class="btn" id="go" ${chosen.size?"":"disabled"}>${esc(t("start"))}</button></div>`;
+ const save=()=>store.set("sim",{min:+$("mins").value,sound:$("sound").checked});
+ ["mins","sound"].forEach(id=>$(id).onchange=save);
+ $("go").onclick=()=>{save();startSim()};
+}
+const draw=(s,type,n)=>byNeed(bank.filter(d=>d.s===s&&d.t===type)).slice(0,n);
+function pack(s){
+ if(s==="law")return draw(s,"choice",5);
+ if(s==="quality")return draw(s,"write",2);
+ if(s==="aid")return [...draw(s,"case",1),...draw(s,"order",1)];
+ if(s==="forms")return Math.random()<.5?draw(s,"case",1):[...draw(s,"order",1),...draw(s,"choice",2),...draw(s,"write",1)];
+ return draw(s,"case",1);
+}
+function startSim(){
+ const o=store.get("sim",{min:5,sound:true}),list=STATIONS.filter(s=>chosen.has(s));
+ sim={min:o.min,sound:o.sound,i:0,phase:"door",st:list.map(s=>({s,items:pack(s).map(newItem)}))};
+ $("setup").classList.add("hidden");$("historyCard").classList.add("hidden");drawSim();toTop();
+}
+const circuit=()=>`<ul class="circuit" aria-hidden="true">${sim.st.map((_,i)=>`<li class="${i<sim.i?"done":i===sim.i?"now":""}"></li>`).join("")}</ul>`;
+function drawSim(){
+ const box=$("work");
+ if(sim.phase==="report")return drawReport();
+ const cur=sim.st[sim.i],name=TEXT[lang].st[cur.s];
+ if(sim.phase==="door"){
+  box.innerHTML=circuit()+`<div class="door">${sim.late?`<p class="hint">${esc(t("timeUp"))}</p>`:""}<p class="how">${esc(t("station",sim.i+1,sim.st.length))}</p><h3 class="case-title" tabindex="-1">${esc(name)}</h3><p>${esc(TEXT[lang].brief[cur.s])}</p><div class="actions"><button type="button" class="btn" id="enter">${esc(t("enter"))}</button></div><div class="quiet-actions"><button type="button" class="link" id="leave">${esc(t("leave"))}</button></div></div>`;
+  $("enter").onclick=()=>{sim.phase="work";sim.late=false;sim.end=sim.min?Date.now()+sim.min*60000:0;sim.warned=false;drawSim();startClock();toTop()};
+  $("leave").onclick=()=>{if(confirm(t("leaveAsk")))startRound()};
+  return;
+ }
+ box.innerHTML=`<div class="clockbar"><span><b>${esc(name)}</b></span><span class="clock" id="clock" role="timer"></span></div>`+cur.items.map((_,i)=>`<div class="block" id="h${i}"></div>`).join("")+`<div class="actions"><button type="button" class="btn primary" id="submit">${esc(t("submit"))}</button></div>`;
+ cur.items.forEach((it,i)=>mount($("h"+i),it));
+ $("submit").onclick=()=>closeStation(false);
+ tick();
+}
+function tick(){
+ const c=$("clock");if(!c||!sim)return;
+ if(!sim.end){c.textContent="";return}
+ const s=Math.max(0,Math.ceil((sim.end-Date.now())/1000));
+ c.textContent=`${s/60|0}:${String(s%60).padStart(2,"0")}`;c.classList.toggle("low",s<=60);
+ if(s<=60&&!sim.warned){sim.warned=true;if(sim.min>1)bell(1)}
+ if(s<=0)closeStation(true);
+}
+function startClock(){stopClock();timer=setInterval(tick,250);tick()}
+function stopClock(){clearInterval(timer);timer=0}
+function closeStation(late){
+ stopClock();if(late)bell(3);
+ sim.late=late;sim.i++;sim.phase=sim.i<sim.st.length?"door":"report";
+ if(sim.phase==="report"){
+  sim.st.forEach(s=>s.items.forEach(it=>{reveal(it);remember(it.d.id,score(it))}));
+  sim.at=Date.now();saveHistory();
+ }
+ drawSim();toTop();
+ const f=$("work").querySelector(".case-title,.finish-stamp");if(f)f.focus({preventScroll:true});
+}
+const stationScore=s=>s.items.reduce((a,it)=>a+score(it),0)/s.items.length;
+const simScore=()=>sim.st.reduce((a,s)=>a+stationScore(s),0)/sim.st.length;
+function saveHistory(){
+ const h=store.get("history",[]).filter(x=>x.at!==sim.at);
+ store.set("history",[{at:sim.at,n:sim.st.length,p:pct(simScore())},...h].slice(0,8));
+}
+function drawReport(){
+ const box=$("work"),open=sim.open||new Set();sim.open=open;
+ box.innerHTML=`<div class="finish"><div class="finish-stamp" tabindex="-1">${esc(t("report"))}</div><p class="total" id="total"></p></div><p class="how">${esc(t("reportHow"))}</p><ul class="report">${sim.st.map((s,i)=>`<li><details data-r="${i}" ${open.has(i)?"open":""}><summary><span>${esc(TEXT[lang].st[s.s])}</span><span class="bar"><i id="b${i}"></i></span><span id="p${i}"></span></summary><div class="review" id="r${i}"></div></details></li>`).join("")}</ul><div class="actions"><button type="button" class="btn" id="again">${esc(t("newSim"))}</button><button type="button" class="btn secondary" id="back">${esc(t("back"))}</button></div>`;
+ const totals=()=>{$("total").textContent=t("total",pct(simScore()));sim.st.forEach((s,i)=>{const p=pct(stationScore(s));$("p"+i).textContent=p+" %";$("b"+i).style.width=p+"%"})};
+ const fill=i=>{const r=$("r"+i);if(r.childElementCount)return;sim.st[i].items.forEach(it=>{const b=document.createElement("div");b.className="block";r.append(b);mount(b,it,()=>{remember(it.d.id,score(it));totals();saveHistory()})})};
+ box.querySelectorAll("details").forEach(d=>{const i=+d.dataset.r;if(d.open)fill(i);d.ontoggle=()=>{if(d.open){open.add(i);fill(i)}else open.delete(i)}});
+ $("again").onclick=()=>{startRound();toTop()};
+ $("back").onclick=()=>{mode="mixed";store.set("mode",mode);startRound()};
+ totals();
+}
+
+/* ---------------- Events ---------------- */
+document.querySelector(".lang").onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;store.set("lang",lang);
+ drawSetup();
+ if(sim)drawSim();else if(mode==="sim")simIntro();else if(round&&round.over)endRound();else if(round&&round.items.length)drawItem();else startRound()};
+$("stations").onclick=e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset.s;chosen.has(s)?chosen.delete(s):chosen.add(s);store.set("stations",[...chosen]);startRound();$("stations").querySelector(`[data-s="${s}"]`).focus()};
+$("modes").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;store.set("mode",mode);startRound();$("modes").querySelector(`[data-m="${mode}"]`).focus()};
+$("size").onchange=()=>{store.set("size",$("size").value);startRound()};
+$("clear").onclick=()=>{if(!confirm(t("clearAsk")))return;seen={};store.set("seen",{});store.set("history",[]);startRound()};
+document.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)&&$("check")){e.preventDefault();$("check").click();return}
+ if(e.ctrlKey||e.metaKey||e.altKey||/TEXTAREA|SELECT/.test(e.target.tagName)||sim||!round||!round.it||round.over)return;
+ const n=+e.key;
+ if(n&&round.it.d&&round.it.d.t==="choice"&&!round.it.shown){const b=$("host").querySelectorAll(".option")[n-1];if(b)b.click()}
+ if(e.key==="Enter"&&!e.target.closest("button")){const b=$("go")||$("check")||$("flip");if(b){e.preventDefault();b.click()}}
+});
+addEventListener("beforeunload",e=>{if(sim&&sim.phase!=="report"){e.preventDefault();e.returnValue=""}});
+
+/* ---------------- Start ---------------- */
+$("size").value=store.get("size","10");if(!$("size").value)$("size").value="10";
+const src=document.createElement("script");
+src.src="osce-data.js?v="+Date.now();
+src.onload=()=>{bank=window.OSCE.map(d=>({...d,id:hash(d.s+d.t+(d.q||d.n))}));startRound()};
+src.onerror=()=>{drawSetup();$("work").innerHTML=`<p class="ask-q">${esc(t("fail"))}</p>`};
+document.head.append(src);
+</script>
+</body>
+</html>

@@ -57,6 +57,7 @@ Things I make outside the lab: books, music, games, language notes and small too
 
 | Entry   | Year   | Language |     Description                                     |
 | --------| ------ | ---------| --------------------------------------------------- |
+| [OSCE MPharm](/school/master_of_pharmacy/osce/)  | 2025      | ENG, SLO |   Preparation for OSCE Exam for Last Year Pharmacy Students.  |
 | [Medication](/school/master_of_pharmacy/medicines/medicines.html)  | 2023      | ENG, SLO |   Drug trainer: INN, ATC class, mechanism, pharmacokinetics, indications, side effects and contraindications.  |
 | [Pharmacognosy](/school/master_of_pharmacy/pharmacognosy/pharmacognosy.html)  | 2022     | ENG, SLO          |   Crude-drug trainer: botanical source, constituents, marker compounds, identification and uses.     |
 | [Microbiology](/school/master_of_pharmacy/microbiology/microbiology.html)  | 2021     | ENG, SLO          |   Slide trainer for the practical exam: bacteria, fungi and parasites, staining, shape, specimens and diseases. 

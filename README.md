@@ -36,7 +36,8 @@ school/
 ├── master_of_pharmacy/
 │   ├── medicines/     drug trainer, data and structures
 │   ├── pharmacognosy/ crude-drug trainer, data and photos
-│   └── microbiology/  slide trainer, data and slides
+│   ├── microbiology/  slide trainer, data and slides
+│   └── osce/          exam trainer, simulation and question bank
 └── gimnazija/
     └── history_practicer/
 ```
