@@ -12,7 +12,7 @@ Built with Jekyll on GitHub Pages, based on the [AcademicPages](https://github.c
 | Top navigation | `_data/navigation.yml` |
 | Home page (About me) | `_pages/about.md` |
 | Other Projects page | `_pages/other-projects.md` |
-| Gallery (updated nightly from Instagram, settings at the top of `scripts/update_instagram.py`) | `_pages/instagram.html`, `_data/instagram.json`, `assets/instagram/` |
+| Gallery (all Instagram posts, updated nightly by `scripts/update_instagram.py`) | `_pages/instagram.html`, `_data/instagram.json`, `assets/instagram/` |
 | Social page links | `_data/socials.yml` |
 | Shared Folder (encrypted links, edit via `/shared/lock/`) | `_data/vault.yml` |
 | The VK front page (posts, RSS at `/feed.xml`) | `_posts/` (template in `_drafts/example-thought.md`) |

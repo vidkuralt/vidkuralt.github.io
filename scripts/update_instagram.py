@@ -18,7 +18,6 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-MAX_POSTS = 30  # newest posts shown in the gallery
 API = "https://graph.facebook.com/v26.0"
 FIELDS = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,alt_text"
 
@@ -51,15 +50,15 @@ def account_id(token):
 
 
 def fetch_posts(token):
+    """Return all posts of the account, newest first."""
     account, posts, after = account_id(token), [], {}
-    while len(posts) < MAX_POSTS:
-        page = get(f"{account}/media", fields=FIELDS, limit=MAX_POSTS, access_token=token, **after)
+    while True:
+        page = get(f"{account}/media", fields=FIELDS, limit=50, access_token=token, **after)
         posts += page.get("data", [])
         cursor = page.get("paging", {})
         if "next" not in cursor:
-            break
+            return posts
         after = {"after": cursor["cursors"]["after"]}
-    return posts[:MAX_POSTS]
 
 
 def jpeg_size(data):

@@ -16,7 +16,7 @@ The site is hosted on [GitHub Pages](https://pages.github.com/). Like most web h
 
 ## Gallery
 
-{% if site.data.instagram.size > 0 %}The [Gallery](/instagram.html) page shows my Instagram posts. The pictures and descriptions are stored on this site, so opening the page does not contact Instagram; clicking a picture takes you there.{% else %}The [Gallery](/instagram.html) page shows my Instagram posts through a widget from [EmbedSocial](https://embedsocial.com/). When you open that page, content is loaded from EmbedSocial and Instagram, which may set their own cookies under their own privacy policies. The other pages do not load this widget.{% endif %}
+The [Gallery](/instagram.html) page shows my Instagram posts. The pictures and descriptions are stored on this site, so opening the page does not contact Instagram; clicking a picture takes you there.
 
 ## The VK front page and RSS
 
