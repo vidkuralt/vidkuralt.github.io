@@ -24,7 +24,7 @@ Things I make outside the lab: books, music, games, language notes and small too
 
 | Entry            | Year   | Language |   Description                                                          |
 | --------         | ------ | ---------| --------------------------------------------------- |
-| [Tenkrát](https://on.soundcloud.com/3vXibz2SV9qqKKKHW5)    | 2026   | / | Cover of Mirai's Tenkrát.     |
+| [Tenkrát](https://on.soundcloud.com/3vXibz2SV9qqKKKHW5)    | 2026   | CZE | Cover of Mirai's Tenkrát.     |
 | [Dan ljubezni](https://youtu.be/tFIPH5T2028)   | 2025   | SLO | Priredba pesmi Dan ljubezni zasedbe Pepel in kri.  |
 | [Nothing Else Matters](https://on.soundcloud.com/gvC9XUIicVoLJOiVVW)    | 2020   | / | Instrumental cover of Metallica's Nothing Else Matters.     |
 | [Yesterday](https://on.soundcloud.com/1Mb6PjJTdW1eUZ1cXa)    | 2019   | / |Instrumental cover of The Beatles' Yesterday.    |
