@@ -81,23 +81,29 @@
    ========================================================================== */
 
 .social-group {
-  margin-top: 1.5em;
+  margin: 1.75em 0 0.75em;
   font-size: $type-size-4;
 }
 
 .social-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 0.75em;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.75rem;
+
+  /* space above the footer */
+  &:last-child { margin-bottom: 2.5rem; }
 }
 
-.social-card {
+/* .page__content is needed to win over its underlined links */
+.page__content .social-card {
   display: flex;
   align-items: center;
-  gap: 0.75em;
-  padding: 0.75em 1em;
-  border: 1px solid $border-color;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid $light-gray;
   border-radius: $border-radius;
+  font-size: 1rem;
   color: $text-color;
   text-decoration: none;
   transition: border-color 0.2s, background-color 0.2s;
@@ -106,15 +112,16 @@
   &:focus {
     border-color: $link-color;
     background-color: $code-background-color;
-    color: $text-color;
+    text-decoration: none;
   }
-
-  &:visited { color: $text-color; }
 }
 
-.social-card__icon {
-  font-size: 1.5em;
-  width: 1.2em;
+.page__content .social-card--wide { grid-column: 1 / -1; }
+
+.social-card .social-card__icon {
+  flex: 0 0 2rem;
+  font-size: 1.5rem;
+  line-height: 1;
   text-align: center;
   color: $link-color;
 }
@@ -122,17 +129,78 @@
 .social-card__text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   line-height: 1.3;
 }
 
 .social-card__name { font-weight: bold; }
 
 .social-card__note {
-  font-size: $type-size-6;
+  font-size: 0.8rem;
   color: $gray;
 }
 
-.social-contact { margin-top: 2em; }
+/* ==========================================================================
+   GALLERY (INSTAGRAM)
+   ========================================================================== */
+
+/* One picture per row */
+.ig-feed {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 600px;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.ig-post {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: $border-radius;
+  color: $text-color;
+  text-decoration: none;
+}
+
+.ig-post__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Touch screens cannot hover, so there the description stands under the picture */
+.ig-post__caption {
+  display: block;
+  padding: 0.6rem 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.ig-post__text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 10;
+}
+
+@media (hover: hover) {
+  .ig-post__caption {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    padding: 1.25rem;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .ig-post:hover .ig-post__caption,
+  .ig-post:focus .ig-post__caption { opacity: 1; }
+}
 
 /* ==========================================================================
    THE VK FRONT PAGE

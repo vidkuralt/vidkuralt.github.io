@@ -12,7 +12,7 @@ Built with Jekyll on GitHub Pages, based on the [AcademicPages](https://github.c
 | Top navigation | `_data/navigation.yml` |
 | Home page (About me) | `_pages/about.md` |
 | Other Projects page | `_pages/other-projects.md` |
-| Gallery (Instagram widget) | `_pages/instagram.html` |
+| Gallery (updated nightly from Instagram, settings at the top of `scripts/update_instagram.py`) | `_pages/instagram.html`, `_data/instagram.json`, `assets/instagram/` |
 | Social page links | `_data/socials.yml` |
 | Shared Folder (encrypted links, edit via `/shared/lock/`) | `_data/vault.yml` |
 | The VK front page (posts, RSS at `/feed.xml`) | `_posts/` (template in `_drafts/example-thought.md`) |
@@ -49,6 +49,19 @@ Names are lower case with underscores. Each trainer finds its CSV files and pict
 1. Copy `_drafts/example-thought.md` to `_posts/YYYY-MM-DD-short-slug.md`.
 2. Set `title` (or `title: ""` for a short note), optionally `type: achievement`.
 3. Write the text in Markdown and push. It appears on `/front-page/` and in the RSS feed.
+
+## Instagram gallery
+
+The nightly workflow reads the posts through the official Instagram API. It needs one repository secret, `IG_TOKEN`:
+
+1. The Instagram account with the gallery must be a public professional one (Creator or Business).
+2. On <https://developers.facebook.com/apps> create an app with the Instagram use case and connect it to a business portfolio (free, no verification needed). Add the Instagram account to the same portfolio.
+3. Under Use cases > Customize > API setup with Unified login, create a configuration: system user access token, expiration never, permission `instagram_basic`.
+4. Add the account under Generate access tokens, accept the tester invite on instagram.com and click Generate token. Select only the gallery account.
+5. On GitHub, open Settings > Secrets and variables > Actions > New repository secret, name it `IG_TOKEN` and paste the token.
+6. In the Actions tab, run "Update the Instagram gallery" once.
+
+The token does not expire. If the workflow ever reports an invalid token, repeat steps 4 to 6.
 
 ## Run locally
 

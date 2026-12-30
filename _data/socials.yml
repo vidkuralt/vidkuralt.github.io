@@ -5,6 +5,7 @@
 #   icon: Font Awesome class ("fab fa-..." for brands, "fas fa-..." for generic)
 #         or Academicons class ("ai ai-...")
 #   note: optional short line under the name
+#   wide: true    -> card across the whole row
 #   hidden: true  -> keep the entry but do not show it
 
 - group: "Research"
@@ -67,3 +68,11 @@
     - name: "Gravatar"
       url: "https://gravatar.com/vidkuralt"
       icon: "fas fa-user-circle"
+
+- group: "Contact"
+  links:
+    - name: "Email"
+      url: "mailto:vid.kuralt@ffa.uni-lj.si"
+      icon: "fas fa-envelope"
+      note: "vid.kuralt@ffa.uni-lj.si"
+      wide: true

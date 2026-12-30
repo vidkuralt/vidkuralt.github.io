@@ -9,7 +9,7 @@ excerpt: "Where to find Vid Kuralt online."
 <h2 class="social-group">{{ g.group }}</h2>
 <div class="social-grid">
   {% for l in g.links %}{% unless l.hidden %}
-  <a class="social-card" href="{{ l.url }}" target="_blank" rel="noopener me">
+  <a class="social-card{% if l.wide %} social-card--wide{% endif %}" href="{{ l.url }}"{% unless l.url contains "mailto:" %} target="_blank" rel="noopener me"{% endunless %}>
     <i class="{{ l.icon }} social-card__icon" aria-hidden="true"></i>
     <span class="social-card__text">
       <span class="social-card__name">{{ l.name }}</span>
@@ -19,5 +19,3 @@ excerpt: "Where to find Vid Kuralt online."
   {% endunless %}{% endfor %}
 </div>
 {% endfor %}
-
-<p class="social-contact"><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>

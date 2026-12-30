@@ -5,4 +5,17 @@ permalink: /instagram.html
 author_profile: true
 ---
 
+{% comment %} Posts come from _data/instagram.json, refreshed daily by scripts/update_instagram.py {% endcomment %}
+{% if site.data.instagram.size > 0 %}
+<div class="ig-feed">
+  {% for p in site.data.instagram %}
+  <a class="ig-post" href="{{ p.url }}" target="_blank" rel="noopener">
+    <img class="ig-post__image" src="{{ p.image }}" alt="{% if p.alt != "" %}{{ p.alt | escape }}{% else %}Instagram post, {{ p.date | date: "%-d %B %Y" }}{% endif %}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %}{% if forloop.index > 2 %} loading="lazy"{% endif %}>
+    {% if p.caption != "" %}<span class="ig-post__caption"><span class="ig-post__text">{{ p.caption | escape | newline_to_br }}</span></span>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+{% comment %} Old widget, shown only until the first successful Instagram update {% endcomment %}
 <div class="embedsocial-hashtag" data-ref="87be6218f238de06c01f0bdad5b69d69a65966bb"> <a class="feed-powered-by-es feed-powered-by-es-feed-img es-widget-branding" href="https://embedsocial.com/instagram-widget/" target="_blank" title="Instagram widget" > <img src="https://embedsocial.com/cdn/icon/embedsocial-logo.webp" alt="EmbedSocial"> <div class="es-widget-branding-text">Instagram widget</div> </a> </div> <script> (function(d, s, id) { var js; if (d.getElementById(id)) {return;} js = d.createElement(s); js.id = id; js.src = "https://embedsocial.com/cdn/ht.js"; d.getElementsByTagName("head")[0].appendChild(js); }(document, "script", "EmbedSocialHashtagScript")); </script>
+{% endif %}
