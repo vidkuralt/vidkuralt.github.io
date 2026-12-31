@@ -1,0 +1,68 @@
+---
+permalink: /games/ribe/cs/
+title: "Ribe: desková hra"
+excerpt: "Ribe, hra pro dva a více hráčů: hrajte ji po telefonu s touto stránkou nebo na papíře."
+---
+
+<link rel="stylesheet" href="/assets/ribe/ribe.css">
+
+<div lang="cs">
+<p class="game-langs"><a href="/games/ribe/">Slovensko</a> · <a href="/games/ribe/en/">English</a> · <a href="/games/ribe/de/">Deutsch</a> · <strong>Čeština</strong> · <a href="/games/ribe/pl/">Polski</a></p>
+
+<p>Hra pro dva a více hráčů. Tvůj spoluhráč sestaví kombinaci zlých ryb a ty (spolu s ostatními) se snažíš nasbírat co nejvíc bodů.</p>
+
+<p class="game-actions">
+  <a class="btn btn--info" href="#hra">Hrát na této stránce</a>
+  <a class="btn btn--info" href="/files/RIBE-V1.5.pdf">Hrát na papíře (PDF)</a>
+</p>
+
+<h2 id="hra">Hra</h2>
+<p>Zavolejte si a oba si otevřete tuto stránku: jeden je game master a určí zlé ryby, druhý je hráč a vybírá je. Po kole si role vyměníte. Stránka počítá body a pamatuje si, které ryby už nejsou ve hře a které jsou zlé. Obě zařízení spolu nijak nekomunikují, takže si své výběry a odpovědi říkejte po telefonu.</p>
+
+<div id="ribe-app" data-lang="cs"><noscript>Pro hru na stránce zapni JavaScript.</noscript></div>
+
+<h2 id="pravidla">Pravidla</h2>
+<p>Před hrou game master tajně určí pět zlých ryb: <strong>tři bílé</strong> a <strong>dvě z červených, modrých a zelených</strong>. Když vybereš zlou rybu, prohraješ, kromě případu, kdy je červená. Každou rybu lze vybrat jednou.</p>
+
+<table>
+<thead><tr><th>Ryba</th><th>Co dělá</th></tr></thead>
+<tbody>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--white"></span>Bílá (1–12)</td><td><b>1 b.</b></td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--gray"></span>Šedá (13–15)</td><td><b>1 b.</b> Zabije 3 náhodné ryby. Nikdy není zlá.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--red"></span>Červená (16–18)</td><td>Přesně naopak než ostatní: když je zlá, dostaneš <b>5 b</b>, když je přátelská, prohraješ.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--blue"></span>Modrá (19–20)</td><td><b>3 b.</b> Zlou se stane ještě jedna ryba. Pokud je červená, modrá nebo zelená, musí to game master oznámit.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--green"></span>Zelená (21–23)</td><td><b>−2 b.</b> Další ryba, kterou vybereš, je přátelská, i když je zlá.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--yellow"></span>Žlutá (24)</td><td><b>−25 b</b>, pokud je další přátelská; <b>25 b</b>, pokud je další zlá a neprohraješ. Nikdy není zlá.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--orange"></span>Oranžová (25)</td><td><b>−10 b</b>, pokud je další přátelská; <b>10 b</b>, pokud je další zlá a prohraješ. Nikdy není zlá.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--black"></span>Černá (26)</td><td>Nepovinné: pravidlo si vymyslete sami.</td></tr>
+</tbody>
+</table>
+
+<p>Čtyřem rybám dá game master navíc po jedné vlastnosti:</p>
+<ul>
+  <li><strong>X, život navíc:</strong> jednou tě zachrání, když bys prohrál.</li>
+  <li><strong>Y, nápověda:</strong> game master ti dá nápovědu.</li>
+  <li><strong>K, bramborová ryba:</strong> zdvojnásobí body, které už máš.</li>
+  <li><strong>Z, ryba zmatku:</strong> obrátí znaménko bodů, které už máš.</li>
+</ul>
+
+<details class="ribe-details">
+  <summary>Jak stránka počítá případy, které pravidla nechávají otevřené</summary>
+  <ul>
+    <li>Pořadí: nejdřív žlutá nebo oranžová ryba z minula, pak vlastnost ryby a nakonec její vlastní body.</li>
+    <li>Červená hned po zelené platí za přátelskou, takže s ní prohraješ.</li>
+    <li>Když tě zachrání život navíc, ryba nepřinese body a nemá žádný účinek.</li>
+    <li>Když prohraješ, nasbírané body zůstávají a počítají se do rekordů.</li>
+    <li>Pokud to hrajete jinak, body oprav tlačítky − a +.</li>
+  </ul>
+</details>
+
+<h2 id="papir">Na papíře</h2>
+<p>Vytiskni <a href="/files/RIBE-V1.5.pdf">PDF</a>: na první straně jsou ryby, pravidla a místo pro rekordy, na druhé tabulka pro body, zlé ryby a vlastnosti. Game master svou tabulku schová a vybrané i zabité ryby průběžně škrtáte. List je ve slovinštině, ryby jsou ale očíslované a barevné, takže se k této stránce hodí v každém jazyce.</p>
+
+<hr>
+<p>© 2016–2018 Marcel Malovrh, Vid Kuralt</p>
+<p><a href="/other-projects/#games" lang="en">← Other Projects</a></p>
+</div>
+
+<script src="/assets/ribe/ribe.js" defer></script>

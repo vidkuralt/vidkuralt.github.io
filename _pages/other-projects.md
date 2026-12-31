@@ -38,7 +38,7 @@ Things I make outside the lab: books, music, games, language notes and small too
 | [The Game](/games/the-game/)    | 2019   | ENG | A first-person shooter: hit all the targets.                            |
 | [The Hellfire's Adventure](/games/the-hellfires-adventure/)    | 2017   | ENG | You play as a frog: eat all the flies to reach the next level, but watch out for your natural enemies, the storks.                          |
 | [The Combination: a card game](/games/the-combination/)     | 2016   | ENG | A two-player game for a standard deck: combine cards to summon attackers, armaments and spells, then battle to bring your opponent's life points from 200 to 0.                          |
-| [Ribe: a board game](/games/ribe/)|2016| SLO | Igra za dva ali več igralcev! Vaš soigralec sestavi kombinacijo zlobnih rib, vi pa poizkušate nabrati čim več točk.    |                     
+| [Ribe: a board game](/games/ribe/)|2016| SLO, ENG, DEU, CZE, POL | Igra za dva ali več igralcev! Vaš soigralec sestavi kombinacijo zlobnih rib, vi pa poizkušate nabrati čim več točk.    |                     
 
 ## Languages
 
@@ -71,7 +71,7 @@ Things I make outside the lab: books, music, games, language notes and small too
 | [Text Locker](/locker/)  | 2026      | JavaScript, CSS, HTML  |    Lock text, notes or links with a password (AES-256, in the browser) and share them as a link. Open source: [GitHub](https://github.com/vidkuralt/text-locker). |
 | [CSV reader 2.0](https://vidkuralt.github.io/CSV_reader/csv-viewer.html)  | 2026      | JavaScript, CSS, HTML  |    A progressive web app for viewing CSV files, with a sticky header and frozen first column. Open source: [GitHub](https://github.com/vidkuralt/CSV_reader). |
 | [Samsung Health to Garmin TCX](https://github.com/vidkuralt/Samsung-Health-to-Garmin-conversion/tree/main)  | 2026     | Python          |     Converts runs recorded with Samsung Health into Garmin TCX format.         |
-| [CSV-reader](https://github.com/vidkuralt/Side_projects/blob/main/show_csv.py)  | 2025     | Python      |     A simple Python script for viewing CSV files.       |
+| [CSV reader](https://github.com/vidkuralt/csv-reader-python)  | 2025     | Python      |     A desktop viewer for CSV files: drag the files onto the window and read them as sortable tables. Open source: [GitHub](https://github.com/vidkuralt/csv-reader-python).       |
 
 ---
 

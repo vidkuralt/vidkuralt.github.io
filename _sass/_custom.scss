@@ -422,3 +422,10 @@
   grid-column: 3;
   min-height: 5rem;
 }
+
+.game-langs {
+  font-size: 0.8em;
+  color: $gray;
+  margin-bottom: 0.5em;
+  strong { color: $text-color; }
+}

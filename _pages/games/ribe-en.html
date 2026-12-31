@@ -1,0 +1,68 @@
+---
+permalink: /games/ribe/en/
+title: "Ribe: a board game"
+excerpt: "Ribe, a game for two or more players: play over a call with this page, or on paper."
+---
+
+<link rel="stylesheet" href="/assets/ribe/ribe.css">
+
+<div lang="en">
+<p class="game-langs"><a href="/games/ribe/">Slovensko</a> · <strong>English</strong> · <a href="/games/ribe/de/">Deutsch</a> · <a href="/games/ribe/cs/">Čeština</a> · <a href="/games/ribe/pl/">Polski</a></p>
+
+<p>A game for two or more players. Your fellow player sets a combination of evil fish, and you (together with the other players) try to collect as many points as you can.</p>
+
+<p class="game-actions">
+  <a class="btn btn--info" href="#game">Play on this page</a>
+  <a class="btn btn--info" href="/files/RIBE-V1.5.pdf">Play on paper (PDF)</a>
+</p>
+
+<h2 id="game">The game</h2>
+<p>Call each other and both open this page: one of you is the game master and sets the evil fish, the other is the player and picks them. After the round you swap roles. The page keeps the score and remembers which fish are gone and which are evil. The two devices are not connected, so tell each other your picks and answers over the call.</p>
+
+<div id="ribe-app" data-lang="en"><noscript>Turn on JavaScript to play on this page.</noscript></div>
+
+<h2 id="rules">Rules</h2>
+<p>Before the game the game master secretly sets five evil fish: <strong>three white ones</strong> and <strong>two of the red, blue and green ones</strong>. If you pick an evil fish you lose, unless it is red. Each fish can be picked once.</p>
+
+<table>
+<thead><tr><th>Fish</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--white"></span>White (1–12)</td><td><b>1 pt.</b></td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--gray"></span>Gray (13–15)</td><td><b>1 pt.</b> Kills 3 random fish. Never evil.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--red"></span>Red (16–18)</td><td>The other way round from the rest: if it is evil you get <b>5 pt</b>, if it is friendly you lose.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--blue"></span>Blue (19–20)</td><td><b>3 pt.</b> One more fish becomes evil. If that one is red, blue or green, the game master has to say so.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--green"></span>Green (21–23)</td><td><b>−2 pt.</b> The next fish you pick is friendly, even if it is evil.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--yellow"></span>Yellow (24)</td><td><b>−25 pt</b> if the next one is friendly; <b>25 pt</b> if the next one is evil and you do not lose. Never evil.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--orange"></span>Orange (25)</td><td><b>−10 pt</b> if the next one is friendly; <b>10 pt</b> if the next one is evil and you lose. Never evil.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--black"></span>Black (26)</td><td>Optional: make up the rule yourselves.</td></tr>
+</tbody>
+</table>
+
+<p>The game master also gives one trait to each of four fish:</p>
+<ul>
+  <li><strong>X, extra life:</strong> saves you once, when you would lose.</li>
+  <li><strong>Y, hint:</strong> the game master gives you a hint.</li>
+  <li><strong>K, potato fish:</strong> doubles the points you have.</li>
+  <li><strong>Z, fish of confusion:</strong> flips the sign of the points you have.</li>
+</ul>
+
+<details class="ribe-details">
+  <summary>How the page scores the cases the rules leave open</summary>
+  <ul>
+    <li>Order: first the yellow or orange fish from before, then the trait of the fish, and last its own points.</li>
+    <li>A red fish right after a green one counts as friendly, so you lose with it.</li>
+    <li>If an extra life saves you, the fish gives no points and has no effect.</li>
+    <li>If you lose, the points you have collected stay and count towards the records.</li>
+    <li>If you play it differently, correct the score with the − and + buttons.</li>
+  </ul>
+</details>
+
+<h2 id="paper">On paper</h2>
+<p>Print the <a href="/files/RIBE-V1.5.pdf">PDF</a>: the first page has the fish, the rules and room for the records, the second one a table for the points, the evil fish and the traits. The game master hides their table, and you both cross out the picked and killed fish as you go. The sheet is in Slovenian, but the fish are numbered and coloured, so it goes with this page in any language.</p>
+
+<hr>
+<p>© 2016–2018 Marcel Malovrh, Vid Kuralt</p>
+<p><a href="/other-projects/#games">← Other Projects</a></p>
+</div>
+
+<script src="/assets/ribe/ribe.js" defer></script>
