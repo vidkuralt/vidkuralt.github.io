@@ -1,0 +1,40 @@
+---
+permalink: /games/the-game/
+title: "The Game"
+excerpt: "A first-person shooter made in Unity: hit all the targets as fast as you can."
+---
+{% assign latest = site.data.games.the_game[0] %}
+
+<div class="game-intro">
+  <img src="/images/games/the-game.png" alt="Logo of The Game">
+  <div>
+    <p>My first 3D game, made in Unity: a first-person shooter in which you race against time to hit all the targets. It is a demo with three levels and is no longer updated.</p>
+    {% if latest.url != "" %}<p class="game-actions"><a class="btn btn--info" href="{{ latest.url }}">Download {{ latest.version }}</a></p>{% endif %}
+  </div>
+</div>
+
+<table>
+  <tbody>
+    <tr><th>Released</th><td>January 2019</td></tr>
+    <tr><th>Platform</th><td>Windows 7, 8 and 10</td></tr>
+    <tr><th>Made with</th><td>Unity</td></tr>
+  </tbody>
+</table>
+
+<h2>Controls</h2>
+<table>
+  <thead><tr><th>Key</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td>W, A, S, D or arrow keys</td><td>Move</td></tr>
+    <tr><td>Space</td><td>Jump</td></tr>
+    <tr><td>Mouse</td><td>Look around</td></tr>
+    <tr><td>Left click</td><td>Shoot</td></tr>
+  </tbody>
+</table>
+
+<h2>Versions</h2>
+{% include game-versions.html game="the_game" %}
+
+<hr>
+<p>© 2019 Vid Kuralt. Please do not redistribute the files under another name, website or application. Videos and posts about the game are welcome, as long as they mention this website.</p>
+<p><a href="/other-projects/#games">← Other Projects</a></p>

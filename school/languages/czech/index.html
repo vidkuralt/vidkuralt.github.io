@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="sl" data-lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Češko-slovenski slovar A1–A2 | Vid Kuralt</title>
+<meta name="description" content="Češko-slovenski slovar za začetnike s karticami in vadnicami. Czech–Slovenian dictionary with flashcards and exercises, in both directions, with English.">
+<link rel="canonical" href="https://vidkuralt.github.io/school/languages/czech/">
+<link rel="alternate" hreflang="sl" href="https://vidkuralt.github.io/school/languages/czech/?ui=sl">
+<link rel="alternate" hreflang="cs" href="https://vidkuralt.github.io/school/languages/czech/?ui=cs">
+<link rel="alternate" hreflang="en" href="https://vidkuralt.github.io/school/languages/czech/?ui=en">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-icon-180x180.png">
+<link rel="stylesheet" href="../shared/trainer.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="top"><a href="/other-projects/">← Other Projects</a><a data-t="other" href="../polish/"></a>
+    <select id="mode" aria-label="Language / Jezik"><option value="sl">Slovensko: učim se češčine</option><option value="cs">Česky: učím se slovinsky</option><option value="en">English: learning Czech</option><option value="en-sl">English: learning Slovenian</option></select></div>
+  <h1 data-t="title">Češko-slovenski slovar A1–A2</h1>
+  <p data-t="lead">&nbsp;</p>
+</header>
+<nav><div class="wrap">
+  <a data-t="slovar" href="#slovar"></a><a data-t="kartice" href="#kartice"></a><a data-t="vadnice" href="#vadnice"></a><a data-t="stevila" href="#stevila"></a><a data-t="slovnica" href="#slovnica"></a><a data-t="naprej" href="#naprej"></a>
+</div></nav>
+<main class="wrap">
+
+<section id="tab-slovar">
+  <div class="controls">
+    <input type="search" id="search">
+    <select id="dict-topic"></select>
+  </div>
+  <label class="check"><input type="checkbox" id="nsfw"> <span data-t="nsfw"></span></label>
+  <p class="muted" id="dict-count" role="status">…</p>
+  <div id="dictionary"></div>
+</section>
+
+<section id="tab-kartice" hidden>
+  <div class="controls">
+    <label><span data-t="topic"></span> <select id="card-topic"></select></label>
+    <label><span data-t="direction"></span> <select id="card-dir"><option data-t="dirFrom" value="from"></option><option data-t="dirTo" value="to"></option></select></label>
+  </div>
+  <div class="stage" id="cards"></div>
+  <p data-t="cardNote" class="muted"></p>
+</section>
+
+<section id="tab-vadnice" hidden>
+  <div id="ex-menu">
+    <div class="controls"><label><span data-t="exTopic"></span> <select id="ex-topic"></select></label></div>
+    <div class="modes" id="modes"></div>
+  </div>
+  <div class="stage" id="ex-stage" hidden></div>
+</section>
+
+<section id="tab-stevila" hidden>
+<div data-show="sl">
+<h2>Koliko je ura?</h2><div class="scroll"><table><thead><tr><th>ura</th><th>češko</th><th>slovensko</th></tr></thead><tbody><tr><td>00:00</td><td>je půlnoc</td><td>polnoč je</td></tr><tr><td>01:00</td><td>je jedna hodina</td><td>ura je ena</td></tr><tr><td>02:00</td><td>jsou dvě hodiny</td><td>ura je dve</td></tr><tr><td>03:00</td><td>jsou tři hodiny</td><td>ura je tri</td></tr><tr><td>04:00</td><td>jsou čtyři hodiny</td><td>ura je štiri</td></tr><tr><td>05:00</td><td>je pět hodin</td><td>ura je pet</td></tr><tr><td>10:00</td><td>je deset hodin</td><td>ura je deset</td></tr><tr><td>12:00</td><td>je dvanáct hodin, je poledne</td><td>ura je dvanajst, poldne je</td></tr><tr><td>13:05</td><td>je třináct nula pět, je pět minut po jedné</td><td>pet čez eno</td></tr><tr><td>13:15</td><td>je čtvrt na dvě</td><td>četrt čez eno (dobesedno: četrt na dve)</td></tr><tr><td>13:20</td><td>je dvacet minut po jedné</td><td>dvajset čez eno</td></tr><tr><td>13:30</td><td>je půl druhé</td><td>pol dveh</td></tr><tr><td>13:40</td><td>je za dvacet minut dvě</td><td>dvajset do dveh</td></tr><tr><td>13:45</td><td>je tři čtvrtě na dvě</td><td>tričetrt na dve</td></tr><tr><td>13:50</td><td>je třináct padesát, je za deset minut dvě</td><td>deset do dveh</td></tr></tbody></table></div>
+<p class="muted">Pol ure: <span lang="cs">půl jedné, druhé, třetí, čtvrté, páté, šesté, sedmé, osmé, deváté, desáté, jedenácté, dvanácté</span>. 2–4 = <span lang="cs">jsou … hodiny</span>, od 5 naprej = <span lang="cs">je … hodin</span>.</p>
+</div>
+<div data-show="en">
+<h2>What time is it?</h2><div class="scroll"><table><thead><tr><th>time</th><th>Czech</th></tr></thead><tbody><tr><td>00:00</td><td>je půlnoc</td></tr><tr><td>01:00</td><td>je jedna hodina</td></tr><tr><td>02:00</td><td>jsou dvě hodiny</td></tr><tr><td>03:00</td><td>jsou tři hodiny</td></tr><tr><td>04:00</td><td>jsou čtyři hodiny</td></tr><tr><td>05:00</td><td>je pět hodin</td></tr><tr><td>10:00</td><td>je deset hodin</td></tr><tr><td>12:00</td><td>je dvanáct hodin, je poledne</td></tr><tr><td>13:05</td><td>je třináct nula pět, je pět minut po jedné</td></tr><tr><td>13:15</td><td>je čtvrt na dvě</td></tr><tr><td>13:20</td><td>je dvacet minut po jedné</td></tr><tr><td>13:30</td><td>je půl druhé</td></tr><tr><td>13:40</td><td>je za dvacet minut dvě</td></tr><tr><td>13:45</td><td>je tři čtvrtě na dvě</td></tr><tr><td>13:50</td><td>je třináct padesát, je za deset minut dvě</td></tr></tbody></table></div>
+<p class="muted">Half past (counted towards the next hour): <span lang="cs">půl jedné, druhé, třetí, čtvrté, páté, šesté, sedmé, osmé, deváté, desáté, jedenácté, dvanácté</span>. 2–4 = <span lang="cs">jsou … hodiny</span>, from 5 on = <span lang="cs">je … hodin</span>.</p>
+</div>
+<div data-show="cs">
+<h2>Kolik je hodin?</h2><div class="scroll"><table><thead><tr><th>hodina</th><th>slovinsky</th></tr></thead><tbody><tr><td>00:00</td><td>polnoč je</td></tr><tr><td>01:00</td><td>ura je ena</td></tr><tr><td>02:00</td><td>ura je dve</td></tr><tr><td>05:00</td><td>ura je pet</td></tr><tr><td>12:00</td><td>ura je dvanajst, poldne je</td></tr><tr><td>13:05</td><td>ura je pet čez eno</td></tr><tr><td>13:15</td><td>ura je četrt čez eno, četrt na dve</td></tr><tr><td>13:30</td><td>ura je pol dveh</td></tr><tr><td>13:40</td><td>ura je dvajset do dveh</td></tr><tr><td>13:45</td><td>ura je tričetrt na dve, petnajst do dveh</td></tr></tbody></table></div>
+</div>
+<div data-show="en-sl">
+<h2>What time is it?</h2><div class="scroll"><table><thead><tr><th>time</th><th>Slovenian</th></tr></thead><tbody><tr><td>00:00</td><td>polnoč je</td></tr><tr><td>01:00</td><td>ura je ena</td></tr><tr><td>02:00</td><td>ura je dve</td></tr><tr><td>05:00</td><td>ura je pet</td></tr><tr><td>12:00</td><td>ura je dvanajst, poldne je</td></tr><tr><td>13:05</td><td>ura je pet čez eno</td></tr><tr><td>13:15</td><td>ura je četrt čez eno, četrt na dve</td></tr><tr><td>13:30</td><td>ura je pol dveh</td></tr><tr><td>13:40</td><td>ura je dvajset do dveh</td></tr><tr><td>13:45</td><td>ura je tričetrt na dve, petnajst do dveh</td></tr></tbody></table></div>
+</div>
+
+  <h2 data-t="numbersTitle"></h2>
+  <div class="scroll" id="numbers"></div>
+</section>
+
+<section id="tab-slovnica" hidden>
+<div data-show="sl">
+<h2>Izgovorjava</h2>
+<div class="scroll"><table><thead><tr><th>črka</th><th>izgovor</th></tr></thead><tbody><tr><td>á, é, í, ó, ú, ů, ý</td><td>dolgi samoglasniki (ů in ú = dolgi u)</td></tr><tr><td>y, ý</td><td>kot i, í</td></tr><tr><td>ě</td><td>je; za d, t, n zmehča soglasnik (dě = dje, ně = nje); mě = mnje</td></tr><tr><td>ď</td><td>mehki d (dj)</td></tr><tr><td>ť</td><td>mehki t (tj)</td></tr><tr><td>ň</td><td>nj</td></tr><tr><td>ř</td><td>r in ž hkrati (moře); ob nezvenečih soglasnikih r in š (tři)</td></tr><tr><td>h</td><td>zveneči h (hora, hrom)</td></tr><tr><td>ch</td><td>kot slovenski h (choroba, chrom)</td></tr><tr><td>di, ti, ni</td><td>mehko: dji, tji, nji</td></tr><tr><td>naglas</td><td>vedno na prvem zlogu; črtica nad črko pomeni dolžino, ne naglasa</td></tr></tbody></table></div>
+<h2>Glagol být (biti)</h2>
+<div class="scroll"><table><thead><tr><th>oseba</th><th>sedanjik</th><th>preteklik</th><th>prihodnjik</th><th>slovensko (sed.)</th></tr></thead><tbody><tr><td>já</td><td>jsem</td><td>byl / byla jsem</td><td>budu</td><td>sem</td></tr><tr><td>ty</td><td>jsi</td><td>byl / byla jsi</td><td>budeš</td><td>si</td></tr><tr><td>on, ona, ono</td><td>je</td><td>byl / byla / bylo</td><td>bude</td><td>je</td></tr><tr><td>my</td><td>jsme</td><td>byli / byly jsme</td><td>budeme</td><td>smo (dvojina: sva)</td></tr><tr><td>vy</td><td>jste</td><td>byli / byly jste</td><td>budete</td><td>ste (dvojina: sta)</td></tr><tr><td>oni, ony, ona</td><td>jsou</td><td>byli / byly / byla</td><td>budou</td><td>so (dvojina: sta)</td></tr></tbody></table></div>
+<p class="muted">Češčina nima dvojine. Pri vikanju ene osebe je deležnik v ednini: <span lang="cs">byl jste</span>, <span lang="cs">byla jste</span>. Nikalno: <span lang="cs">nejsem, nejsi, není, nejsme, nejste, nejsou</span>.</p>
+</div>
+<div data-show="en">
+<h2>Pronunciation</h2>
+<div class="scroll"><table><thead><tr><th>letter</th><th>pronunciation</th></tr></thead><tbody><tr><td>á, é, í, ó, ú, ů, ý</td><td>long vowels (ů and ú are both a long u)</td></tr><tr><td>y, ý</td><td>like i, í</td></tr><tr><td>ě</td><td>ye; softens d, t, n before it (dě = dye, ně = nye); mě = mnye</td></tr><tr><td>ď</td><td>soft d (dy)</td></tr><tr><td>ť</td><td>soft t (ty)</td></tr><tr><td>ň</td><td>ny, as in canyon</td></tr><tr><td>ř</td><td>a rolled r and zh at the same time (moře); r and sh next to voiceless consonants (tři)</td></tr><tr><td>h</td><td>voiced h (hora, hrom)</td></tr><tr><td>ch</td><td>as in Scottish loch (choroba, chrom)</td></tr><tr><td>di, ti, ni</td><td>soft: dyi, tyi, nyi</td></tr><tr><td>stress</td><td>always on the first syllable; the accent over a vowel marks length, not stress</td></tr></tbody></table></div>
+<h2>The verb být (to be)</h2>
+<div class="scroll"><table><thead><tr><th>person</th><th>present</th><th>past</th><th>future</th><th>English</th></tr></thead><tbody><tr><td>já</td><td>jsem</td><td>byl / byla jsem</td><td>budu</td><td>I am</td></tr><tr><td>ty</td><td>jsi</td><td>byl / byla jsi</td><td>budeš</td><td>you are</td></tr><tr><td>on, ona, ono</td><td>je</td><td>byl / byla / bylo</td><td>bude</td><td>he, she, it is</td></tr><tr><td>my</td><td>jsme</td><td>byli / byly jsme</td><td>budeme</td><td>we are</td></tr><tr><td>vy</td><td>jste</td><td>byli / byly jste</td><td>budete</td><td>you are</td></tr><tr><td>oni, ony, ona</td><td>jsou</td><td>byli / byly / byla</td><td>budou</td><td>they are</td></tr></tbody></table></div>
+<p class="muted">When you address one person formally, the verb is plural but the participle stays singular: <span lang="cs">byl jste</span>, <span lang="cs">byla jste</span>. Negative: <span lang="cs">nejsem, nejsi, není, nejsme, nejste, nejsou</span>.</p>
+</div>
+<div data-show="cs">
+<h2>Výslovnost</h2>
+<div class="scroll"><table><thead><tr><th>písmeno</th><th>výslovnost</th></tr></thead><tbody><tr><td>č</td><td>č</td></tr><tr><td>š</td><td>š</td></tr><tr><td>ž</td><td>ž</td></tr><tr><td>c</td><td>c</td></tr><tr><td>h</td><td>ch</td></tr><tr><td>j</td><td>j</td></tr><tr><td>nj</td><td>ň (před souhláskou a na konci často jen n)</td></tr><tr><td>lj</td><td>lj; na konci často jen l</td></tr><tr><td>v</td><td>v; na konci slova a před souhláskou jako krátké u (prav, siv)</td></tr><tr><td>l</td><td>na konci slova často jako krátké u (bil, delal)</td></tr><tr><td>e, o</td><td>otevřené nebo zavřené; písmo to neukazuje</td></tr><tr><td>e (pes, dober)</td><td>někdy temné e jako anglické „the“</td></tr><tr><td>přízvuk</td><td>je pohyblivý, uč se ho s každým slovem</td></tr></tbody></table></div>
+<h2>Duál: dva lidé</h2>
+<p>Slovinština má kromě jednotného a množného čísla i duál. Když jde o dva lidi nebo dvě věci, mění se zájmeno, sloveso, podstatné i přídavné jméno: <span lang="sl">midva sva, vidva sta, onadva sta</span>; <span lang="sl">en prijatelj, dva prijatelja, trije prijatelji</span>.</p>
+<h2>Sloveso biti (být)</h2>
+<div class="scroll"><table><thead><tr><th>osoba</th><th>přítomný</th><th>minulý</th><th>budoucí</th></tr></thead><tbody><tr><td>jaz</td><td>sem</td><td>sem bil / bila</td><td>bom</td></tr><tr><td>ti</td><td>si</td><td>si bil / bila</td><td>boš</td></tr><tr><td>on, ona, ono</td><td>je</td><td>je bil / bila / bilo</td><td>bo</td></tr><tr><td>midva, midve</td><td>sva</td><td>sva bila / bili</td><td>bova</td></tr><tr><td>vidva, vidve</td><td>sta</td><td>sta bila / bili</td><td>bosta</td></tr><tr><td>onadva, onidve</td><td>sta</td><td>sta bila / bili</td><td>bosta</td></tr><tr><td>mi, me</td><td>smo</td><td>smo bili / bile</td><td>bomo</td></tr><tr><td>vi, ve</td><td>ste</td><td>ste bili / bile</td><td>boste</td></tr><tr><td>oni, one</td><td>so</td><td>so bili / bile</td><td>bodo (bojo)</td></tr></tbody></table></div>
+<p class="muted">Zápor: <span lang="sl">nisem, nisi, ni, nisva, nista, nista, nismo, niste, niso</span>. Při vykání je sloveso i příčestí v množném čísle: <span lang="sl">vi ste bili</span>.</p>
+</div>
+<div data-show="en-sl">
+<h2>Pronunciation</h2>
+<div class="scroll"><table><thead><tr><th>letter</th><th>pronunciation</th></tr></thead><tbody><tr><td>č</td><td>ch</td></tr><tr><td>š</td><td>sh</td></tr><tr><td>ž</td><td>zh, as in measure</td></tr><tr><td>c</td><td>ts</td></tr><tr><td>h</td><td>as in Scottish loch</td></tr><tr><td>j</td><td>y, as in yes</td></tr><tr><td>nj</td><td>ny; often just n at the end of a word</td></tr><tr><td>lj</td><td>ly; often just l at the end of a word</td></tr><tr><td>v</td><td>v; like w at the end of a word and before consonants (prav, siv)</td></tr><tr><td>l</td><td>often like w at the end of a word (bil, delal)</td></tr><tr><td>e, o</td><td>open or closed; spelling does not show it</td></tr><tr><td>e (pes, dober)</td><td>sometimes a schwa, as in »the«</td></tr><tr><td>stress</td><td>is movable; learn it with each word</td></tr></tbody></table></div>
+<h2>The dual: two people</h2>
+<p>Slovenian has a dual besides the singular and plural. For two people or things the pronoun, verb, noun and adjective all change: <span lang="sl">midva sva, vidva sta, onadva sta</span>; <span lang="sl">en prijatelj, dva prijatelja, trije prijatelji</span>.</p>
+<h2>The verb biti (to be)</h2>
+<div class="scroll"><table><thead><tr><th>person</th><th>present</th><th>past</th><th>future</th></tr></thead><tbody><tr><td>jaz</td><td>sem</td><td>sem bil / bila</td><td>bom</td></tr><tr><td>ti</td><td>si</td><td>si bil / bila</td><td>boš</td></tr><tr><td>on, ona, ono</td><td>je</td><td>je bil / bila / bilo</td><td>bo</td></tr><tr><td>midva, midve</td><td>sva</td><td>sva bila / bili</td><td>bova</td></tr><tr><td>vidva, vidve</td><td>sta</td><td>sta bila / bili</td><td>bosta</td></tr><tr><td>onadva, onidve</td><td>sta</td><td>sta bila / bili</td><td>bosta</td></tr><tr><td>mi, me</td><td>smo</td><td>smo bili / bile</td><td>bomo</td></tr><tr><td>vi, ve</td><td>ste</td><td>ste bili / bile</td><td>boste</td></tr><tr><td>oni, one</td><td>so</td><td>so bili / bile</td><td>bodo (bojo)</td></tr></tbody></table></div>
+<p class="muted">Negative: <span lang="sl">nisem, nisi, ni, nisva, nista, nista, nismo, niste, niso</span>. In formal address with »vi« both the verb and the participle are plural: <span lang="sl">vi ste bili</span>.</p>
+</div>
+
+<h2 data-t="verbsTitle"></h2>
+<div class="scroll" id="verbs"></div>
+<div data-show="sl">
+<h2>Sklanjanje pridevnikov</h2>
+<p>Trdi pridevniki (vzorec <span lang="cs">mladý</span>) imajo za vsak spol drugo končnico, mehki (vzorec <span lang="cs">jarní</span>) pa skoraj povsod <span lang="cs">-í</span>. Češčina ima sedem sklonov: peti je zvalnik.</p>
+<h3>Moški spol, trdi: mladý muž</h3>
+<div class="scroll"><table><thead><tr><th>sklon</th><th>ednina</th><th>množina</th></tr></thead><tbody><tr><td>1. Kdo? Co?</td><td>mladý muž</td><td>mladí muži</td></tr><tr><td>2. Bez koho? Bez čeho?</td><td>mladého muže</td><td>mladých mužů</td></tr><tr><td>3. Ke komu? K čemu?</td><td>mladému muži</td><td>mladým mužům</td></tr><tr><td>4. Vidím koho? co?</td><td>mladého muže</td><td>mladé muže</td></tr><tr><td>5. zvalnik</td><td>mladý muži!</td><td>mladí muži!</td></tr><tr><td>6. O kom? O čem?</td><td>mladém muži</td><td>mladých mužích</td></tr><tr><td>7. S kým? S čím?</td><td>mladým mužem</td><td>mladými muži</td></tr></tbody></table></div>
+<h3>Moški spol, mehki: zvláštní muž</h3>
+<div class="scroll"><table><thead><tr><th>sklon</th><th>ednina</th><th>množina</th></tr></thead><tbody><tr><td>1. Kdo? Co?</td><td>zvláštní muž</td><td>zvláštní muži</td></tr><tr><td>2. Bez koho? Bez čeho?</td><td>zvláštního muže</td><td>zvláštních mužů</td></tr><tr><td>3. Ke komu? K čemu?</td><td>zvláštnímu muži</td><td>zvláštním mužům</td></tr><tr><td>4. Vidím koho? co?</td><td>zvláštního muže</td><td>zvláštní muže</td></tr><tr><td>5. zvalnik</td><td>zvláštní muži!</td><td>zvláštní muži!</td></tr><tr><td>6. O kom? O čem?</td><td>zvláštním muži</td><td>zvláštních mužích</td></tr><tr><td>7. S kým? S čím?</td><td>zvláštním mužem</td><td>zvláštními muži</td></tr></tbody></table></div>
+<h3>Ženski spol, trdi: mladá žena</h3>
+<div class="scroll"><table><thead><tr><th>sklon</th><th>ednina</th><th>množina</th></tr></thead><tbody><tr><td>1. Kdo? Co?</td><td>mladá žena</td><td>mladé ženy</td></tr><tr><td>2. Bez koho? Bez čeho?</td><td>mladé ženy</td><td>mladých žen</td></tr><tr><td>3. Ke komu? K čemu?</td><td>mladé ženě</td><td>mladým ženám</td></tr><tr><td>4. Vidím koho? co?</td><td>mladou ženu</td><td>mladé ženy</td></tr><tr><td>5. zvalnik</td><td>mladá ženo!</td><td>mladé ženy!</td></tr><tr><td>6. O kom? O čem?</td><td>mladé ženě</td><td>mladých ženách</td></tr><tr><td>7. S kým? S čím?</td><td>mladou ženou</td><td>mladými ženami</td></tr></tbody></table></div>
+<h3>Ženski spol, mehki: zvláštní žena</h3>
+<div class="scroll"><table><thead><tr><th>sklon</th><th>ednina</th><th>množina</th></tr></thead><tbody><tr><td>1. Kdo? Co?</td><td>zvláštní žena</td><td>zvláštní ženy</td></tr><tr><td>2. Bez koho? Bez čeho?</td><td>zvláštní ženy</td><td>zvláštních žen</td></tr><tr><td>3. Ke komu? K čemu?</td><td>zvláštní ženě</td><td>zvláštním ženám</td></tr><tr><td>4. Vidím koho? co?</td><td>zvláštní ženu</td><td>zvláštní ženy</td></tr><tr><td>5. zvalnik</td><td>zvláštní ženo!</td><td>zvláštní ženy!</td></tr><tr><td>6. O kom? O čem?</td><td>zvláštní ženě</td><td>zvláštních ženách</td></tr><tr><td>7. S kým? S čím?</td><td>zvláštní ženou</td><td>zvláštními ženami</td></tr></tbody></table></div>
+<h3>Srednji spol, trdi: malé dítě</h3>
+<div class="scroll"><table><thead><tr><th>sklon</th><th>ednina</th><th>množina</th></tr></thead><tbody><tr><td>1. Kdo? Co?</td><td>malé dítě</td><td>malé děti</td></tr><tr><td>2. Bez koho? Bez čeho?</td><td>malého dítěte</td><td>malých dětí</td></tr><tr><td>3. Ke komu? K čemu?</td><td>malému dítěti</td><td>malým dětem</td></tr><tr><td>4. Vidím koho? co?</td><td>malé dítě</td><td>malé děti</td></tr><tr><td>5. zvalnik</td><td>malé dítě!</td><td>malé děti!</td></tr><tr><td>6. O kom? O čem?</td><td>malém dítěti</td><td>malých dětech</td></tr><tr><td>7. S kým? S čím?</td><td>malým dítětem</td><td>malými dětmi</td></tr></tbody></table></div>
+<p class="muted"><span lang="cs">Děti</span> so v množini ženskega spola, zato <span lang="cs">malé děti</span>. Običajni samostalniki srednjega spola imajo v množini <span lang="cs">-á</span>: <span lang="cs">malé město, malá města</span>.</p>
+<h3>Srednji spol, mehki: roční dítě</h3>
+<div class="scroll"><table><thead><tr><th>sklon</th><th>ednina</th><th>množina</th></tr></thead><tbody><tr><td>1. Kdo? Co?</td><td>roční dítě</td><td>roční děti</td></tr><tr><td>2. Bez koho? Bez čeho?</td><td>ročního dítěte</td><td>ročních dětí</td></tr><tr><td>3. Ke komu? K čemu?</td><td>ročnímu dítěti</td><td>ročním dětem</td></tr><tr><td>4. Vidím koho? co?</td><td>roční dítě</td><td>roční děti</td></tr><tr><td>5. zvalnik</td><td>roční dítě!</td><td>roční děti!</td></tr><tr><td>6. O kom? O čem?</td><td>ročním dítěti</td><td>ročních dětech</td></tr><tr><td>7. S kým? S čím?</td><td>ročním dítětem</td><td>ročními dětmi</td></tr></tbody></table></div>
+<h2>Stopnjevanje pridevnikov</h2>
+<p>Primernik dobi <span lang="cs">-ší</span>, <span lang="cs">-ejší</span> ali <span lang="cs">-čí</span>, presežnik še predpono <span lang="cs">nej-</span>. Pri nekaterih pridevnikih, na primer <span lang="cs">vánoční</span>, uporabiš <span lang="cs">více</span> (bolj), <span lang="cs">méně</span> (manj) in <span lang="cs">nejvíce</span> (najbolj). Oblike v primerniku in presežniku so enake za vse spole.</p>
+<div class="scroll"><table><thead><tr><th>osnovnik</th><th>2. sklon</th><th>primernik</th><th>presežnik</th><th>slovensko</th></tr></thead><tbody><tr><td>čistý</td><td>čistého</td><td>čistší</td><td>nejčistší</td><td>čist</td></tr><tr><td>dlouhý</td><td>dlouhého</td><td>delší</td><td>nejdelší</td><td>dolg</td></tr><tr><td>dobrý</td><td>dobrého</td><td>lepší</td><td>nejlepší</td><td>dober</td></tr><tr><td>hezký</td><td>hezkého</td><td>hezčí</td><td>nejhezčí</td><td>lep</td></tr><tr><td>krátký</td><td>krátkého</td><td>kratší</td><td>nejkratší</td><td>kratek</td></tr><tr><td>malý</td><td>malého</td><td>menší</td><td>nejmenší</td><td>majhen</td></tr><tr><td>mladý</td><td>mladého</td><td>mladší</td><td>nejmladší</td><td>mlad</td></tr><tr><td>nový</td><td>nového</td><td>novější</td><td>nejnovější</td><td>nov</td></tr><tr><td>starý</td><td>starého</td><td>starší</td><td>nejstarší</td><td>star</td></tr><tr><td>špatný</td><td>špatného</td><td>horší</td><td>nejhorší</td><td>slab</td></tr><tr><td>velký</td><td>velkého</td><td>větší</td><td>největší</td><td>velik</td></tr><tr><td>vysoký</td><td>vysokého</td><td>vyšší</td><td>nejvyšší</td><td>visok</td></tr><tr><td>zvláštní</td><td>zvláštního</td><td>zvláštnější</td><td>nejzvláštnější</td><td>poseben, čuden</td></tr><tr><td>jarní</td><td>jarního</td><td>více / méně jarní</td><td>nejvíce / nejméně jarní</td><td>spomladanski</td></tr><tr><td>další</td><td>dalšího</td><td>–</td><td>–</td><td>naslednji</td></tr><tr><td>poslední</td><td>posledního</td><td>–</td><td>–</td><td>zadnji</td></tr><tr><td>jiný</td><td>jiného</td><td>–</td><td>–</td><td>drug, drugačen</td></tr></tbody></table></div>
+<h3>Končnice v 1. sklonu</h3>
+<div class="scroll"><table><thead><tr><th>moški</th><th>ženski</th><th>srednji</th><th>množina, moški živi</th><th>množina, drugo</th></tr></thead><tbody><tr><td>mladý</td><td>mladá</td><td>mladé</td><td>mladí</td><td>mladé</td></tr><tr><td>dobrý</td><td>dobrá</td><td>dobré</td><td>dobří</td><td>dobré</td></tr><tr><td>hezký</td><td>hezká</td><td>hezké</td><td>hezcí</td><td>hezké</td></tr><tr><td>malý</td><td>malá</td><td>malé</td><td>malí</td><td>malé</td></tr><tr><td>nový</td><td>nová</td><td>nové</td><td>noví</td><td>nové</td></tr><tr><td>starý</td><td>stará</td><td>staré</td><td>staří</td><td>staré</td></tr><tr><td>velký</td><td>velká</td><td>velké</td><td>velcí</td><td>velké</td></tr></tbody></table></div>
+<h2>Pogovorna češčina</h2>
+<p>V filmih, pesmih in na ulici slišiš drugačne končnice kot v učbeniku. Za govor uporabljaj knjižne, pogovorne pa prepoznaj.</p>
+<div class="scroll"><table><thead><tr><th>slišiš</th><th>knjižno</th><th>kaj se zgodi</th></tr></thead><tbody><tr><td>jo</td><td>ano</td><td>»da« med prijatelji</td></tr><tr><td>dobrej, hezkej</td><td>dobrý, hezký</td><td>-ý v moškem spolu → -ej</td></tr><tr><td>dobrý jídlo, takový město</td><td>dobré jídlo, takové město</td><td>-é → -ý</td></tr><tr><td>mladý lidi</td><td>mladí lidé</td><td>množina na -ý</td></tr><tr><td>bysme</td><td>bychom</td><td>»bi« v 1. osebi množine</td></tr><tr><td>s kamarádama</td><td>s kamarády</td><td>orodnik množine na -ama</td></tr><tr><td>vokno, von</td><td>okno, on</td><td>v- pred začetnim o-</td></tr><tr><td>můžu, píšu, děkuju</td><td>mohu, píši, děkuji</td><td>-i → -u v 1. osebi</td></tr><tr><td>mýho, svýho, tvýmu</td><td>mého, svého, tvému</td><td>-é- → -ý-</td></tr><tr><td>bejt, mlejn</td><td>být, mlýn</td><td>ý v korenu → ej</td></tr></tbody></table></div>
+</div>
+<div data-show="en">
+<h2>Declension of adjectives</h2>
+<p>Hard adjectives (pattern <span lang="cs">mladý</span>) have a different ending for each gender, soft ones (pattern <span lang="cs">jarní</span>) have <span lang="cs">-í</span> almost everywhere. Czech has seven cases; the fifth is the vocative.</p>
+<h3>Masculine, hard: mladý muž</h3>
+<div class="scroll"><table><thead><tr><th>case</th><th>singular</th><th>plural</th></tr></thead><tbody><tr><td>1. Kdo? Co?</td><td>mladý muž</td><td>mladí muži</td></tr><tr><td>2. Bez koho? Bez čeho?</td><td>mladého muže</td><td>mladých mužů</td></tr><tr><td>3. Ke komu? K čemu?</td><td>mladému muži</td><td>mladým mužům</td></tr><tr><td>4. Vidím koho? co?</td><td>mladého muže</td><td>mladé muže</td></tr><tr><td>5. vocative</td><td>mladý muži!</td><td>mladí muži!</td></tr><tr><td>6. O kom? O čem?</td><td>mladém muži</td><td>mladých mužích</td></tr><tr><td>7. S kým? S čím?</td><td>mladým mužem</td><td>mladými muži</td></tr></tbody></table></div>
+<h3>Masculine, soft: zvláštní muž</h3>
+<div class="scroll"><table><thead><tr><th>case</th><th>singular</th><th>plural</th></tr></thead><tbody><tr><td>1. Kdo? Co?</td><td>zvláštní muž</td><td>zvláštní muži</td></tr><tr><td>2. Bez koho? Bez čeho?</td><td>zvláštního muže</td><td>zvláštních mužů</td></tr><tr><td>3. Ke komu? K čemu?</td><td>zvláštnímu muži</td><td>zvláštním mužům</td></tr><tr><td>4. Vidím koho? co?</td><td>zvláštního muže</td><td>zvláštní muže</td></tr><tr><td>5. vocative</td><td>zvláštní muži!</td><td>zvláštní muži!</td></tr><tr><td>6. O kom? O čem?</td><td>zvláštním muži</td><td>zvláštních mužích</td></tr><tr><td>7. S kým? S čím?</td><td>zvláštním mužem</td><td>zvláštními muži</td></tr></tbody></table></div>
+<h3>Feminine, hard: mladá žena</h3>
+<div class="scroll"><table><thead><tr><th>case</th><th>singular</th><th>plural</th></tr></thead><tbody><tr><td>1. Kdo? Co?</td><td>mladá žena</td><td>mladé ženy</td></tr><tr><td>2. Bez koho? Bez čeho?</td><td>mladé ženy</td><td>mladých žen</td></tr><tr><td>3. Ke komu? K čemu?</td><td>mladé ženě</td><td>mladým ženám</td></tr><tr><td>4. Vidím koho? co?</td><td>mladou ženu</td><td>mladé ženy</td></tr><tr><td>5. vocative</td><td>mladá ženo!</td><td>mladé ženy!</td></tr><tr><td>6. O kom? O čem?</td><td>mladé ženě</td><td>mladých ženách</td></tr><tr><td>7. S kým? S čím?</td><td>mladou ženou</td><td>mladými ženami</td></tr></tbody></table></div>
+<h3>Feminine, soft: zvláštní žena</h3>
+<div class="scroll"><table><thead><tr><th>case</th><th>singular</th><th>plural</th></tr></thead><tbody><tr><td>1. Kdo? Co?</td><td>zvláštní žena</td><td>zvláštní ženy</td></tr><tr><td>2. Bez koho? Bez čeho?</td><td>zvláštní ženy</td><td>zvláštních žen</td></tr><tr><td>3. Ke komu? K čemu?</td><td>zvláštní ženě</td><td>zvláštním ženám</td></tr><tr><td>4. Vidím koho? co?</td><td>zvláštní ženu</td><td>zvláštní ženy</td></tr><tr><td>5. vocative</td><td>zvláštní ženo!</td><td>zvláštní ženy!</td></tr><tr><td>6. O kom? O čem?</td><td>zvláštní ženě</td><td>zvláštních ženách</td></tr><tr><td>7. S kým? S čím?</td><td>zvláštní ženou</td><td>zvláštními ženami</td></tr></tbody></table></div>
+<h3>Neuter, hard: malé dítě</h3>
+<div class="scroll"><table><thead><tr><th>case</th><th>singular</th><th>plural</th></tr></thead><tbody><tr><td>1. Kdo? Co?</td><td>malé dítě</td><td>malé děti</td></tr><tr><td>2. Bez koho? Bez čeho?</td><td>malého dítěte</td><td>malých dětí</td></tr><tr><td>3. Ke komu? K čemu?</td><td>malému dítěti</td><td>malým dětem</td></tr><tr><td>4. Vidím koho? co?</td><td>malé dítě</td><td>malé děti</td></tr><tr><td>5. vocative</td><td>malé dítě!</td><td>malé děti!</td></tr><tr><td>6. O kom? O čem?</td><td>malém dítěti</td><td>malých dětech</td></tr><tr><td>7. S kým? S čím?</td><td>malým dítětem</td><td>malými dětmi</td></tr></tbody></table></div>
+<p class="muted"><span lang="cs">Děti</span> is feminine in the plural, hence <span lang="cs">malé děti</span>. Regular neuter nouns take <span lang="cs">-á</span>: <span lang="cs">malé město, malá města</span> in the plural.</p>
+<h3>Neuter, soft: roční dítě</h3>
+<div class="scroll"><table><thead><tr><th>case</th><th>singular</th><th>plural</th></tr></thead><tbody><tr><td>1. Kdo? Co?</td><td>roční dítě</td><td>roční děti</td></tr><tr><td>2. Bez koho? Bez čeho?</td><td>ročního dítěte</td><td>ročních dětí</td></tr><tr><td>3. Ke komu? K čemu?</td><td>ročnímu dítěti</td><td>ročním dětem</td></tr><tr><td>4. Vidím koho? co?</td><td>roční dítě</td><td>roční děti</td></tr><tr><td>5. vocative</td><td>roční dítě!</td><td>roční děti!</td></tr><tr><td>6. O kom? O čem?</td><td>ročním dítěti</td><td>ročních dětech</td></tr><tr><td>7. S kým? S čím?</td><td>ročním dítětem</td><td>ročními dětmi</td></tr></tbody></table></div>
+<h2>Comparison of adjectives</h2>
+<p>The comparative adds <span lang="cs">-ší</span>, <span lang="cs">-ejší</span> or <span lang="cs">-čí</span>, the superlative also the prefix <span lang="cs">nej-</span>. With some adjectives, such as <span lang="cs">vánoční</span>, you use <span lang="cs">více</span> (more), <span lang="cs">méně</span> (less) and <span lang="cs">nejvíce</span> (most). Comparative and superlative forms are the same for all genders.</p>
+<div class="scroll"><table><thead><tr><th>positive</th><th>2nd case</th><th>comparative</th><th>superlative</th><th>English</th></tr></thead><tbody><tr><td>čistý</td><td>čistého</td><td>čistší</td><td>nejčistší</td><td>clean</td></tr><tr><td>dlouhý</td><td>dlouhého</td><td>delší</td><td>nejdelší</td><td>long</td></tr><tr><td>dobrý</td><td>dobrého</td><td>lepší</td><td>nejlepší</td><td>good</td></tr><tr><td>hezký</td><td>hezkého</td><td>hezčí</td><td>nejhezčí</td><td>pretty</td></tr><tr><td>krátký</td><td>krátkého</td><td>kratší</td><td>nejkratší</td><td>short</td></tr><tr><td>malý</td><td>malého</td><td>menší</td><td>nejmenší</td><td>small</td></tr><tr><td>mladý</td><td>mladého</td><td>mladší</td><td>nejmladší</td><td>young</td></tr><tr><td>nový</td><td>nového</td><td>novější</td><td>nejnovější</td><td>new</td></tr><tr><td>starý</td><td>starého</td><td>starší</td><td>nejstarší</td><td>old</td></tr><tr><td>špatný</td><td>špatného</td><td>horší</td><td>nejhorší</td><td>bad</td></tr><tr><td>velký</td><td>velkého</td><td>větší</td><td>největší</td><td>big</td></tr><tr><td>vysoký</td><td>vysokého</td><td>vyšší</td><td>nejvyšší</td><td>tall, high</td></tr><tr><td>zvláštní</td><td>zvláštního</td><td>zvláštnější</td><td>nejzvláštnější</td><td>special, strange</td></tr><tr><td>jarní</td><td>jarního</td><td>více / méně jarní</td><td>nejvíce / nejméně jarní</td><td>spring</td></tr><tr><td>další</td><td>dalšího</td><td>–</td><td>–</td><td>next</td></tr><tr><td>poslední</td><td>posledního</td><td>–</td><td>–</td><td>last</td></tr><tr><td>jiný</td><td>jiného</td><td>–</td><td>–</td><td>other, different</td></tr></tbody></table></div>
+<h3>Endings in the first case</h3>
+<div class="scroll"><table><thead><tr><th>masculine</th><th>feminine</th><th>neuter</th><th>plural, men and male animals</th><th>plural, others</th></tr></thead><tbody><tr><td>mladý</td><td>mladá</td><td>mladé</td><td>mladí</td><td>mladé</td></tr><tr><td>dobrý</td><td>dobrá</td><td>dobré</td><td>dobří</td><td>dobré</td></tr><tr><td>hezký</td><td>hezká</td><td>hezké</td><td>hezcí</td><td>hezké</td></tr><tr><td>malý</td><td>malá</td><td>malé</td><td>malí</td><td>malé</td></tr><tr><td>nový</td><td>nová</td><td>nové</td><td>noví</td><td>nové</td></tr><tr><td>starý</td><td>stará</td><td>staré</td><td>staří</td><td>staré</td></tr><tr><td>velký</td><td>velká</td><td>velké</td><td>velcí</td><td>velké</td></tr></tbody></table></div>
+<h2>Colloquial Czech</h2>
+<p>In films, songs and on the street the endings differ from the textbook. Speak with the standard ones and learn to recognise these.</p>
+<div class="scroll"><table><thead><tr><th>you hear</th><th>standard</th><th>what happens</th></tr></thead><tbody><tr><td>jo</td><td>ano</td><td>»yes« among friends</td></tr><tr><td>dobrej, hezkej</td><td>dobrý, hezký</td><td>-ý in the masculine → -ej</td></tr><tr><td>dobrý jídlo, takový město</td><td>dobré jídlo, takové město</td><td>-é → -ý</td></tr><tr><td>mladý lidi</td><td>mladí lidé</td><td>plural in -ý</td></tr><tr><td>bysme</td><td>bychom</td><td>»would«, first person plural</td></tr><tr><td>s kamarádama</td><td>s kamarády</td><td>instrumental plural in -ama</td></tr><tr><td>vokno, von</td><td>okno, on</td><td>v- before an initial o-</td></tr><tr><td>můžu, píšu, děkuju</td><td>mohu, píši, děkuji</td><td>-i → -u in the first person</td></tr><tr><td>mýho, svýho, tvýmu</td><td>mého, svého, tvému</td><td>-é- → -ý-</td></tr><tr><td>bejt, mlejn</td><td>být, mlýn</td><td>ý in the stem → ej</td></tr></tbody></table></div>
+</div>
+<div data-show="cs">
+<h2>Skloňování: mlad</h2>
+<p>Slovinština má šest pádů, bez vokativu.</p>
+<h3>Mužský rod</h3>
+<div class="scroll"><table><thead><tr><th>pád</th><th>jednotné</th><th>duál</th><th>množné</th></tr></thead><tbody><tr><td>1. Kdo ali kaj?</td><td>mladi moški</td><td>dva mlada moška</td><td>trije mladi moški</td></tr><tr><td>2. Koga ali česa?</td><td>mladega moškega</td><td>dveh mladih moških</td><td>treh mladih moških</td></tr><tr><td>3. Komu ali čemu?</td><td>mlademu moškemu</td><td>dvema mladima moškima</td><td>trem mladim moškim</td></tr><tr><td>4. Koga ali kaj?</td><td>mladega moškega</td><td>dva mlada moška</td><td>tri mlade moške</td></tr><tr><td>5. O kom ali o čem?</td><td>mladem moškem</td><td>dveh mladih moških</td><td>treh mladih moških</td></tr><tr><td>6. S kom ali s čim?</td><td>mladim moškim</td><td>dvema mladima moškima</td><td>tremi mladimi moškimi</td></tr></tbody></table></div>
+<h3>Ženský rod</h3>
+<div class="scroll"><table><thead><tr><th>pád</th><th>jednotné</th><th>duál</th><th>množné</th></tr></thead><tbody><tr><td>1. Kdo ali kaj?</td><td>mlada ženska</td><td>dve mladi ženski</td><td>tri mlade ženske</td></tr><tr><td>2. Koga ali česa?</td><td>mlade ženske</td><td>dveh mladih žensk</td><td>treh mladih žensk</td></tr><tr><td>3. Komu ali čemu?</td><td>mladi ženski</td><td>dvema mladima ženskama</td><td>trem mladim ženskam</td></tr><tr><td>4. Koga ali kaj?</td><td>mlado žensko</td><td>dve mladi ženski</td><td>tri mlade ženske</td></tr><tr><td>5. O kom ali o čem?</td><td>mladi ženski</td><td>dveh mladih ženskah</td><td>treh mladih ženskah</td></tr><tr><td>6. S kom ali s čim?</td><td>mlado žensko</td><td>dvema mladima ženskama</td><td>tremi mladimi ženskami</td></tr></tbody></table></div>
+<h3>Střední rod</h3>
+<div class="scroll"><table><thead><tr><th>pád</th><th>jednotné</th><th>duál</th><th>množné</th></tr></thead><tbody><tr><td>1. Kdo ali kaj?</td><td>mlado drevo</td><td>dve mladi drevesi</td><td>tri mlada drevesa</td></tr><tr><td>2. Koga ali česa?</td><td>mladega drevesa</td><td>dveh mladih dreves</td><td>treh mladih dreves</td></tr><tr><td>3. Komu ali čemu?</td><td>mlademu drevesu</td><td>dvema mladima drevesoma</td><td>trem mladim drevesom</td></tr><tr><td>4. Koga ali kaj?</td><td>mlado drevo</td><td>dve mladi drevesi</td><td>tri mlada drevesa</td></tr><tr><td>5. O kom ali o čem?</td><td>mladem drevesu</td><td>dveh mladih drevesih</td><td>treh mladih drevesih</td></tr><tr><td>6. S kom ali s čim?</td><td>mladim drevesom</td><td>dvema mladima drevesoma</td><td>tremi mladimi drevesi</td></tr></tbody></table></div>
+</div>
+<div data-show="en-sl">
+<h2>Declension: mlad (young)</h2>
+<p>Slovenian has six cases and no vocative.</p>
+<h3>Masculine</h3>
+<div class="scroll"><table><thead><tr><th>case</th><th>singular</th><th>dual</th><th>plural</th></tr></thead><tbody><tr><td>1. Kdo ali kaj?</td><td>mladi moški</td><td>dva mlada moška</td><td>trije mladi moški</td></tr><tr><td>2. Koga ali česa?</td><td>mladega moškega</td><td>dveh mladih moških</td><td>treh mladih moških</td></tr><tr><td>3. Komu ali čemu?</td><td>mlademu moškemu</td><td>dvema mladima moškima</td><td>trem mladim moškim</td></tr><tr><td>4. Koga ali kaj?</td><td>mladega moškega</td><td>dva mlada moška</td><td>tri mlade moške</td></tr><tr><td>5. O kom ali o čem?</td><td>mladem moškem</td><td>dveh mladih moških</td><td>treh mladih moških</td></tr><tr><td>6. S kom ali s čim?</td><td>mladim moškim</td><td>dvema mladima moškima</td><td>tremi mladimi moškimi</td></tr></tbody></table></div>
+<h3>Feminine</h3>
+<div class="scroll"><table><thead><tr><th>case</th><th>singular</th><th>dual</th><th>plural</th></tr></thead><tbody><tr><td>1. Kdo ali kaj?</td><td>mlada ženska</td><td>dve mladi ženski</td><td>tri mlade ženske</td></tr><tr><td>2. Koga ali česa?</td><td>mlade ženske</td><td>dveh mladih žensk</td><td>treh mladih žensk</td></tr><tr><td>3. Komu ali čemu?</td><td>mladi ženski</td><td>dvema mladima ženskama</td><td>trem mladim ženskam</td></tr><tr><td>4. Koga ali kaj?</td><td>mlado žensko</td><td>dve mladi ženski</td><td>tri mlade ženske</td></tr><tr><td>5. O kom ali o čem?</td><td>mladi ženski</td><td>dveh mladih ženskah</td><td>treh mladih ženskah</td></tr><tr><td>6. S kom ali s čim?</td><td>mlado žensko</td><td>dvema mladima ženskama</td><td>tremi mladimi ženskami</td></tr></tbody></table></div>
+<h3>Neuter</h3>
+<div class="scroll"><table><thead><tr><th>case</th><th>singular</th><th>dual</th><th>plural</th></tr></thead><tbody><tr><td>1. Kdo ali kaj?</td><td>mlado drevo</td><td>dve mladi drevesi</td><td>tri mlada drevesa</td></tr><tr><td>2. Koga ali česa?</td><td>mladega drevesa</td><td>dveh mladih dreves</td><td>treh mladih dreves</td></tr><tr><td>3. Komu ali čemu?</td><td>mlademu drevesu</td><td>dvema mladima drevesoma</td><td>trem mladim drevesom</td></tr><tr><td>4. Koga ali kaj?</td><td>mlado drevo</td><td>dve mladi drevesi</td><td>tri mlada drevesa</td></tr><tr><td>5. O kom ali o čem?</td><td>mladem drevesu</td><td>dveh mladih drevesih</td><td>treh mladih drevesih</td></tr><tr><td>6. S kom ali s čim?</td><td>mladim drevesom</td><td>dvema mladima drevesoma</td><td>tremi mladimi drevesi</td></tr></tbody></table></div>
+</div>
+
+<h2 data-t="falseTitle"></h2>
+<div class="scroll" id="false-friends"></div>
+<p class="muted"><span data-show="sl">Del parov je povzet in prirejen po: <a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Czech-Slovenian">Wikibooks, False Friends of the Slavist: Czech–Slovenian</a>, <a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Slovenian">Slovenian</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>). Tam je seznam daljši.</span><span data-show="cs">Část dvojic je převzata a upravena z: <a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Czech-Slovenian">Wikibooks, False Friends of the Slavist: Czech–Slovenian</a>, <a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Slovenian">Slovenian</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>). Tam je seznam delší.</span><span data-show="en en-sl">Some pairs are adapted from: <a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Czech-Slovenian">Wikibooks, False Friends of the Slavist: Czech–Slovenian</a>, <a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Slovenian">Slovenian</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>). The list there is longer.</span></p>
+<div data-show="sl en">
+<h2 data-t="cpTitle"></h2>
+<div class="scroll" id="cp-friends"></div>
+</div>
+</section>
+
+<section id="tab-naprej" hidden>
+<div data-show="sl">
+<h2>Tečaji za začetnike</h2>
+<ul class="links">
+<li><a href="https://www.czechonline.org/">Czechonline</a><span>Brezplačni spletni tečaj Masarykove univerze, vsakdanja češčina A1 in A2.</span></li>
+<li><a href="https://www.mozaika.eu/ucebnice-cestiny/">Mozaika: Česky pomalu, ale jistě</a><span>Brezplačne lekcije učbenika z interaktivnimi vajami.</span></li>
+<li><a href="https://www.lingohut.com/en/l84/learn-czech">LingoHut</a><span>125 brezplačnih lekcij z zvokom, brez prijave (v angleščini).</span></li>
+<li><a href="https://www.czechclass101.com">CzechClass101</a><span>Zvočne in video lekcije (v angleščini).</span></li>
+</ul>
+<h2>Izpit A1</h2>
+<ul class="links">
+<li><a href="https://cestina-pro-cizince.cz/trvaly-pobyt/a1/en/priprava-na-zkousku/">Čeština pro cizince</a><span>Vzorčni test A1 z rešitvami, priročnik in video.</span></li>
+</ul>
+<h2>Slovarji in jezikovna pomoč</h2>
+<ul class="links">
+<li><a href="https://slovarji.lingea.si/cesko-slovenski">Lingea</a><span>Brezplačen spletni češko-slovenski slovar.</span></li>
+<li><a href="https://prirucka.ujc.cas.cz">Internetová jazyková příručka</a><span>Priročnik Inštituta za češki jezik: sklanjatve, spregatve in pravopis.</span></li>
+<li><a href="https://forvo.com/languages/cs/">Forvo</a><span>Izgovorjava besed, ki jo posnamejo domači govorci.</span></li>
+<li><a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Czech-Slovenian">Wikibooks: False Friends of the Slavist</a><span>Dolg seznam češko-slovenskih lažnih prijateljev.</span></li>
+</ul>
+<h2>Novice, radio in kultura</h2>
+<ul class="links">
+<li><a href="https://www.youtube.com/@EasyCzechVideos">Easy Czech</a><span>Pogovori z ljudmi in videi v počasni češčini, s češkimi in angleškimi podnapisi. Iz teh videov je tudi tema Pogovorna češčina.</span></li>
+<li><a href="https://www.youtube.com/watch?v=HW1PJ8sUmww">Easy Czech: 15 Weird Czech Phrases</a><span>Dober prvi video: vsaka fraza je razložena v počasni češčini.</span></li>
+<li><a href="https://www.irozhlas.cz/">iROZHLAS</a><span>Novice Češkega radia. Najprej preberi naslov, nato poslušaj.</span></li>
+<li><a href="https://www.mujrozhlas.cz/zive/radiozurnal">Radiožurnál</a><span>Češki radio v živo.</span></li>
+<li><a href="https://sublearning.com/pick/czech/english">Sublearning</a><span>Učenje s filmskimi podnapisi (angleško-češko).</span></li>
+<li><a href="https://on.soundcloud.com/3vXibz2SV9qqKKKHW5">Tenkrát</a><span>Moja priredba pesmi skupine Mirai. Besede iz pesmi so med temami v slovarju.</span></li>
+<li><a href="https://www.familysearch.org/en/wiki/Czechia_Naming_Customs">Czechia Naming Customs</a><span>Kako delujejo češka imena in priimki.</span></li>
+</ul>
+<h2>Filmi</h2>
+<ul class="links">
+<li><a href="https://en.wikipedia.org/wiki/Winter_Flies">Všechno bude (Winter Flies, 2018)</a><span>Road movie slovenskega režiserja Olma Omerzuja o dveh fantih na poti.</span></li>
+<li><a href="https://app.trakt.tv/movies/jara-cimrman-lying-sleeping-1983">Jára Cimrman ležící, spící (1983)</a><span>Komedija o izmišljenem češkem geniju.</span></li>
+<li><a href="https://app.trakt.tv/movies/changes-2026">Changes (2026)</a><span>Komična drama Davida Ondříčka o ljudeh v današnji Pragi.</span></li>
+</ul>
+<h2>Izvirni zapiski</h2><ul class="links"><li><a href="Studying_Czech.pdf">Studying_Czech.pdf</a><span>Dokument, iz katerega je nastala ta stran.</span></li></ul></div>
+<div data-show="en">
+<h2>Courses for beginners</h2>
+<ul class="links">
+<li><a href="https://www.czechonline.org/">Czechonline</a><span>Free online course by Masaryk University, everyday Czech A1 and A2.</span></li>
+<li><a href="https://www.mozaika.eu/ucebnice-cestiny/">Mozaika: Česky pomalu, ale jistě</a><span>Free textbook lessons with interactive exercises.</span></li>
+<li><a href="https://www.lingohut.com/en/l84/learn-czech">LingoHut</a><span>125 free lessons with audio, no account needed.</span></li>
+<li><a href="https://www.czechclass101.com">CzechClass101</a><span>Audio and video lessons.</span></li>
+</ul>
+<h2>A1 exam</h2>
+<ul class="links">
+<li><a href="https://cestina-pro-cizince.cz/trvaly-pobyt/a1/en/priprava-na-zkousku/">Čeština pro cizince</a><span>A1 practice test with a key, a handbook and a video.</span></li>
+</ul>
+<h2>Dictionaries and reference</h2>
+<ul class="links">
+<li><a href="https://slovarji.lingea.si/cesko-slovenski">Lingea</a><span>Free online Czech–Slovenian dictionary.</span></li>
+<li><a href="https://prirucka.ujc.cas.cz">Internetová jazyková příručka</a><span>Handbook of the Czech Language Institute: inflection and spelling.</span></li>
+<li><a href="https://forvo.com/languages/cs/">Forvo</a><span>Words pronounced by native speakers.</span></li>
+<li><a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Czech-Slovenian">Wikibooks: False Friends of the Slavist</a><span>A long list of Czech–Slovenian false friends.</span></li>
+</ul>
+<h2>News, radio and culture</h2>
+<ul class="links">
+<li><a href="https://www.youtube.com/@EasyCzechVideos">Easy Czech</a><span>Interviews and videos in slow Czech with Czech and English subtitles. The topic Colloquial Czech draws on them.</span></li>
+<li><a href="https://www.youtube.com/watch?v=HW1PJ8sUmww">Easy Czech: 15 Weird Czech Phrases</a><span>A good first video: each phrase is explained in slow Czech.</span></li>
+<li><a href="https://www.irozhlas.cz/">iROZHLAS</a><span>News from Czech Radio. Read the headline first, then listen.</span></li>
+<li><a href="https://www.mujrozhlas.cz/zive/radiozurnal">Radiožurnál</a><span>Czech Radio live.</span></li>
+<li><a href="https://sublearning.com/pick/czech/english">Sublearning</a><span>Learning with film subtitles (English–Czech).</span></li>
+<li><a href="https://on.soundcloud.com/3vXibz2SV9qqKKKHW5">Tenkrát</a><span>My cover of the song by Mirai. Its words are a topic in the dictionary.</span></li>
+<li><a href="https://www.familysearch.org/en/wiki/Czechia_Naming_Customs">Czechia Naming Customs</a><span>How Czech names and surnames work.</span></li>
+</ul>
+<h2>Films</h2>
+<ul class="links">
+<li><a href="https://en.wikipedia.org/wiki/Winter_Flies">Všechno bude (Winter Flies, 2018)</a><span>A road movie by the Slovenian director Olmo Omerzu about two boys on the road.</span></li>
+<li><a href="https://app.trakt.tv/movies/jara-cimrman-lying-sleeping-1983">Jára Cimrman ležící, spící (1983)</a><span>A comedy about a fictional Czech genius.</span></li>
+<li><a href="https://app.trakt.tv/movies/changes-2026">Changes (2026)</a><span>A comedy drama by David Ondříček about people in present-day Prague.</span></li>
+</ul>
+</div>
+<div data-show="cs">
+<h2>Kurz</h2>
+<ul class="links">
+<li><a href="https://www.slonline.si/">Slonline</a><span>Bezplatný online kurz slovinštiny Lublaňské univerzity.</span></li>
+</ul>
+<h2>Zkouška A1</h2>
+<ul class="links">
+<li><a href="https://centerslo.si/en/exams/slovene-language-exams/the-breakthrough-level-exam/the-breakthrough-level-exam-sample-test-and-grading/">Center za slovenščino</a><span>Vzorový test na úrovni A1.</span></li>
+</ul>
+<h2>Slovníky a výslovnost</h2>
+<ul class="links">
+<li><a href="https://www.fran.si/">Fran</a><span>Portál slovinských slovníků ZRC SAZU.</span></li>
+<li><a href="https://forvo.com/languages/sl/">Forvo</a><span>Výslovnost rodilých mluvčích.</span></li>
+<li><a href="https://slovarji.lingea.si/cesko-slovenski">Lingea</a><span>Česko-slovinský slovník online.</span></li>
+</ul>
+</div>
+<div data-show="en-sl">
+<h2>Course</h2>
+<ul class="links">
+<li><a href="https://www.slonline.si/">Slonline</a><span>Free online Slovenian course by the University of Ljubljana.</span></li>
+</ul>
+<h2>A1 exam</h2>
+<ul class="links">
+<li><a href="https://centerslo.si/en/exams/slovene-language-exams/the-breakthrough-level-exam/the-breakthrough-level-exam-sample-test-and-grading/">Center za slovenščino</a><span>Sample test at level A1.</span></li>
+</ul>
+<h2>Dictionaries and pronunciation</h2>
+<ul class="links">
+<li><a href="https://www.fran.si/">Fran</a><span>Slovenian dictionary portal by ZRC SAZU.</span></li>
+<li><a href="https://forvo.com/languages/sl/">Forvo</a><span>Words pronounced by native speakers.</span></li>
+<li><a href="https://slovarji.lingea.si/cesko-slovenski">Lingea</a><span>Free Czech–Slovenian dictionary.</span></li>
+</ul>
+</div>
+
+</section>
+
+</main>
+<footer><div class="wrap">Vid Kuralt. <span data-t="footer"></span></div></footer>
+<script src="../shared/trainer.js"></script>
+</body>
+</html>

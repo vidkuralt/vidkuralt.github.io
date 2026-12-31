@@ -28,7 +28,7 @@ The [Shared Folder](/shared/) page is for my own use. Its links are stored encry
 
 ## Learning tools
 
-The trainers and the CSV viewer run entirely in your browser. Files you open or upload in them stay on your device; some tools save them in your browser's local storage so they are still there next time. You can clear this at any time through your browser settings.
+The trainers, the Ribe game and the CSV viewer run entirely in your browser. Files you open or upload in them stay on your device; some tools save them in your browser's local storage so they are still there next time. You can clear this at any time through your browser settings.
 
 ## External links
 

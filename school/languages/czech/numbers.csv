@@ -1,0 +1,55 @@
+number,cardinal,ordinal,slovenian,slovenian_ordinal
+0,nula,,nič,
+1,jeden / jedna / jedno,první,ena / en / eno,prvi
+2,dva / dvě,druhý,dva / dve,drugi
+3,tři,třetí,tri,tretji
+4,čtyři,čtvrtý,štiri,četrti
+5,pět,pátý,pet,peti
+6,šest,šestý,šest,šesti
+7,sedm,sedmý,sedem,sedmi
+8,osm,osmý,osem,osmi
+9,devět,devátý,devet,deveti
+10,deset,desátý,deset,deseti
+11,jedenáct,jedenáctý,enajst,enajsti
+12,dvanáct,dvanáctý,dvanajst,dvanajsti
+13,třináct,třináctý,trinajst,trinajsti
+14,čtrnáct,čtrnáctý,štirinajst,štirinajsti
+15,patnáct,patnáctý,petnajst,petnajsti
+16,šestnáct,šestnáctý,šestnajst,šestnajsti
+17,sedmnáct,sedmnáctý,sedemnajst,sedemnajsti
+18,osmnáct,osmnáctý,osemnajst,osemnajsti
+19,devatenáct,devatenáctý,devetnajst,devetnajsti
+20,dvacet,dvacátý,dvajset,dvajseti
+21,dvacet jeden / dvacet jedna / dvacet jedno,dvacátý první,enaindvajset,enaindvajseti
+22,dvacet dva / dvacet dvě,dvacátý druhý,dvaindvajset,dvaindvajseti
+23,dvacet tři,dvacátý třetí,triindvajset,triindvajseti
+24,dvacet čtyři,dvacátý čtvrtý,štiriindvajset,štiriindvajseti
+25,dvacet pět,dvacátý pátý,petindvajset,petindvajseti
+26,dvacet šest,dvacátý šestý,šestindvajset,šestindvajseti
+27,dvacet sedm,dvacátý sedmý,sedemindvajset,sedemindvajseti
+28,dvacet osm,dvacátý osmý,osemindvajset,osemindvajseti
+29,dvacet devět,dvacátý devátý,devetindvajset,devetindvajseti
+30,třicet,třicátý,trideset,trideseti
+40,čtyřicet,čtyřicátý,štirideset,štirideseti
+50,padesát,padesátý,petdeset,petdeseti
+60,šedesát,šedesátý,šestdeset,šestdeseti
+70,sedmdesát,sedmdesátý,sedemdeset,sedemdeseti
+80,osmdesát,osmdesátý,osemdeset,osemdeseti
+90,devadesát,devadesátý,devetdeset,devetdeseti
+100,sto,stý,sto,stoti
+112,sto dvanáct,stý dvanáctý,sto dvanajst,sto dvanajsti
+202,dvě stě dva / dvě stě dvě,dvoustý druhý,dvesto dva,dvesto drugi
+300,tři sta,třístý,tristo,tristoti
+400,čtyři sta,čtyřstý,štiristo,štiristoti
+500,pět set,pětistý,petsto,petstoti
+600,šest set,šestistý,šeststo,šeststoti
+700,sedm set,sedmistý,sedemsto,sedemstoti
+800,osm set,osmistý,osemsto,osemstoti
+900,devět set,devítistý,devetsto,devetstoti
+1000,tisíc,tisící,tisoč,tisoči
+2000,dva tisíce,dvoutisící,dva tisoč,dvatisoči
+10 000,deset tisíc,desetitisící,deset tisoč,desettisoči
+100 000,sto tisíc,stotisící,sto tisoč,stotisoči
+1 000 000,milion,miliontý,milijon,milijonti
+2 000 000,dva miliony,dvoumiliontý,dva milijona,dvamilijonti
+1 000 000 000,miliarda,miliardtý,milijarda,milijardti

@@ -1,0 +1,54 @@
+number,cardinal,ordinal,slovenian,slovenian_ordinal
+0,zero,,nič,
+1,jeden / jedna / jedno,pierwszy,ena / en / eno,prvi
+2,dwa / dwie,drugi,dva / dve,drugi
+3,trzy,trzeci,tri,tretji
+4,cztery,czwarty,štiri,četrti
+5,pięć,piąty,pet,peti
+6,sześć,szósty,šest,šesti
+7,siedem,siódmy,sedem,sedmi
+8,osiem,ósmy,osem,osmi
+9,dziewięć,dziewiąty,devet,deveti
+10,dziesięć,dziesiąty,deset,deseti
+11,jedenaście,jedenasty,enajst,enajsti
+12,dwanaście,dwunasty,dvanajst,dvanajsti
+13,trzynaście,trzynasty,trinajst,trinajsti
+14,czternaście,czternasty,štirinajst,štirinajsti
+15,piętnaście,piętnasty,petnajst,petnajsti
+16,szesnaście,szesnasty,šestnajst,šestnajsti
+17,siedemnaście,siedemnasty,sedemnajst,sedemnajsti
+18,osiemnaście,osiemnasty,osemnajst,osemnajsti
+19,dziewiętnaście,dziewiętnasty,devetnajst,devetnajsti
+20,dwadzieścia,dwudziesty,dvajset,dvajseti
+21,dwadzieścia jeden,dwudziesty pierwszy,enaindvajset,enaindvajseti
+22,dwadzieścia dwa / dwadzieścia dwie,dwudziesty drugi,dvaindvajset,dvaindvajseti
+23,dwadzieścia trzy,dwudziesty trzeci,triindvajset,triindvajseti
+24,dwadzieścia cztery,dwudziesty czwarty,štiriindvajset,štiriindvajseti
+25,dwadzieścia pięć,dwudziesty piąty,petindvajset,petindvajseti
+26,dwadzieścia sześć,dwudziesty szósty,šestindvajset,šestindvajseti
+27,dwadzieścia siedem,dwudziesty siódmy,sedemindvajset,sedemindvajseti
+28,dwadzieścia osiem,dwudziesty ósmy,osemindvajset,osemindvajseti
+29,dwadzieścia dziewięć,dwudziesty dziewiąty,devetindvajset,devetindvajseti
+30,trzydzieści,trzydziesty,trideset,trideseti
+40,czterdzieści,czterdziesty,štirideset,štirideseti
+50,pięćdziesiąt,pięćdziesiąty,petdeset,petdeseti
+60,sześćdziesiąt,sześćdziesiąty,šestdeset,šestdeseti
+70,siedemdziesiąt,siedemdziesiąty,sedemdeset,sedemdeseti
+80,osiemdziesiąt,osiemdziesiąty,osemdeset,osemdeseti
+90,dziewięćdziesiąt,dziewięćdziesiąty,devetdeset,devetdeseti
+100,sto,setny,sto,stoti
+101,sto jeden,sto pierwszy,sto ena,sto prvi
+110,sto dziesięć,sto dziesiąty,sto deset,sto deseti
+111,sto jedenaście,sto jedenasty,sto enajst,sto enajsti
+200,dwieście,dwusetny,dvesto,dvestoti
+300,trzysta,trzechsetny,tristo,tristoti
+400,czterysta,czterechsetny,štiristo,štiristoti
+500,pięćset,pięćsetny,petsto,petstoti
+1000,tysiąc,tysięczny,tisoč,tisoči
+2000,dwa tysiące,dwutysięczny,dva tisoč,dvatisoči
+3000,trzy tysiące,trzytysięczny,tri tisoč,tritisoči
+4000,cztery tysiące,czterotysięczny,štiri tisoč,štiritisoči
+5000,pięć tysięcy,pięciotysięczny,pet tisoč,pettisoči
+10 000,dziesięć tysięcy,dziesięciotysięczny,deset tisoč,desettisoči
+100 000,sto tysięcy,stutysięczny,sto tisoč,stotisoči
+1 000 000,milion,milionowy,milijon,milijonti

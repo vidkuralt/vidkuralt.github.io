@@ -1,0 +1,79 @@
+/* Ribe game helper. Colours follow the site's own (see _sass/_variables.scss). */
+#ribe-app {
+  --ink: #494e52; --line: #bdc1c4; --soft: #f2f3f3; --accent: #31316b;
+  margin: 0 0 2rem;
+}
+#ribe-app button, #ribe-app input, #ribe-app select { font: inherit; color: inherit; }
+#ribe-app :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.ribe-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
+.ribe-role { padding: 1rem; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.ribe-role:hover { border-color: var(--accent); background: #fafafa; }
+.ribe-role b { display: block; margin-bottom: .25rem; color: var(--accent); font-size: 1.15em; }
+.ribe-role span { font-size: .85em; }
+
+.ribe-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .75rem; }
+.ribe-btn { min-height: 2.5rem; padding: .35rem .9rem; font-size: .9em; background: #fff; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.ribe-btn:hover:not(:disabled) { border-color: var(--accent); }
+#ribe-app .ribe-btn--main, #ribe-app .ribe-btn[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.ribe-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.ribe-match { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.25rem; margin-bottom: .75rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); font-size: .9em; }
+.ribe-status { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; font-size: .9em; }
+.ribe-score { display: flex; align-items: center; gap: .6rem; }
+.ribe-score .ribe-btn { width: 2.5rem; padding: 0; }
+.ribe-score span { min-width: 4.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.ribe-score span b { font-size: 1.9rem; }
+.ribe-tag { padding: .15rem .6rem; background: var(--soft); border-radius: 4px; font-weight: bold; }
+.ribe-say { margin: .75rem 0; padding: .75rem 1rem; background: var(--soft); border-radius: 4px; font-size: .95em; }
+
+.ribe-board { position: relative; aspect-ratio: 5 / 3; margin: .75rem 0; border: 1px solid var(--line); border-radius: 4px; }
+.ribe-fish { position: absolute; left: var(--x); top: var(--y); width: 12.6%; padding: 0; background: none; border: 0; cursor: pointer; }
+.ribe-fish svg { display: block; width: 100%; overflow: visible; transform: rotate(var(--tilt)); transform-origin: 37% 50%; }
+.ribe-fish__shape { fill: var(--body); stroke: var(--edge, var(--body)); stroke-width: 3; stroke-linejoin: round; }
+.ribe-fish text { fill: var(--number, #000); stroke: none; font-size: 22px; font-weight: bold; text-anchor: middle; }
+.ribe-fish:hover:not(:disabled) svg, .ribe-fish.is-chosen svg { filter: drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 2px var(--accent)); }
+.ribe-fish:disabled { cursor: default; }
+.ribe-fish.is-gone svg { opacity: .22; }
+.ribe-fish.is-blocked svg { opacity: .6; }
+.ribe-fish.is-evil ellipse { stroke: #000; stroke-width: 5; stroke-dasharray: 9 5; }
+.ribe-fish__horns { fill: #000; stroke: #000; }
+.ribe-fish__cross { fill: none; stroke: #000; stroke-width: 7; }
+.ribe-badge { position: absolute; right: 0; bottom: -4px; min-width: 1.4em; padding: 0 .25em; font-size: .75rem; font-weight: bold; line-height: 1.4; text-align: center; color: #fff; background: var(--accent); border-radius: 4px; }
+
+.ribe-fish--white, .ribe-dot--white { --body: #fff; --edge: #222; }
+.ribe-fish--gray, .ribe-dot--gray { --body: #a6a6a6; }
+.ribe-fish--red, .ribe-dot--red { --body: #f4433a; }
+.ribe-fish--blue, .ribe-dot--blue { --body: #5b8bdd; }
+.ribe-fish--green, .ribe-dot--green { --body: #70ad47; }
+.ribe-fish--yellow, .ribe-dot--yellow { --body: #ffc000; }
+.ribe-fish--orange, .ribe-dot--orange { --body: #ed7d31; }
+.ribe-fish--black, .ribe-dot--black { --body: #111; --number: #fff; }
+.ribe-dot { display: inline-block; width: 1.5em; height: 1em; margin-right: .5em; vertical-align: -.1em; background: var(--body); border: 1px solid var(--edge, var(--body)); border-radius: 3px; }
+.ribe-name { white-space: nowrap; }
+
+.ribe-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem; font-size: .85em; }
+.ribe-fields label { display: block; margin: 0; }
+#ribe-app select, #ribe-app input:not([type="radio"]) { display: block; width: 100%; min-height: 2.5rem; margin: .2rem 0 0; padding: .3rem .5rem; background: #fff; border: 1px solid var(--line); border-radius: 4px; box-shadow: none; }
+.ribe-wide { grid-column: span 2; }
+.ribe-inline { margin: 0; font-size: .9em; }
+.ribe-choice { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; margin: 0; padding: .2rem .8rem; font-size: .9em; background: #fff; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.ribe-choice input { margin: 0; }
+.ribe-choice:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+.ribe-details { margin: 1rem 0; font-size: .9em; }
+.ribe-details summary { cursor: pointer; font-weight: bold; }
+#ribe-app .ribe-log { margin: .5rem 0 0; padding: 0; list-style: none; }
+.ribe-log li { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: .35rem 0; border-bottom: 1px solid var(--soft); }
+.ribe-log li b { white-space: nowrap; }
+.ribe-records { margin-top: 1rem; font-size: .9em; }
+.ribe-records ol { margin: .25rem 0 0; }
+
+/* Phones: a plain grid, so that every fish is large enough to tap */
+@media (max-width: 600px) {
+  .ribe-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem .35rem; aspect-ratio: auto; padding: .6rem .4rem; }
+  .ribe-fish { position: relative; left: 0; top: 0; width: 100%; padding: .2rem 0; }
+  .ribe-fish svg { transform: none; }
+  .ribe-fish text { font-size: 26px; }
+}
+@media print { #ribe-app { display: none; } }

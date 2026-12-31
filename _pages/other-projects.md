@@ -35,10 +35,10 @@ Things I make outside the lab: books, music, games, language notes and small too
 
 | Entry            | Year   | Language |  Description                                                           |
 | --------         | ------ | --------- | --------------------------------------------------- |
-| [The Game](/archive/Posts/The_Game.html)    | 2019   | ENG | A first-person shooter: hit all the targets.                            |
-| [The Hellfire's Adventure](/archive/Posts/Hellfires_Adventure.html)    | 2017   | ENG | You play as a frog: eat all the flies to reach the next level, but watch out for your natural enemies, the storks.                          |
-| [The Combination: a card game](/files/combinations-v-1-1.pdf)     | 2016   | ENG | A two-player game for a standard deck: combine cards to summon attackers, armaments and spells, then battle to bring your opponent's life points from 200 to 0.                          |
-| [Ribe: a board game](/files/RIBE-V1.5.pdf)|2016| SLO | Igra za dva ali več igralcev! Vaš soigralec sestavi kombinacijo zlobnih rib, vi pa poizkušate nabrati čim več točk.    |                     
+| [The Game](/games/the-game/)    | 2019   | ENG | A first-person shooter: hit all the targets.                            |
+| [The Hellfire's Adventure](/games/the-hellfires-adventure/)    | 2017   | ENG | You play as a frog: eat all the flies to reach the next level, but watch out for your natural enemies, the storks.                          |
+| [The Combination: a card game](/games/the-combination/)     | 2016   | ENG | A two-player game for a standard deck: combine cards to summon attackers, armaments and spells, then battle to bring your opponent's life points from 200 to 0.                          |
+| [Ribe: a board game](/games/ribe/)|2016| SLO | Igra za dva ali več igralcev! Vaš soigralec sestavi kombinacijo zlobnih rib, vi pa poizkušate nabrati čim več točk.    |                     
 
 ## Languages
 
@@ -48,8 +48,8 @@ Things I make outside the lab: books, music, games, language notes and small too
 | [Verben mit Präpositionen](/school/languages/german/verben_mit_praepositionen.html)  | 2025      | DEU       |     Übung für Niveau B1.1.         |
 | [Unregelmäßige Verben](/school/languages/german/unregelmaessige_verben.html)  | 2025     | DEU          |     Übung für Niveau B1.1.         |
 | [Irregular Verbs](/school/languages/english/irregular_verbs.html)  | 2025      | ENG        |      B2 Exercise.         |
-| [Polish-Slovenian Learning document](/school/languages/polish/Studying_Polish.pdf)  | 2025      | POL/SLO        |     Dla początkujących. Za začetnike.         |
-| [Czech-Slovenian Learning document](/school/languages/czech/Studying_Czech.pdf)  | 2024      | CZE/SLO        |     Pro začátečníky. Za začetnike.         |
+| [Polish-Slovenian Dictionary A1–A2](/school/languages/polish/)  | 2026      | POL, SLO, ENG        |     Words, phrases, flashcards and exercises. [Učim se poljščine](/school/languages/polish/?ui=sl), [Uczę się słoweńskiego](/school/languages/polish/?ui=pl).         |
+| [Czech-Slovenian Dictionary A1–A2](/school/languages/czech/)  | 2026      | CZE, SLO, ENG        |     Words, phrases, flashcards and exercises. [Učim se češčine](/school/languages/czech/?ui=sl), [Učím se slovinsky](/school/languages/czech/?ui=cs).         |
 | [DEUTSCHE GRAMMATIK FÜR GYMNASIEN](/school/languages/german/DEUTSCHE_GRAMMATIK_FÜR_GYMNASIEN.pdf)  | 2020     | DEU        |       Zapiski z Gimnazije Kranj.       |
 | [ENGLISH GRAMMAR FOR GRAMMAR SCHOOLS](/school/languages/english/ENGLISH_GRAMMAR_FOR_GRAMMAR_SCHOOLS.pdf)  | 2019      | ENG        |    Zapiski z Gimnazije Kranj.          |
 

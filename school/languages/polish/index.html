@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="sl" data-lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poljsko-slovenski slovar A1–A2 | Vid Kuralt</title>
+<meta name="description" content="Poljsko-slovenski slovar za začetnike s karticami in vadnicami. Polish–Slovenian dictionary with flashcards and exercises, in both directions, with English.">
+<link rel="canonical" href="https://vidkuralt.github.io/school/languages/polish/">
+<link rel="alternate" hreflang="sl" href="https://vidkuralt.github.io/school/languages/polish/?ui=sl">
+<link rel="alternate" hreflang="pl" href="https://vidkuralt.github.io/school/languages/polish/?ui=pl">
+<link rel="alternate" hreflang="en" href="https://vidkuralt.github.io/school/languages/polish/?ui=en">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-icon-180x180.png">
+<link rel="stylesheet" href="../shared/trainer.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="top"><a href="/other-projects/">← Other Projects</a><a data-t="other" href="../czech/"></a>
+    <select id="mode" aria-label="Language / Jezik"><option value="sl">Slovensko: učim se poljščine</option><option value="pl">Po polsku: uczę się słoweńskiego</option><option value="en">English: learning Polish</option><option value="en-sl">English: learning Slovenian</option></select></div>
+  <h1 data-t="title">Poljsko-slovenski slovar A1–A2</h1>
+  <p data-t="lead">&nbsp;</p>
+</header>
+<nav><div class="wrap">
+  <a data-t="slovar" href="#slovar"></a><a data-t="kartice" href="#kartice"></a><a data-t="vadnice" href="#vadnice"></a><a data-t="stevila" href="#stevila"></a><a data-t="slovnica" href="#slovnica"></a><a data-t="naprej" href="#naprej"></a>
+</div></nav>
+<main class="wrap">
+
+<section id="tab-slovar">
+  <div class="controls">
+    <input type="search" id="search">
+    <select id="dict-topic"></select>
+  </div>
+  <label class="check"><input type="checkbox" id="nsfw"> <span data-t="nsfw"></span></label>
+  <p class="muted" id="dict-count" role="status">…</p>
+  <div id="dictionary"></div>
+</section>
+
+<section id="tab-kartice" hidden>
+  <div class="controls">
+    <label><span data-t="topic"></span> <select id="card-topic"></select></label>
+    <label><span data-t="direction"></span> <select id="card-dir"><option data-t="dirFrom" value="from"></option><option data-t="dirTo" value="to"></option></select></label>
+  </div>
+  <div class="stage" id="cards"></div>
+  <p data-t="cardNote" class="muted"></p>
+</section>
+
+<section id="tab-vadnice" hidden>
+  <div id="ex-menu">
+    <div class="controls"><label><span data-t="exTopic"></span> <select id="ex-topic"></select></label></div>
+    <div class="modes" id="modes"></div>
+  </div>
+  <div class="stage" id="ex-stage" hidden></div>
+</section>
+
+<section id="tab-stevila" hidden>
+<div data-show="sl">
+<h2>Koliko je ura?</h2><div class="scroll"><table><thead><tr><th>ura</th><th>poljsko</th><th>slovensko</th></tr></thead><tbody><tr><td>00:00</td><td>dwunasta w nocy, północ</td><td>polnoč</td></tr><tr><td>03:00</td><td>jest trzecia rano</td><td>tri zjutraj</td></tr><tr><td>12:00</td><td>dwunasta w południe, południe</td><td>poldne</td></tr><tr><td>15:00</td><td>jest piętnasta, jest trzecia po południu</td><td>tri popoldne</td></tr><tr><td>15:15</td><td>jest piętnaście (kwadrans) po trzeciej</td><td>četrt čez tri</td></tr><tr><td>15:30</td><td>jest wpół do czwartej</td><td>pol štirih</td></tr><tr><td>15:45</td><td>jest za piętnaście (za kwadrans) czwarta</td><td>petnajst do štirih</td></tr><tr><td>18:00</td><td>jest osiemnasta, jest szósta wieczorem</td><td>šest zvečer</td></tr></tbody></table></div>
+</div>
+<div data-show="en">
+<h2>What time is it?</h2><div class="scroll"><table><thead><tr><th>time</th><th>Polish</th></tr></thead><tbody><tr><td>00:00</td><td>dwunasta w nocy, północ</td></tr><tr><td>03:00</td><td>jest trzecia rano</td></tr><tr><td>12:00</td><td>dwunasta w południe, południe</td></tr><tr><td>15:00</td><td>jest piętnasta, jest trzecia po południu</td></tr><tr><td>15:15</td><td>jest piętnaście (kwadrans) po trzeciej</td></tr><tr><td>15:30</td><td>jest wpół do czwartej</td></tr><tr><td>15:45</td><td>jest za piętnaście (za kwadrans) czwarta</td></tr><tr><td>18:00</td><td>jest osiemnasta, jest szósta wieczorem</td></tr></tbody></table></div>
+</div>
+<div data-show="pl">
+<h2>Która jest godzina?</h2><div class="scroll"><table><thead><tr><th>godzina</th><th>po słoweńsku</th></tr></thead><tbody><tr><td>00:00</td><td>polnoč je</td></tr><tr><td>01:00</td><td>ura je ena</td></tr><tr><td>02:00</td><td>ura je dve</td></tr><tr><td>05:00</td><td>ura je pet</td></tr><tr><td>12:00</td><td>ura je dvanajst, poldne je</td></tr><tr><td>13:05</td><td>ura je pet čez eno</td></tr><tr><td>13:15</td><td>ura je četrt čez eno, četrt na dve</td></tr><tr><td>13:30</td><td>ura je pol dveh</td></tr><tr><td>13:40</td><td>ura je dvajset do dveh</td></tr><tr><td>13:45</td><td>ura je tričetrt na dve, petnajst do dveh</td></tr></tbody></table></div>
+</div>
+<div data-show="en-sl">
+<h2>What time is it?</h2><div class="scroll"><table><thead><tr><th>time</th><th>Slovenian</th></tr></thead><tbody><tr><td>00:00</td><td>polnoč je</td></tr><tr><td>01:00</td><td>ura je ena</td></tr><tr><td>02:00</td><td>ura je dve</td></tr><tr><td>05:00</td><td>ura je pet</td></tr><tr><td>12:00</td><td>ura je dvanajst, poldne je</td></tr><tr><td>13:05</td><td>ura je pet čez eno</td></tr><tr><td>13:15</td><td>ura je četrt čez eno, četrt na dve</td></tr><tr><td>13:30</td><td>ura je pol dveh</td></tr><tr><td>13:40</td><td>ura je dvajset do dveh</td></tr><tr><td>13:45</td><td>ura je tričetrt na dve, petnajst do dveh</td></tr></tbody></table></div>
+</div>
+
+  <h2 data-t="numbersTitle"></h2>
+  <div class="scroll" id="numbers"></div>
+</section>
+
+<section id="tab-slovnica" hidden>
+<div data-show="sl">
+<h2>Izgovorjava</h2>
+<div class="scroll"><table><thead><tr><th>črka</th><th>izgovor</th><th>primer</th></tr></thead><tbody><tr><td>ą</td><td>nosni o, pogosto kot on / om</td><td>piątek</td></tr><tr><td>ę</td><td>nosni e, pogosto kot en / em; na koncu besede kot navadni e</td><td>pięć, dziękuję</td></tr><tr><td>ó</td><td>u</td><td>mój</td></tr><tr><td>y</td><td>glas med i in e</td><td>syn</td></tr><tr><td>ł</td><td>kratek u (kot angleški w)</td><td>łatwy</td></tr><tr><td>w</td><td>v; ob nezvenečih soglasnikih f</td><td>wtorek</td></tr><tr><td>c</td><td>c</td><td>noc</td></tr><tr><td>cz</td><td>č</td><td>cztery</td></tr><tr><td>ć, ci</td><td>mehki č (na ć se konča večina nedoločnikov)</td><td>być, ciepło</td></tr><tr><td>sz</td><td>š</td><td>szkoła</td></tr><tr><td>ś, si</td><td>mehki š</td><td>środa, siostra</td></tr><tr><td>ż, rz</td><td>ž</td><td>żółty, rzeka</td></tr><tr><td>ź, zi</td><td>mehki ž</td><td>źle, zima</td></tr><tr><td>dz</td><td>dz</td><td>bardzo</td></tr><tr><td>dź, dzi</td><td>mehki dž, blizu đ</td><td>dźwięk, dzień dobry</td></tr><tr><td>dż</td><td>dž</td><td>dżem</td></tr><tr><td>ń, ni</td><td>nj</td><td>koń, nie</td></tr><tr><td>h, ch</td><td>h</td><td>humor, chleb</td></tr><tr><td>naglas</td><td>na predzadnjem zlogu</td><td>dziękuję</td></tr></tbody></table></div>
+<h2>Glagol być (biti)</h2>
+<div class="scroll"><table><thead><tr><th>oseba</th><th>sedanjik</th><th>preteklik</th><th>prihodnjik</th><th>slovensko (sed.)</th></tr></thead><tbody><tr><td>ja</td><td>jestem</td><td>byłem / byłam</td><td>będę</td><td>sem</td></tr><tr><td>ty</td><td>jesteś</td><td>byłeś / byłaś</td><td>będziesz</td><td>si</td></tr><tr><td>on, ona, ono</td><td>jest</td><td>był / była / było</td><td>będzie</td><td>je</td></tr><tr><td>my</td><td>jesteśmy</td><td>byliśmy / byłyśmy</td><td>będziemy</td><td>smo (dvojina: sva)</td></tr><tr><td>wy</td><td>jesteście</td><td>byliście / byłyście</td><td>będziecie</td><td>ste (dvojina: sta)</td></tr><tr><td>oni, one</td><td>są</td><td>byli / były</td><td>będą</td><td>so (dvojina: sta)</td></tr></tbody></table></div>
+<p class="muted">Poljščina nima dvojine. Zanikaš z <span lang="pl">nie</span>: <span lang="pl">nie jestem</span>.</p>
+<h2>Vikanje: Pan in Pani</h2>
+<p>Neznanega človeka ne vikaš s »wy«, ampak rečeš <span lang="pl">Pan</span> (gospod), <span lang="pl">Pani</span> (gospa) ali <span lang="pl">Państwo</span> (več ljudi). <span lang="pl">Pan</span> in <span lang="pl">Pani</span> imata glagol v 3. osebi ednine: <span lang="pl">Czy mówi Pan po angielsku?</span></p>
+</div>
+<div data-show="en">
+<h2>Pronunciation</h2>
+<div class="scroll"><table><thead><tr><th>letter</th><th>pronunciation</th><th>example</th></tr></thead><tbody><tr><td>ą</td><td>nasal o, often like on / om</td><td>piątek</td></tr><tr><td>ę</td><td>nasal e, often like en / em; a plain e at the end of a word</td><td>pięć, dziękuję</td></tr><tr><td>ó</td><td>oo, same as u</td><td>mój</td></tr><tr><td>y</td><td>like i in bit</td><td>syn</td></tr><tr><td>ł</td><td>w, as in water</td><td>łatwy</td></tr><tr><td>w</td><td>v; f next to voiceless consonants</td><td>wtorek</td></tr><tr><td>c</td><td>ts</td><td>noc</td></tr><tr><td>cz</td><td>hard ch</td><td>cztery</td></tr><tr><td>ć, ci</td><td>soft ch (most infinitives end in ć)</td><td>być, ciepło</td></tr><tr><td>sz</td><td>hard sh</td><td>szkoła</td></tr><tr><td>ś, si</td><td>soft sh</td><td>środa, siostra</td></tr><tr><td>ż, rz</td><td>zh, as in measure</td><td>żółty, rzeka</td></tr><tr><td>ź, zi</td><td>soft zh</td><td>źle, zima</td></tr><tr><td>dz</td><td>dz</td><td>bardzo</td></tr><tr><td>dź, dzi</td><td>soft j</td><td>dźwięk, dzień dobry</td></tr><tr><td>dż</td><td>hard j, as in jam</td><td>dżem</td></tr><tr><td>ń, ni</td><td>ny, as in canyon</td><td>koń, nie</td></tr><tr><td>h, ch</td><td>as in Scottish loch</td><td>humor, chleb</td></tr><tr><td>stress</td><td>on the last but one syllable</td><td>dziękuję</td></tr></tbody></table></div>
+<h2>The verb być (to be)</h2>
+<div class="scroll"><table><thead><tr><th>person</th><th>present</th><th>past</th><th>future</th><th>English</th></tr></thead><tbody><tr><td>ja</td><td>jestem</td><td>byłem / byłam</td><td>będę</td><td>I am</td></tr><tr><td>ty</td><td>jesteś</td><td>byłeś / byłaś</td><td>będziesz</td><td>you are</td></tr><tr><td>on, ona, ono</td><td>jest</td><td>był / była / było</td><td>będzie</td><td>he, she, it is</td></tr><tr><td>my</td><td>jesteśmy</td><td>byliśmy / byłyśmy</td><td>będziemy</td><td>we are</td></tr><tr><td>wy</td><td>jesteście</td><td>byliście / byłyście</td><td>będziecie</td><td>you are</td></tr><tr><td>oni, one</td><td>są</td><td>byli / były</td><td>będą</td><td>they are</td></tr></tbody></table></div>
+<p class="muted">Negate with <span lang="pl">nie</span>: <span lang="pl">nie jestem</span>.</p>
+<h2>Formal address: Pan and Pani</h2>
+<p>To a stranger you do not say »wy« but <span lang="pl">Pan</span> (sir), <span lang="pl">Pani</span> (madam) or <span lang="pl">Państwo</span> (several people). <span lang="pl">Pan</span> and <span lang="pl">Pani</span> take the verb in the third person singular: <span lang="pl">Czy mówi Pan po angielsku?</span></p>
+</div>
+<div data-show="pl">
+<h2>Wymowa</h2>
+<div class="scroll"><table><thead><tr><th>litera</th><th>wymowa</th></tr></thead><tbody><tr><td>č</td><td>cz</td></tr><tr><td>š</td><td>sz</td></tr><tr><td>ž</td><td>ż</td></tr><tr><td>c</td><td>c</td></tr><tr><td>h</td><td>ch</td></tr><tr><td>j</td><td>j</td></tr><tr><td>nj</td><td>ń</td></tr><tr><td>lj</td><td>l + j; na końcu często samo l</td></tr><tr><td>v</td><td>w; na końcu słowa i przed spółgłoską jak ł (prav, siv)</td></tr><tr><td>l</td><td>na końcu słowa często jak ł (bil, delal)</td></tr><tr><td>e, o</td><td>otwarte lub zamknięte; pismo tego nie pokazuje</td></tr><tr><td>e (pes, dober)</td><td>czasem krótkie, zredukowane e</td></tr><tr><td>akcent</td><td>jest ruchomy, ucz się go z każdym słowem</td></tr></tbody></table></div>
+<h2>Liczba podwójna: dwie osoby</h2>
+<p>Słoweński oprócz liczby pojedynczej i mnogiej ma liczbę podwójną. Gdy mowa o dwóch osobach lub rzeczach, zmienia się zaimek, czasownik, rzeczownik i przymiotnik: <span lang="sl">midva sva, vidva sta, onadva sta</span>; <span lang="sl">en prijatelj, dva prijatelja, trije prijatelji</span>.</p>
+<h2>Czasownik biti (być)</h2>
+<div class="scroll"><table><thead><tr><th>osoba</th><th>teraźniejszy</th><th>przeszły</th><th>przyszły</th></tr></thead><tbody><tr><td>jaz</td><td>sem</td><td>sem bil / bila</td><td>bom</td></tr><tr><td>ti</td><td>si</td><td>si bil / bila</td><td>boš</td></tr><tr><td>on, ona, ono</td><td>je</td><td>je bil / bila / bilo</td><td>bo</td></tr><tr><td>midva, midve</td><td>sva</td><td>sva bila / bili</td><td>bova</td></tr><tr><td>vidva, vidve</td><td>sta</td><td>sta bila / bili</td><td>bosta</td></tr><tr><td>onadva, onidve</td><td>sta</td><td>sta bila / bili</td><td>bosta</td></tr><tr><td>mi, me</td><td>smo</td><td>smo bili / bile</td><td>bomo</td></tr><tr><td>vi, ve</td><td>ste</td><td>ste bili / bile</td><td>boste</td></tr><tr><td>oni, one</td><td>so</td><td>so bili / bile</td><td>bodo (bojo)</td></tr></tbody></table></div>
+<p class="muted">Przeczenie: <span lang="sl">nisem, nisi, ni, nisva, nista, nista, nismo, niste, niso</span>. W formie grzecznościowej mówi się »vi«, a czasownik i imiesłów są w liczbie mnogiej: <span lang="sl">vi ste bili</span>.</p>
+</div>
+<div data-show="en-sl">
+<h2>Pronunciation</h2>
+<div class="scroll"><table><thead><tr><th>letter</th><th>pronunciation</th></tr></thead><tbody><tr><td>č</td><td>ch</td></tr><tr><td>š</td><td>sh</td></tr><tr><td>ž</td><td>zh, as in measure</td></tr><tr><td>c</td><td>ts</td></tr><tr><td>h</td><td>as in Scottish loch</td></tr><tr><td>j</td><td>y, as in yes</td></tr><tr><td>nj</td><td>ny; often just n at the end of a word</td></tr><tr><td>lj</td><td>ly; often just l at the end of a word</td></tr><tr><td>v</td><td>v; like w at the end of a word and before consonants (prav, siv)</td></tr><tr><td>l</td><td>often like w at the end of a word (bil, delal)</td></tr><tr><td>e, o</td><td>open or closed; spelling does not show it</td></tr><tr><td>e (pes, dober)</td><td>sometimes a schwa, as in »the«</td></tr><tr><td>stress</td><td>is movable; learn it with each word</td></tr></tbody></table></div>
+<h2>The dual: two people</h2>
+<p>Slovenian has a dual besides the singular and plural. For two people or things the pronoun, verb, noun and adjective all change: <span lang="sl">midva sva, vidva sta, onadva sta</span>; <span lang="sl">en prijatelj, dva prijatelja, trije prijatelji</span>.</p>
+<h2>The verb biti (to be)</h2>
+<div class="scroll"><table><thead><tr><th>person</th><th>present</th><th>past</th><th>future</th></tr></thead><tbody><tr><td>jaz</td><td>sem</td><td>sem bil / bila</td><td>bom</td></tr><tr><td>ti</td><td>si</td><td>si bil / bila</td><td>boš</td></tr><tr><td>on, ona, ono</td><td>je</td><td>je bil / bila / bilo</td><td>bo</td></tr><tr><td>midva, midve</td><td>sva</td><td>sva bila / bili</td><td>bova</td></tr><tr><td>vidva, vidve</td><td>sta</td><td>sta bila / bili</td><td>bosta</td></tr><tr><td>onadva, onidve</td><td>sta</td><td>sta bila / bili</td><td>bosta</td></tr><tr><td>mi, me</td><td>smo</td><td>smo bili / bile</td><td>bomo</td></tr><tr><td>vi, ve</td><td>ste</td><td>ste bili / bile</td><td>boste</td></tr><tr><td>oni, one</td><td>so</td><td>so bili / bile</td><td>bodo (bojo)</td></tr></tbody></table></div>
+<p class="muted">Negative: <span lang="sl">nisem, nisi, ni, nisva, nista, nista, nismo, niste, niso</span>. In formal address with »vi« both the verb and the participle are plural: <span lang="sl">vi ste bili</span>.</p>
+</div>
+
+<h2 data-t="verbsTitle"></h2>
+<div class="scroll" id="verbs"></div>
+<div data-show="sl">
+<h2>Pridevniki</h2>
+<p>Končnica pove spol. V slovarju je povsod moška oblika.</p>
+<div class="scroll"><table><thead><tr><th>moški</th><th>ženski</th><th>srednji</th><th>množina, moške osebe</th><th>množina, drugo</th><th>slovensko</th></tr></thead><tbody><tr><td>nowy</td><td>nowa</td><td>nowe</td><td>nowi</td><td>nowe</td><td>nov</td></tr><tr><td>dobry</td><td>dobra</td><td>dobre</td><td>dobrzy</td><td>dobre</td><td>dober</td></tr><tr><td>mały</td><td>mała</td><td>małe</td><td>mali</td><td>małe</td><td>majhen</td></tr><tr><td>duży</td><td>duża</td><td>duże</td><td>duzi</td><td>duże</td><td>velik</td></tr><tr><td>stary</td><td>stara</td><td>stare</td><td>starzy</td><td>stare</td><td>star</td></tr><tr><td>drogi</td><td>droga</td><td>drogie</td><td>drodzy</td><td>drogie</td><td>drag</td></tr></tbody></table></div>
+</div>
+<div data-show="en">
+<h2>Adjectives</h2>
+<p>The ending shows the gender. The dictionary lists the masculine form.</p>
+<div class="scroll"><table><thead><tr><th>masculine</th><th>feminine</th><th>neuter</th><th>plural, men</th><th>plural, others</th><th>English</th></tr></thead><tbody><tr><td>nowy</td><td>nowa</td><td>nowe</td><td>nowi</td><td>nowe</td><td>new</td></tr><tr><td>dobry</td><td>dobra</td><td>dobre</td><td>dobrzy</td><td>dobre</td><td>good</td></tr><tr><td>mały</td><td>mała</td><td>małe</td><td>mali</td><td>małe</td><td>small</td></tr><tr><td>duży</td><td>duża</td><td>duże</td><td>duzi</td><td>duże</td><td>big</td></tr><tr><td>stary</td><td>stara</td><td>stare</td><td>starzy</td><td>stare</td><td>old</td></tr><tr><td>drogi</td><td>droga</td><td>drogie</td><td>drodzy</td><td>drogie</td><td>dear, expensive</td></tr></tbody></table></div>
+</div>
+<div data-show="pl">
+<h2>Odmiana: mlad</h2>
+<p>Słoweński ma sześć przypadków, bez wołacza.</p>
+<h3>Rodzaj męski</h3>
+<div class="scroll"><table><thead><tr><th>przypadek</th><th>pojedyncza</th><th>podwójna</th><th>mnoga</th></tr></thead><tbody><tr><td>1. Kdo ali kaj?</td><td>mladi moški</td><td>dva mlada moška</td><td>trije mladi moški</td></tr><tr><td>2. Koga ali česa?</td><td>mladega moškega</td><td>dveh mladih moških</td><td>treh mladih moških</td></tr><tr><td>3. Komu ali čemu?</td><td>mlademu moškemu</td><td>dvema mladima moškima</td><td>trem mladim moškim</td></tr><tr><td>4. Koga ali kaj?</td><td>mladega moškega</td><td>dva mlada moška</td><td>tri mlade moške</td></tr><tr><td>5. O kom ali o čem?</td><td>mladem moškem</td><td>dveh mladih moških</td><td>treh mladih moških</td></tr><tr><td>6. S kom ali s čim?</td><td>mladim moškim</td><td>dvema mladima moškima</td><td>tremi mladimi moškimi</td></tr></tbody></table></div>
+<h3>Rodzaj żeński</h3>
+<div class="scroll"><table><thead><tr><th>przypadek</th><th>pojedyncza</th><th>podwójna</th><th>mnoga</th></tr></thead><tbody><tr><td>1. Kdo ali kaj?</td><td>mlada ženska</td><td>dve mladi ženski</td><td>tri mlade ženske</td></tr><tr><td>2. Koga ali česa?</td><td>mlade ženske</td><td>dveh mladih žensk</td><td>treh mladih žensk</td></tr><tr><td>3. Komu ali čemu?</td><td>mladi ženski</td><td>dvema mladima ženskama</td><td>trem mladim ženskam</td></tr><tr><td>4. Koga ali kaj?</td><td>mlado žensko</td><td>dve mladi ženski</td><td>tri mlade ženske</td></tr><tr><td>5. O kom ali o čem?</td><td>mladi ženski</td><td>dveh mladih ženskah</td><td>treh mladih ženskah</td></tr><tr><td>6. S kom ali s čim?</td><td>mlado žensko</td><td>dvema mladima ženskama</td><td>tremi mladimi ženskami</td></tr></tbody></table></div>
+<h3>Rodzaj nijaki</h3>
+<div class="scroll"><table><thead><tr><th>przypadek</th><th>pojedyncza</th><th>podwójna</th><th>mnoga</th></tr></thead><tbody><tr><td>1. Kdo ali kaj?</td><td>mlado drevo</td><td>dve mladi drevesi</td><td>tri mlada drevesa</td></tr><tr><td>2. Koga ali česa?</td><td>mladega drevesa</td><td>dveh mladih dreves</td><td>treh mladih dreves</td></tr><tr><td>3. Komu ali čemu?</td><td>mlademu drevesu</td><td>dvema mladima drevesoma</td><td>trem mladim drevesom</td></tr><tr><td>4. Koga ali kaj?</td><td>mlado drevo</td><td>dve mladi drevesi</td><td>tri mlada drevesa</td></tr><tr><td>5. O kom ali o čem?</td><td>mladem drevesu</td><td>dveh mladih drevesih</td><td>treh mladih drevesih</td></tr><tr><td>6. S kom ali s čim?</td><td>mladim drevesom</td><td>dvema mladima drevesoma</td><td>tremi mladimi drevesi</td></tr></tbody></table></div>
+</div>
+<div data-show="en-sl">
+<h2>Declension: mlad (young)</h2>
+<p>Slovenian has six cases and no vocative.</p>
+<h3>Masculine</h3>
+<div class="scroll"><table><thead><tr><th>case</th><th>singular</th><th>dual</th><th>plural</th></tr></thead><tbody><tr><td>1. Kdo ali kaj?</td><td>mladi moški</td><td>dva mlada moška</td><td>trije mladi moški</td></tr><tr><td>2. Koga ali česa?</td><td>mladega moškega</td><td>dveh mladih moških</td><td>treh mladih moških</td></tr><tr><td>3. Komu ali čemu?</td><td>mlademu moškemu</td><td>dvema mladima moškima</td><td>trem mladim moškim</td></tr><tr><td>4. Koga ali kaj?</td><td>mladega moškega</td><td>dva mlada moška</td><td>tri mlade moške</td></tr><tr><td>5. O kom ali o čem?</td><td>mladem moškem</td><td>dveh mladih moških</td><td>treh mladih moških</td></tr><tr><td>6. S kom ali s čim?</td><td>mladim moškim</td><td>dvema mladima moškima</td><td>tremi mladimi moškimi</td></tr></tbody></table></div>
+<h3>Feminine</h3>
+<div class="scroll"><table><thead><tr><th>case</th><th>singular</th><th>dual</th><th>plural</th></tr></thead><tbody><tr><td>1. Kdo ali kaj?</td><td>mlada ženska</td><td>dve mladi ženski</td><td>tri mlade ženske</td></tr><tr><td>2. Koga ali česa?</td><td>mlade ženske</td><td>dveh mladih žensk</td><td>treh mladih žensk</td></tr><tr><td>3. Komu ali čemu?</td><td>mladi ženski</td><td>dvema mladima ženskama</td><td>trem mladim ženskam</td></tr><tr><td>4. Koga ali kaj?</td><td>mlado žensko</td><td>dve mladi ženski</td><td>tri mlade ženske</td></tr><tr><td>5. O kom ali o čem?</td><td>mladi ženski</td><td>dveh mladih ženskah</td><td>treh mladih ženskah</td></tr><tr><td>6. S kom ali s čim?</td><td>mlado žensko</td><td>dvema mladima ženskama</td><td>tremi mladimi ženskami</td></tr></tbody></table></div>
+<h3>Neuter</h3>
+<div class="scroll"><table><thead><tr><th>case</th><th>singular</th><th>dual</th><th>plural</th></tr></thead><tbody><tr><td>1. Kdo ali kaj?</td><td>mlado drevo</td><td>dve mladi drevesi</td><td>tri mlada drevesa</td></tr><tr><td>2. Koga ali česa?</td><td>mladega drevesa</td><td>dveh mladih dreves</td><td>treh mladih dreves</td></tr><tr><td>3. Komu ali čemu?</td><td>mlademu drevesu</td><td>dvema mladima drevesoma</td><td>trem mladim drevesom</td></tr><tr><td>4. Koga ali kaj?</td><td>mlado drevo</td><td>dve mladi drevesi</td><td>tri mlada drevesa</td></tr><tr><td>5. O kom ali o čem?</td><td>mladem drevesu</td><td>dveh mladih drevesih</td><td>treh mladih drevesih</td></tr><tr><td>6. S kom ali s čim?</td><td>mladim drevesom</td><td>dvema mladima drevesoma</td><td>tremi mladimi drevesi</td></tr></tbody></table></div>
+</div>
+
+<h2 data-t="falseTitle"></h2>
+<div class="scroll" id="false-friends"></div>
+<p class="muted"><span data-show="sl">Del parov je povzet in prirejen po: <a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Polish-Slovenian">Wikibooks, False Friends of the Slavist: Polish–Slovenian</a>, <a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Slovenian">Slovenian</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>). Tam je seznam daljši.</span><span data-show="pl">Część par zaczerpnięto i dostosowano z: <a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Polish-Slovenian">Wikibooks, False Friends of the Slavist: Polish–Slovenian</a>, <a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Slovenian">Slovenian</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>). Tam lista jest dłuższa.</span><span data-show="en en-sl">Some pairs are adapted from: <a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Polish-Slovenian">Wikibooks, False Friends of the Slavist: Polish–Slovenian</a>, <a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Slovenian">Slovenian</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>). The list there is longer.</span></p>
+<div data-show="sl en">
+<h2 data-t="cpTitle"></h2>
+<div class="scroll" id="cp-friends"></div>
+</div>
+</section>
+
+<section id="tab-naprej" hidden>
+<div data-show="sl">
+<h2>Tečaji za začetnike</h2>
+<ul class="links">
+<li><a href="https://popolskupopolsce.edu.pl/">Po polsku po Polsce</a><span>Spletni tečaj poljščine, ki ga sofinancira poljsko zunanje ministrstvo.</span></li>
+<li><a href="https://www.lingohut.com/en/l63/learn-polish">LingoHut</a><span>Kratke lekcije z zvokom po temah (v angleščini).</span></li>
+</ul>
+<h2>Izpit A1</h2>
+<ul class="links">
+<li><a href="https://certyfikatpolski.pl/o-egzaminie/przykladowe-testy-zbiory-zadan/">Certyfikat polski</a><span>Vzorčni testi državne izpitne komisije.</span></li>
+</ul>
+<h2>Slovarji in jezikovna pomoč</h2>
+<ul class="links">
+<li><a href="https://slovarji.lingea.si/poljsko-slovenski">Lingea</a><span>Brezplačen spletni poljsko-slovenski slovar.</span></li>
+<li><a href="https://forvo.com/languages/pl/">Forvo</a><span>Izgovorjava besed, ki jo posnamejo domači govorci.</span></li>
+<li><a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Polish-Slovenian">Wikibooks: False Friends of the Slavist</a><span>Dolg seznam poljsko-slovenskih lažnih prijateljev.</span></li>
+</ul>
+<h2>Novice, radio in kultura</h2>
+<ul class="links">
+<li><a href="https://www.youtube.com/@EasyPolish">Easy Polish</a><span>Pogovori z ljudmi in razlage za začetnike. Iz teh videov je tudi tema Pogovorna poljščina.</span></li>
+<li><a href="https://www.youtube.com/watch?v=I7M84ZQe-iU">Easy Polish: Small Talk in Polish</a><span>Kako začneš pogovor na postaji, v vrsti in v dvigalu.</span></li>
+<li><a href="https://www.polskieradio.pl/">Polskie Radio</a><span>Poljski javni radio: novice, oddaje in radio v živo.</span></li>
+</ul>
+<h2>Filmi in serije</h2>
+<ul class="links">
+<li><a href="https://en.wikipedia.org/wiki/The_Doll_(TV_series)">Lalka (2026)</a><span>Miniserija po romanu Bolesława Prusa.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Boys_Don%27t_Cry_(2000_film)">Chłopaki nie płaczą (2000)</a><span>Komedija Olafa Lubaszenka o študentu med gangsterji. Veliko kletvic.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Letters_to_Santa_(film)">Listy do M. (2011)</a><span>Božična romantična komedija, ki jo je režiral Slovenec Mitja Okorn.</span></li>
+<li><a href="https://fototeka.fn.org.pl/en/filmy/info/1489/kogel-mogel.html">Kogel-mogel (1988)</a><span>Komedija o dekletu z vasi, ki hoče študirati.</span></li>
+</ul>
+<h2>Izvirni zapiski</h2><ul class="links"><li><a href="Studying_Polish.pdf">Studying_Polish.pdf</a><span>Dokument, iz katerega je nastala ta stran.</span></li></ul></div>
+<div data-show="en">
+<h2>Courses for beginners</h2>
+<ul class="links">
+<li><a href="https://popolskupopolsce.edu.pl/">Po polsku po Polsce</a><span>Online Polish course co-funded by the Polish foreign ministry.</span></li>
+<li><a href="https://www.lingohut.com/en/l63/learn-polish">LingoHut</a><span>Short lessons with audio by topic.</span></li>
+</ul>
+<h2>A1 exam</h2>
+<ul class="links">
+<li><a href="https://certyfikatpolski.pl/o-egzaminie/przykladowe-testy-zbiory-zadan/">Certyfikat polski</a><span>Sample tests from the state examination board.</span></li>
+</ul>
+<h2>Dictionaries and reference</h2>
+<ul class="links">
+<li><a href="https://slovarji.lingea.si/poljsko-slovenski">Lingea</a><span>Free online Polish–Slovenian dictionary.</span></li>
+<li><a href="https://forvo.com/languages/pl/">Forvo</a><span>Words pronounced by native speakers.</span></li>
+<li><a href="https://en.wikibooks.org/wiki/False_Friends_of_the_Slavist/Polish-Slovenian">Wikibooks: False Friends of the Slavist</a><span>A long list of Polish–Slovenian false friends.</span></li>
+</ul>
+<h2>News, radio and culture</h2>
+<ul class="links">
+<li><a href="https://www.youtube.com/@EasyPolish">Easy Polish</a><span>Interviews and lessons for beginners. The topic Colloquial Polish draws on them.</span></li>
+<li><a href="https://www.youtube.com/watch?v=I7M84ZQe-iU">Easy Polish: Small Talk in Polish</a><span>How to start a conversation at a stop, in a queue and in a lift.</span></li>
+<li><a href="https://www.polskieradio.pl/">Polskie Radio</a><span>Polish public radio: news, programmes and live radio.</span></li>
+</ul>
+<h2>Films and series</h2>
+<ul class="links">
+<li><a href="https://en.wikipedia.org/wiki/The_Doll_(TV_series)">Lalka (2026)</a><span>A miniseries based on the novel by Bolesław Prus.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Boys_Don%27t_Cry_(2000_film)">Chłopaki nie płaczą (2000)</a><span>A comedy by Olaf Lubaszenko about a student among gangsters. Plenty of swearing.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Letters_to_Santa_(film)">Listy do M. (2011)</a><span>A Christmas romantic comedy by the Slovenian director Mitja Okorn.</span></li>
+<li><a href="https://fototeka.fn.org.pl/en/filmy/info/1489/kogel-mogel.html">Kogel-mogel (1988)</a><span>A comedy about a country girl who wants to study.</span></li>
+</ul>
+</div>
+<div data-show="pl">
+<h2>Kurs</h2>
+<ul class="links">
+<li><a href="https://www.slonline.si/">Slonline</a><span>Darmowy kurs słoweńskiego online Uniwersytetu Lublańskiego.</span></li>
+</ul>
+<h2>Egzamin A1</h2>
+<ul class="links">
+<li><a href="https://centerslo.si/en/exams/slovene-language-exams/the-breakthrough-level-exam/the-breakthrough-level-exam-sample-test-and-grading/">Center za slovenščino</a><span>Przykładowy test na poziomie A1.</span></li>
+</ul>
+<h2>Słowniki i wymowa</h2>
+<ul class="links">
+<li><a href="https://www.fran.si/">Fran</a><span>Portal słowników słoweńskich ZRC SAZU.</span></li>
+<li><a href="https://forvo.com/languages/sl/">Forvo</a><span>Wymowa rodzimych użytkowników języka.</span></li>
+<li><a href="https://slovarji.lingea.si/poljsko-slovenski">Lingea</a><span>Słownik polsko-słoweński online.</span></li>
+</ul>
+</div>
+<div data-show="en-sl">
+<h2>Course</h2>
+<ul class="links">
+<li><a href="https://www.slonline.si/">Slonline</a><span>Free online Slovenian course by the University of Ljubljana.</span></li>
+</ul>
+<h2>A1 exam</h2>
+<ul class="links">
+<li><a href="https://centerslo.si/en/exams/slovene-language-exams/the-breakthrough-level-exam/the-breakthrough-level-exam-sample-test-and-grading/">Center za slovenščino</a><span>Sample test at level A1.</span></li>
+</ul>
+<h2>Dictionaries and pronunciation</h2>
+<ul class="links">
+<li><a href="https://www.fran.si/">Fran</a><span>Slovenian dictionary portal by ZRC SAZU.</span></li>
+<li><a href="https://forvo.com/languages/sl/">Forvo</a><span>Words pronounced by native speakers.</span></li>
+<li><a href="https://slovarji.lingea.si/poljsko-slovenski">Lingea</a><span>Free Polish–Slovenian dictionary.</span></li>
+</ul>
+</div>
+
+</section>
+
+</main>
+<footer><div class="wrap">Vid Kuralt. <span data-t="footer"></span></div></footer>
+<script src="../shared/trainer.js"></script>
+</body>
+</html>

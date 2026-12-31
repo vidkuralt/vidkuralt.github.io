@@ -1,0 +1,10 @@
+{% comment %} Version table of a game from _data/games.yml; set the "game" parameter to its key there. {% endcomment %}
+{% assign versions = site.data.games[include.game] %}
+<table>
+  <thead><tr><th>Version</th>{% if versions[0].changes %}<th>Changes</th>{% endif %}<th>Download</th></tr></thead>
+  <tbody>
+  {% for v in versions %}
+    <tr><td>{{ v.version }}</td>{% if v.changes %}<td>{{ v.changes }}</td>{% endif %}<td>{% if v.url != "" %}<a href="{{ v.url }}">Download</a>{% else %}Not available{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>

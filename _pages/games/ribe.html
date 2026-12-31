@@ -1,0 +1,66 @@
+---
+permalink: /games/ribe/
+title: "Ribe: namizna igra"
+excerpt: "Ribe, igra za dva ali več igralcev: igrajte na klicu s pomočjo te strani ali na papirju."
+---
+
+<link rel="stylesheet" href="/assets/ribe/ribe.css">
+
+<div lang="sl">
+<p>Igra za dva ali več igralcev. Tvoj soigralec sestavi kombinacijo zlobnih rib, ti (in tvoji soigralci) pa poskušaš nabrati čim več točk.</p>
+
+<p class="game-actions">
+  <a class="btn btn--info" href="#igra">Igraj na spletni strani</a>
+  <a class="btn btn--info" href="/files/RIBE-V1.5.pdf">Igraj na papirju (PDF)</a>
+</p>
+
+<h2 id="igra">Igra</h2>
+<p>Pokličita se in oba odprita to stran: eden je game master in določi zlobne ribe, drugi je igralec in jih izbira. Po koncu runde vlogi zamenjata. Stran šteje točke in si zapomni, katerih rib ni več in katere so zlobne. Napravi med sabo nista povezani, zato si izbire in odgovore povejta po klicu.</p>
+
+<div id="ribe-app"><noscript>Za igro na spletni strani vključi JavaScript.</noscript></div>
+
+<h2 id="pravila">Pravila</h2>
+<p>Pred igro game master skrivaj določi pet zlobnih rib: <strong>tri bele</strong> in <strong>dve izmed rdečih, modrih in zelenih</strong>. Če izbereš zlobno ribo, izgubiš, razen če je rdeča. Vsako ribo lahko izbereš enkrat.</p>
+
+<table>
+<thead><tr><th>Riba</th><th>Kaj naredi</th></tr></thead>
+<tbody>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--white"></span>Bela (1–12)</td><td><b>1 T.</b></td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--gray"></span>Siva (13–15)</td><td><b>1 T.</b> Ubije 3 naključne ribe. Nikoli ni zlobna.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--red"></span>Rdeča (16–18)</td><td>Ravno obratno od drugih: če je zlobna, dobiš <b>5 T</b>, če je prijazna, izgubiš.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--blue"></span>Modra (19–20)</td><td><b>3 T.</b> Zlobna postane še ena riba. Če je ta rdeča, modra ali zelena, mora game master na to opozoriti.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--green"></span>Zelena (21–23)</td><td><b>−2 T.</b> Naslednja riba, ki jo izbereš, je prijazna, tudi če je zlobna.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--yellow"></span>Rumena (24)</td><td><b>−25 T</b>, če je naslednja prijazna; <b>25 T</b>, če je naslednja zlobna in ne izgubiš. Nikoli ni zlobna.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--orange"></span>Oranžna (25)</td><td><b>−10 T</b>, če je naslednja prijazna; <b>10 T</b>, če je naslednja zlobna in izgubiš. Nikoli ni zlobna.</td></tr>
+<tr><td class="ribe-name"><span class="ribe-dot ribe-dot--black"></span>Črna (26)</td><td>Izbirno: pravilo si izmislita sama.</td></tr>
+</tbody>
+</table>
+
+<p>Štirim ribam game master doda še vsaki po eno lastnost:</p>
+<ul>
+  <li><strong>X, dodatno življenje:</strong> enkrat te reši, ko bi izgubil.</li>
+  <li><strong>Y, namig:</strong> game master ti da namig.</li>
+  <li><strong>K, krompir riba:</strong> podvoji že pridobljene točke.</li>
+  <li><strong>Z, riba zmešnjav:</strong> zamenja predznak že pridobljenih točk.</li>
+</ul>
+
+<details class="ribe-details">
+  <summary>Kako šteje stran, kjer pravila dopuščajo več razlag</summary>
+  <ul>
+    <li>Vrstni red: najprej rumena ali oranžna od prej, nato lastnost ribe, nazadnje njene točke.</li>
+    <li>Rdeča takoj za zeleno velja za prijazno, zato z njo izgubiš.</li>
+    <li>Če te reši dodatno življenje, riba ne prinese točk in nima učinka.</li>
+    <li>Če izgubiš, zbrane točke ostanejo in štejejo za rekord.</li>
+    <li>Če igrata drugače, točke popravita z gumboma − in +.</li>
+  </ul>
+</details>
+
+<h2 id="papir">Na papirju</h2>
+<p>Natisni <a href="/files/RIBE-V1.5.pdf">PDF</a>: na prvi strani so ribe, pravila in prostor za rekorde, na drugi tabela za točke, zlobne ribe in lastnosti. Game master svojo tabelo skrije, izbrane in ubite ribe pa sproti prečrtajta.</p>
+
+<hr>
+<p>© 2016–2018 Marcel Malovrh, Vid Kuralt</p>
+<p><a href="/other-projects/#games" lang="en">← Other Projects</a></p>
+</div>
+
+<script src="/assets/ribe/ribe.js" defer></script>

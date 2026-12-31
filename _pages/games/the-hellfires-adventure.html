@@ -1,0 +1,42 @@
+---
+permalink: /games/the-hellfires-adventure/
+title: "The Hellfire's Adventure"
+excerpt: "An arcade game made in Greenfoot: you are a frog, eat all the flies and avoid the storks."
+---
+{% assign latest = site.data.games.the_hellfires_adventure[0] %}
+
+<div class="game-intro">
+  <img src="/images/games/the-hellfires-adventure.jpg" alt="Picture of The Hellfire's Adventure">
+  <div>
+    <p>My first arcade game, written in Java with Greenfoot. You play as Hellfire the frog: eat all the flies to reach the next level, but watch out for your natural enemies, the storks.</p>
+    {% if latest.url != "" %}<p class="game-actions"><a class="btn btn--info" href="{{ latest.url }}">Download {{ latest.version }}</a></p>{% endif %}
+  </div>
+</div>
+
+<table>
+  <tbody>
+    <tr><th>First version</th><td>26 July 2017</td></tr>
+    <tr><th>File</th><td>.jar</td></tr>
+    <tr><th>Needs</th><td>Java, version 8 update 181 or higher</td></tr>
+    <tr><th>Made with</th><td>Greenfoot</td></tr>
+  </tbody>
+</table>
+
+<h2>Controls</h2>
+<p>The frog moves by itself.</p>
+<table>
+  <thead><tr><th>Key</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td>→</td><td>Turn clockwise</td></tr>
+    <tr><td>←</td><td>Turn anticlockwise</td></tr>
+    <tr><td>↑</td><td>Speed up</td></tr>
+    <tr><td>↓</td><td>Hold</td></tr>
+  </tbody>
+</table>
+
+<h2>Versions</h2>
+{% include game-versions.html game="the_hellfires_adventure" %}
+
+<hr>
+<p>© 2019 Vid Kuralt. Please do not redistribute the files under another name, website or application. Videos and posts about the game are welcome, as long as they mention this website.</p>
+<p><a href="/other-projects/#games">← Other Projects</a></p>
